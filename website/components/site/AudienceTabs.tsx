@@ -60,14 +60,14 @@ function Column({ icon: Icon, label, items, tone }: {
   const head = tone === 'navy' ? 'text-gold' : 'text-navy'
   const dot = tone === 'navy' ? 'bg-gold' : 'bg-navy'
   return (
-    <div className={`flex flex-col rounded-xl p-6 ${box}`}>
+    <div className={`flex flex-col rounded-xl p-5 ${box}`}>
       <div className="flex items-center gap-3">
         <Icon className={`h-5 w-5 shrink-0 ${head}`} />
         <p className={`text-sm font-extrabold uppercase tracking-wide ${head}`}>{label.replace(/:$/, '')}</p>
       </div>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-3 space-y-2">
         {items.map((i) => (
-          <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+          <li key={i} className="flex gap-3 text-sm leading-relaxed">
             <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden />
             <span>{i}</span>
           </li>
@@ -89,7 +89,7 @@ export function AudienceTabs() {
           const on = t.key === active
           return (
             <button key={t.key} role="tab" type="button" aria-selected={on} onClick={() => setActive(t.key)}
-              className={`relative flex flex-col items-center justify-center gap-2 px-2 py-4 text-center text-xs font-bold transition sm:flex-row sm:text-[15px] ${
+              className={`relative flex flex-col items-center justify-center gap-2 px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:text-sm ${
                 on ? 'bg-white text-navy' : 'bg-cream/60 text-gray hover:bg-cream hover:text-navy'}`}>
               <Icon className={`h-5 w-5 ${on ? 'text-gold-deep' : ''}`} />
               {t.label}
@@ -99,10 +99,10 @@ export function AudienceTabs() {
         })}
       </div>
 
-      <div role="tabpanel" className="p-6 md:p-10">
-        <h3 className="text-2xl font-extrabold text-navy md:text-3xl">{tab.title}</h3>
-        <p className="mt-5 border-l-4 border-gold pl-5 text-lg italic leading-relaxed md:text-xl">{tab.lesson}</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div role="tabpanel" className="p-5 md:p-7">
+        <h3 className="text-xl font-extrabold text-navy md:text-2xl">{tab.title}</h3>
+        <p className="mt-3 border-l-4 border-gold pl-4 text-base italic leading-relaxed md:text-lg">{tab.lesson}</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
           <Column icon={Eye} label={tab.seeLabel} items={tab.see} tone="muted" />
           <Column icon={CircleCheck} label={tab.helpsLabel} items={tab.helps} tone="gold" />
           <Column icon={Handshake} label={tab.inviteLabel} items={tab.invite} tone="navy" />

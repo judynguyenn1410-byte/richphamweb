@@ -140,28 +140,28 @@ export default function Home() {
 
       {/* What I've learned */}
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />
               Why leaders invite me in
               <span className="h-px w-10 bg-gold" aria-hidden />
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
+            <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
+            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-ink/70">
               Over the years, I’ve learned that businesses rarely stall because of strategy or effort.
             </p>
-            <blockquote className="mx-auto mt-5 max-w-3xl border-y border-gold/60 py-5">
-              <p className="font-serif text-xl italic leading-snug text-navy sm:text-2xl">
+            <blockquote className="mx-auto mt-4 max-w-3xl border-y border-gold/60 py-3">
+              <p className="font-serif text-lg italic leading-snug text-navy sm:text-xl">
                 “They stall because the leadership system that created early success no longer fits the scale of the company.”
               </p>
             </blockquote>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-ink/70">
               That tension shows up differently depending on who is at the top.
             </p>
           </header>
 
-          <div className="reveal mt-8 md:mt-10"><AudienceTabs /></div>
+          <div className="reveal mt-6 md:mt-8"><AudienceTabs /></div>
 
           {/* The common core — one slim strip */}
           <div className="reveal mt-10 rounded-2xl bg-navy px-6 py-6 text-white md:mt-12 md:px-8">
