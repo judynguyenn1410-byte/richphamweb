@@ -1,7 +1,12 @@
 import Link from 'next/link'
-import { ArrowRight, Quote, RefreshCw, TrendingUp } from 'lucide-react'
+import { ArrowRight, ChevronDown, Quote, RefreshCw, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { CountUp } from '@/components/site/CountUp'
+import { PointerVars } from '@/components/site/PointerVars'
+import { TestimonialShowcase } from '@/components/site/TestimonialShowcase'
+import { TiltCard } from '@/components/site/TiltCard'
+import { PostCard } from '@/components/site/PostCard'
+import { getAllPosts } from '@/lib/content/posts'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
 
@@ -25,22 +30,28 @@ const testimonials = [
 ]
 
 export default function Home() {
-  const [featured, ...others] = testimonials
+  const latest = getAllPosts().slice(0, 3)
   return (
     <>
       {/* Hero — text on solid navy (left), HD photo (right) blending into it */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
+      <section className="group/hero relative isolate overflow-hidden bg-navy text-white [--px:0] [--py:0]">
+        <PointerVars />
+        {/* Spotlight that follows the mouse */}
+        <div className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/hero:opacity-100"
+          style={{ background: 'radial-gradient(500px circle at var(--mx) var(--my), rgba(244,212,98,0.12), transparent 60%)' }} aria-hidden />
         {/* Photo: on top for phones, right-hand side for larger screens */}
         <div className="relative h-[300px] overflow-hidden sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
-          <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-            className="hero-photo h-full w-full object-cover object-[78%_30%]" />
+          <div className="h-full w-full transition-transform duration-300 ease-out lg:[transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-10px),0)_scale(1.05)]">
+            <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
+              className="hero-photo h-full w-full object-cover object-[78%_30%]" />
+          </div>
           {/* blend into the navy: from below on phones, from the left on large screens */}
           <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/40 lg:via-20% lg:to-transparent lg:to-55%" aria-hidden />
         </div>
         {/* subtle gold glow behind the text */}
         <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-24">
           <div className="-mt-10 max-w-xl lg:mt-0 lg:max-w-[44%]">
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />Executive Advisor for Scaling CEOs
@@ -74,16 +85,37 @@ export default function Home() {
             </dl>
           </div>
         </div>
+        <a href="#about" className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/60 hover:text-gold lg:flex">
+          Scroll
+          <ChevronDown className="h-5 w-5 motion-safe:animate-[nudge_1.6s_ease-in-out_infinite]" aria-hidden />
+        </a>
+      </section>
+
+      {/* Moving strip of companies and milestones (all from Rich's own site) */}
+      <section aria-label="Experience across" className="marquee overflow-hidden border-b border-line bg-white py-5">
+        <div className="marquee-track flex w-max items-center">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
+              {['Coca-Cola', 'Danone', 'P&G', 'Johnson & Johnson', 'Pocari Sweat Vietnam', 'Gradion', 'EO Vietnam', 'Chicago Booth MBA', '45+ racing podiums'].map((x) => (
+                <li key={x} className="flex items-center whitespace-nowrap px-6 text-lg font-extrabold uppercase tracking-wider text-navy/70 sm:text-xl">
+                  {x}<span className="ml-12 h-2 w-2 rotate-45 bg-gold" aria-hidden />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </section>
 
       {/* About */}
-      <section className="relative overflow-hidden bg-white">
+      <section id="about" className="relative scroll-mt-20 overflow-hidden bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
           {/* Portrait with gold offset frame */}
-          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+          <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
             <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
-            <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
-              className="relative aspect-[2/3] w-full rounded-2xl object-cover shadow-xl" />
+            <TiltCard>
+              <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
+                className="relative aspect-[2/3] w-full rounded-2xl object-cover shadow-xl" />
+            </TiltCard>
             <div className="absolute -bottom-6 left-6 rounded-xl bg-navy px-5 py-4 text-white shadow-lg">
               <p className="text-3xl font-extrabold leading-none text-gold">30+</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">years operating</p>
@@ -91,7 +123,7 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
@@ -99,7 +131,7 @@ export default function Home() {
               Chief of Staff, and Board-level leader across <strong>16+ countries</strong> in Asia, Europe, and the Middle East.
             </p>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="reveal-right mt-8 grid gap-5 sm:grid-cols-2">
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-5 w-5" aria-hidden /></span>
                 <h3 className="mt-4 text-lg font-bold text-navy">Business Scaling</h3>
@@ -126,7 +158,7 @@ export default function Home() {
       {/* What I've learned */}
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-          <header className="mx-auto max-w-3xl text-center">
+          <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />
               Why leaders invite me in
@@ -146,10 +178,10 @@ export default function Home() {
             </p>
           </header>
 
-          <div className="mt-8 md:mt-10"><AudienceTabs /></div>
+          <div className="reveal mt-8 md:mt-10"><AudienceTabs /></div>
 
           {/* The common core — compact numbered list on phones, 3 columns on larger screens */}
-          <div className="mt-10 rounded-2xl bg-navy px-6 py-7 text-white md:mt-12 md:p-12">
+          <div className="reveal mt-10 rounded-2xl bg-navy px-6 py-7 text-white md:mt-12 md:p-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold md:text-center md:text-sm">Across all three situations</p>
             <h3 className="mt-1 text-xl font-extrabold md:mt-2 md:text-center md:text-3xl">The work is the same at its core</h3>
             <div className="relative mt-5 md:mt-10">
@@ -192,41 +224,31 @@ export default function Home() {
       {/* Testimonials */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 md:pb-28 md:pt-14">
-          <div className="max-w-3xl">
+          <div className="reveal max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">In their words</p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
           </div>
 
-          {/* Featured quote */}
-          <figure className="relative mt-8 overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-12">
-            <Quote className="absolute -right-4 -top-4 h-40 w-40 text-white/5" aria-hidden />
-            <Quote className="h-9 w-9 text-gold" aria-hidden />
-            <blockquote className="relative mt-4 text-xl leading-relaxed md:text-2xl">{featured.quote}</blockquote>
-            <figcaption className="relative mt-8 flex items-center gap-4">
-              <img src={featured.photo} alt={featured.name} className="h-16 w-16 rounded-full object-cover ring-2 ring-gold" />
-              <div>
-                <p className="text-lg font-bold">{featured.name}</p>
-                <p className="text-sm text-gold">{featured.role}</p>
-              </div>
-            </figcaption>
-          </figure>
+          <div className="reveal mt-10"><TestimonialShowcase items={testimonials} /></div>
+        </div>
+      </section>
 
-          {/* The rest */}
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {others.map((t) => (
-              <figure key={t.name} className="flex flex-col rounded-2xl border border-line bg-cream/50 p-6 transition hover:-translate-y-0.5 hover:shadow-md">
-                <Quote className="h-6 w-6 text-gold-deep" aria-hidden />
-                <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-ink/90">{t.quote}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                  <img src={t.photo} alt={t.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  <div>
-                    <p className="font-bold text-navy">{t.name}</p>
-                    <p className="text-xs leading-snug text-gray">{t.role}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
+      {/* Latest from the blog */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="reveal flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-dark">Insights</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">Latest from the Blog</h2>
+              <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            </div>
+            <Link href="/blog" className="group inline-flex items-center gap-2 font-bold text-navy hover:underline">
+              All articles <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {latest.map((p) => <div key={p.slug} className="reveal"><PostCard post={p} /></div>)}
           </div>
         </div>
       </section>

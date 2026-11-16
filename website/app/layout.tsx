@@ -23,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${nunito.variable} ${playfair.variable} ${greatVibes.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Providers>
+          <div className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-gold" aria-hidden />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
