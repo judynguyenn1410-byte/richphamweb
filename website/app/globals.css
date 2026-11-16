@@ -12,6 +12,7 @@
   --color-line: #e5e5e5;
   --color-error: #df3131;
   --font-sans: var(--font-nunito-sans);
+  --font-serif: var(--font-playfair);
 }
 
 html { scroll-behavior: smooth; }

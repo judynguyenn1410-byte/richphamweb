@@ -101,18 +101,25 @@ export default function Home() {
       {/* What I've learned */}
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-          <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">Why leaders invite me in</p>
-            <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
-            <p className="mt-8 text-lg leading-relaxed text-ink/80">
+          <header className="mx-auto max-w-3xl text-center">
+            <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />
+              Why leaders invite me in
+              <span className="h-px w-10 bg-gold" aria-hidden />
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-5xl">What I’ve Learned</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
               Over the years, I’ve learned that businesses rarely stall because of strategy or effort.
             </p>
-            <p className="mt-3 text-xl font-bold leading-snug text-navy sm:text-2xl">
-              They stall because the leadership system that created early success no longer fits the scale of the company.
+            <blockquote className="mx-auto mt-8 max-w-2xl border-y border-gold/60 py-8">
+              <p className="font-serif text-2xl italic leading-snug text-navy sm:text-3xl">
+                “They stall because the leadership system that created early success no longer fits the scale of the company.”
+              </p>
+            </blockquote>
+            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-ink/70">
+              That tension shows up differently depending on who is at the top.
             </p>
-            <p className="mt-3 text-lg leading-relaxed text-ink/80">That tension shows up differently depending on who is at the top.</p>
-          </div>
+          </header>
 
           <div className="mt-12"><AudienceTabs /></div>
 
