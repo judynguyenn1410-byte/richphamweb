@@ -163,28 +163,24 @@ export default function Home() {
 
           <div className="reveal mt-8 md:mt-10"><AudienceTabs /></div>
 
-          {/* The common core — compact numbered list on phones, 3 columns on larger screens */}
-          <div className="reveal mt-10 rounded-2xl bg-navy px-6 py-7 text-white md:mt-12 md:p-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold md:text-center md:text-sm">Across all three situations</p>
-            <h3 className="mt-1 text-xl font-extrabold md:mt-2 md:text-center md:text-3xl">The work is the same at its core</h3>
-            <div className="relative mt-5 md:mt-10">
-              {/* connector: vertical on phones, horizontal on larger screens */}
-              <span className="absolute bottom-4 left-4 top-4 w-px bg-gold/40 md:hidden" aria-hidden />
-              <span className="absolute left-[16.66%] right-[16.66%] top-6 hidden h-px bg-gold/40 md:block" aria-hidden />
-              <ol className="relative space-y-3 md:grid md:grid-cols-3 md:gap-6 md:space-y-0">
+          {/* The common core — one slim strip */}
+          <div className="reveal mt-10 rounded-2xl bg-navy px-6 py-6 text-white md:mt-12 md:px-8">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+              <div className="shrink-0 lg:w-52">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Across all three situations</p>
+                <h3 className="mt-1 text-lg font-extrabold leading-snug">The work is the same at its core</h3>
+              </div>
+              <ol className="grid flex-1 gap-3 sm:grid-cols-3 lg:border-l lg:border-white/15 lg:pl-8">
                 {['Clarify decisions', 'Build leadership confidence', 'Remove the bottlenecks that limit scale'].map((x, i) => (
-                  <li key={x} className="flex items-center gap-4 md:flex-col md:text-center">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-extrabold text-navy ring-4 ring-navy md:h-12 md:w-12 md:text-lg md:ring-8">
+                  <li key={x} className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-navy">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-bold md:max-w-[14rem] md:text-lg">{x}</span>
+                    <span className="text-sm font-bold leading-snug">{x}</span>
                   </li>
                 ))}
               </ol>
-            </div>
-            <div className="mt-6 flex flex-col gap-4 border-t border-white/15 pt-5 md:mt-10 md:flex-row md:items-center md:justify-between md:pt-8">
-              <p className="text-sm text-white/85 md:text-base">If you recognize your situation here, that’s usually the right moment to start the conversation.</p>
-              <Link href="/contact" className="shrink-0 self-start rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-navy hover:bg-gold-deep md:self-auto md:px-7 md:py-3 md:text-base">
+              <Link href="/contact" className="shrink-0 self-start rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-deep lg:self-auto">
                 Start the Conversation
               </Link>
             </div>
