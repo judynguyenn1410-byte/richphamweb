@@ -53,8 +53,8 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
       {/* Map */}
-      <div className="relative overflow-hidden rounded-2xl bg-white/[0.03] ring-1 ring-white/10">
-        <div className="absolute left-3 top-3 z-10 flex rounded-full bg-navy-deep/80 p-1 text-xs font-bold backdrop-blur">
+      <div className="relative overflow-hidden rounded-2xl bg-cream shadow-2xl shadow-black/30 ring-1 ring-gold/40">
+        <div className="absolute left-3 top-3 z-10 flex rounded-full bg-navy p-1 text-xs font-bold shadow-md">
           {[['World', false], ['Southeast Asia', true]].map(([label, z]) => (
             <button key={String(label)} type="button" onClick={() => setZoomed(z as boolean)}
               className={`rounded-full px-3 py-1.5 transition ${zoomed === z ? 'bg-gold text-navy' : 'text-white/80 hover:text-white'}`}>
@@ -64,31 +64,31 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
         </div>
 
         <svg viewBox={vb.join(' ')} className="block h-auto w-full" role="img" aria-label="World map highlighting the countries where Rich Pham has led">
-          <g fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.18)" strokeWidth={0.5 * scale}>
+          <g fill="rgba(17,47,91,0.16)" stroke="#fffdf0" strokeWidth={0.6 * scale}>
             {data.land.map((d, i) => <path key={i} d={d} />)}
           </g>
           {data.places.filter((p) => p.d).map((p) => (
             <path key={p.key} d={p.d} strokeWidth={0.8 * scale}
-              className={`cursor-pointer stroke-navy transition-colors ${active === p.key ? 'fill-gold' : 'fill-gold/55 hover:fill-gold'}`}
+              className={`cursor-pointer stroke-navy transition-colors ${active === p.key ? 'fill-gold-deep' : 'fill-gold-deep/70 hover:fill-gold-deep'}`}
               onMouseEnter={() => setActive(p.key)} onClick={() => pick(p.key)} />
           ))}
           {data.places.map((p) => (
             <g key={p.key} transform={`translate(${p.x} ${p.y}) scale(${scale})`} className="cursor-pointer"
               onMouseEnter={() => setActive(p.key)} onClick={() => pick(p.key)}>
-              <circle r={14} className={`fill-gold/30 ${active === p.key ? '' : 'motion-safe:animate-ping'}`} style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
-              <circle r={5.5} className="fill-gold stroke-navy" strokeWidth={2} />
+              <circle r={14} className={`fill-navy/25 ${active === p.key ? '' : 'motion-safe:animate-ping'}`} style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
+              <circle r={5.5} className="fill-navy stroke-gold" strokeWidth={2.5} />
             </g>
           ))}
         </svg>
 
         {/* Pop-up for the selected country */}
         {current && (
-          <div className={`pointer-events-none absolute z-10 w-56 -translate-x-1/2 rounded-xl bg-white p-4 text-navy shadow-2xl ${
+          <div className={`pointer-events-none absolute z-10 w-56 -translate-x-1/2 rounded-xl bg-navy p-4 text-white shadow-2xl ring-1 ring-gold/50 ${
               popBelow ? 'translate-y-[14px]' : '-translate-y-[calc(100%+14px)]'}`}
             style={{ left: `${popLeft}%`, top: `${popTop}%` }}>
-            <p className="flex items-center gap-2 font-extrabold"><MapPin className="h-4 w-4 text-gold-dark" aria-hidden />{current.name}</p>
-            {current.note && <p className="mt-1 text-sm leading-snug text-ink/75">{current.note}</p>}
-            <span className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white ${popBelow ? '-top-1.5' : '-bottom-1.5'}`} aria-hidden />
+            <p className="flex items-center gap-2 font-extrabold"><MapPin className="h-4 w-4 text-gold" aria-hidden />{current.name}</p>
+            {current.note && <p className="mt-1 text-sm leading-snug text-white/80">{current.note}</p>}
+            <span className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-navy ${popBelow ? '-top-1.5' : '-bottom-1.5'}`} aria-hidden />
           </div>
         )}
       </div>

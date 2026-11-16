@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Globe2, Layers, Settings2, Target, Trophy, Users } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Award, Flag, Globe2, HeartHandshake, Layers, Quote, Settings2, Target, Trophy, Users } from 'lucide-react'
 import { PostCard } from '@/components/site/PostCard'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { getAllPosts } from '@/lib/content/posts'
@@ -43,18 +44,6 @@ const racing = [
   ['Passion for Excellence', <>Committed to continuous improvement and team success.</>],
 ] as const
 
-function Cards({ items }: { items: readonly (readonly [string, React.ReactNode])[] }) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {items.map(([h, b]) => (
-        <div key={h} className="rounded-lg border-l-4 border-gold bg-white p-5 shadow-sm">
-          <h4 className="font-bold text-navy">{h}</h4>
-          <p className="mt-1">{b}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export default function AboutPage() {
   const worldMap = buildWorldMap()
@@ -195,15 +184,45 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-extrabold text-navy">Entrepreneurs&apos; Organization (EO) Vietnam</h2>
-          <blockquote className="mt-4 border-l-4 border-gold pl-4 text-lg italic">
-            “Leadership is about service. Community is built one contribution at a time.” <span className="not-italic">– Rich Pham</span>
-          </blockquote>
-          <div className="mt-6"><Cards items={eo} /></div>
+      {/* EO Vietnam */}
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          {/* Photo with the quote laid over it */}
+          <figure className="relative">
+            <img src="/media/8bf47d_e0439eefa4c64f72b61608450958afab.jpg" alt="Members of Entrepreneurs' Organization Vietnam"
+              className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl" />
+            <blockquote className="relative -mt-16 ml-4 mr-4 rounded-2xl bg-navy p-6 text-white shadow-2xl sm:ml-8 sm:mr-12 md:p-7">
+              <Quote className="h-6 w-6 text-gold" aria-hidden />
+              <p className="mt-3 font-serif text-xl italic leading-snug md:text-2xl">
+                “Leadership is about service. Community is built one contribution at a time.”
+              </p>
+              <footer className="mt-3 text-sm font-semibold text-gold">— Rich Pham</footer>
+            </blockquote>
+          </figure>
+
+          <div>
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />Giving back
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Entrepreneurs&apos; Organization (EO) Vietnam</h2>
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {eo.map(([title, body], i) => {
+                const Icon = [Flag, Award, Users, HeartHandshake][i] ?? Flag
+                return (
+                  <li key={title} className="group flex gap-5 py-5">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream text-navy ring-1 ring-gold/50 transition group-hover:bg-gold">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <div>
+                      <h3 className="font-bold text-navy">{title}</h3>
+                      <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{body}</p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </div>
-        <img src="/media/8bf47d_e0439eefa4c64f72b61608450958afab.jpg" alt="Entrepreneurs' Organization Vietnam" className="w-full rounded-lg object-cover" />
       </section>
 
       {/* Global experience — interactive map */}
@@ -246,12 +265,52 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-extrabold text-navy">World-Class Racing Driver</h2>
-          <div className="mt-6"><Cards items={racing} /></div>
+      {/* Racing — dramatic, full-bleed black & white */}
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        <img src="/media/39abad_fc58ca1f23554d0fbcbf391fc3de20a6.jpg" alt="Rich Pham in his race car"
+          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[60%_30%] opacity-60 lg:w-[62%] lg:opacity-100" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/30 lg:via-black/70 lg:via-40% lg:to-transparent lg:to-75%" aria-hidden />
+        {/* checkered-flag strip */}
+        <div className="absolute inset-x-0 top-0 h-3 opacity-80 [background:repeating-conic-gradient(#fff_0_25%,#000_0_50%)_0_0/12px_12px]" aria-hidden />
+
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+          <div className="max-w-xl">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />Beyond the boardroom
+            </p>
+            <h2 className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
+              World-Class <span className="font-serif font-semibold italic text-gold">Racing Driver</span>
+            </h2>
+
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-white/15 py-6">
+              <div>
+                <dt className="sr-only">Podium finishes</dt>
+                <dd className="text-5xl font-extrabold text-gold"><CountUp to={45} suffix="+" /></dd>
+                <p className="mt-1 text-sm text-white/75">podium finishes</p>
+              </div>
+              <div>
+                <dt className="sr-only">Continents</dt>
+                <dd className="text-5xl font-extrabold text-gold"><CountUp to={3} /></dd>
+                <p className="mt-1 text-sm text-white/75">continents competed on</p>
+              </div>
+            </dl>
+
+            <ul className="mt-8 space-y-5">
+              {racing.map(([title, body]) => (
+                <li key={title} className="flex gap-4">
+                  <span className="mt-2 h-2 w-6 shrink-0 rounded-full bg-gold" aria-hidden />
+                  <div><h3 className="font-bold">{title}</h3><p className="mt-0.5 text-white/80">{body}</p></div>
+                </li>
+              ))}
+            </ul>
+
+            <Link href="/post/how-to-find-your-competitive-edge-on-and-off-the-race-track"
+              className="group mt-10 inline-flex items-center gap-2 rounded-full border border-gold px-6 py-3 font-bold text-gold transition hover:bg-gold hover:text-black">
+              Business lessons from the track
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
         </div>
-        <img src="/media/39abad_fc58ca1f23554d0fbcbf391fc3de20a6.jpg" alt="Rich Pham racing" className="w-full rounded-lg object-cover" />
       </section>
 
       <section className="bg-cream">
