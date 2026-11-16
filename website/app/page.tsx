@@ -27,11 +27,12 @@ export default function Home() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <img src="/media/39abad_00c68ef786854d2e95d87941c2e65f3e.jpg" alt="Rich Pham"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-right opacity-40 md:opacity-60" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent" />
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center] md:object-right" />
+        {/* Darken only behind the text so the photo (and Rich's face) stays clear */}
+        <div className="absolute inset-0 -z-10 bg-navy/55 md:bg-transparent md:bg-gradient-to-r md:from-navy/90 md:from-0% md:via-navy/60 md:via-35% md:to-transparent md:to-60%" />
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-36">
           <div className="max-w-xl">
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Unlock the Bottlenecks of Your Business</h1>
+            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Work on Your Business, Not in Your Business</h1>
             <p className="mt-6 text-lg text-white/90">
               After early success, growth depends less on effort and more on how leadership decisions are made. With over{' '}
               <strong>three decades of hands-on experience</strong>, I work with founders, CEOs, and owners navigating that shift,
