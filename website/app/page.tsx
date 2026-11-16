@@ -91,21 +91,6 @@ export default function Home() {
         </a>
       </section>
 
-      {/* Moving strip of companies and milestones (all from Rich's own site) */}
-      <section aria-label="Experience across" className="marquee overflow-hidden border-b border-line bg-white py-5">
-        <div className="marquee-track flex w-max items-center">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {['Coca-Cola', 'Danone', 'P&G', 'Johnson & Johnson', 'Pocari Sweat Vietnam', 'Gradion', 'EO Vietnam', 'Chicago Booth MBA', '45+ racing podiums'].map((x) => (
-                <li key={x} className="flex items-center whitespace-nowrap px-6 text-lg font-extrabold uppercase tracking-wider text-navy/70 sm:text-xl">
-                  {x}<span className="ml-12 h-2 w-2 rotate-45 bg-gold" aria-hidden />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-
       {/* About */}
       <section id="about" className="relative scroll-mt-20 overflow-hidden bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
