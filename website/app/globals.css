@@ -39,3 +39,11 @@ body {
 .prose-post img { border-radius: 8px; width: 100%; height: auto; }
 .prose-post strong { font-weight: 700; }
 
+
+/* Home hero entrance: photo settles in, text rises in one line at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: hero-photo 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-rise { animation: hero-rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+}
+@keyframes hero-photo { from { transform: scale(1.08); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+@keyframes hero-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }

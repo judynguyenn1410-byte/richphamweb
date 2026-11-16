@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { Quote, RefreshCw, TrendingUp } from 'lucide-react'
+import { ArrowRight, Quote, RefreshCw, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
+import { CountUp } from '@/components/site/CountUp'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
 
@@ -27,25 +28,52 @@ export default function Home() {
   const [featured, ...others] = testimonials
   return (
     <>
-      {/* Hero */}
+      {/* Hero — text on solid navy (left), HD photo (right) blending into it */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
-        <img src="/media/39abad_00c68ef786854d2e95d87941c2e65f3e.jpg" alt="Rich Pham"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center] md:object-right" />
-        {/* Darken only behind the text so the photo (and Rich's face) stays clear */}
-        <div className="absolute inset-0 -z-10 bg-navy/55 md:bg-transparent md:bg-gradient-to-r md:from-navy/90 md:from-0% md:via-navy/60 md:via-35% md:to-transparent md:to-60%" />
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-36">
-          <div className="max-w-xl">
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Work on Your Business, Not in Your Business</h1>
-            <p className="mt-6 text-lg text-white/90">
-              With over <strong>three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth, strengthen
-              leadership, and make better decisions.
+        {/* Photo: on top for phones, right-hand side for larger screens */}
+        <div className="relative h-[300px] overflow-hidden sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
+          <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
+            className="hero-photo h-full w-full object-cover object-[78%_30%]" />
+          {/* blend into the navy: from below on phones, from the left on large screens */}
+          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/40 lg:via-20% lg:to-transparent lg:to-55%" aria-hidden />
+        </div>
+        {/* subtle gold glow behind the text */}
+        <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
+
+        <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-24">
+          <div className="-mt-10 max-w-xl lg:mt-0 lg:max-w-[44%]">
+            <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+              <span className="h-px w-10 bg-gold" aria-hidden />Executive Advisor for Scaling CEOs
             </p>
-            <Link href="/contact" className="mt-8 inline-block rounded-full bg-gold px-8 py-3.5 font-bold text-navy hover:bg-gold-deep">
-              Start the Conversation
-            </Link>
-            <dl className="mt-12 flex gap-12">
-              <div><dt className="sr-only">Years</dt><dd className="text-4xl font-extrabold text-gold">30+</dd><p className="text-sm text-white/80">years of operating experience</p></div>
-              <div><dt className="sr-only">Countries</dt><dd className="text-4xl font-extrabold text-gold">16+</dd><p className="text-sm text-white/80">countries served as C-level leaders</p></div>
+            <h1 className="hero-rise mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.4rem]" style={{ '--d': '0.25s' } as React.CSSProperties}>
+              Work on Your Business,{' '}
+              <span className="block font-serif font-semibold italic text-gold">Not in Your Business</span>
+            </h1>
+            <p className="hero-rise mt-6 text-lg leading-relaxed text-white/85" style={{ '--d': '0.4s' } as React.CSSProperties}>
+              With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
+              strengthen leadership, and make better decisions.
+            </p>
+            <div className="hero-rise mt-8 flex flex-wrap items-center gap-4" style={{ '--d': '0.55s' } as React.CSSProperties}>
+              <Link href="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-navy shadow-lg shadow-gold/20 transition hover:-translate-y-0.5 hover:bg-gold-deep">
+                Start the Conversation
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+              </Link>
+              <Link href="/about" className="font-semibold text-white/85 underline-offset-4 hover:text-gold hover:underline">
+                Meet Rich
+              </Link>
+            </div>
+            <dl className="hero-rise mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-8" style={{ '--d': '0.7s' } as React.CSSProperties}>
+              <div>
+                <dt className="sr-only">Years of operating experience</dt>
+                <dd className="text-4xl font-extrabold text-gold sm:text-5xl"><CountUp to={30} suffix="+" /></dd>
+                <p className="mt-1 text-sm text-white/75">years of operating experience</p>
+              </div>
+              <div>
+                <dt className="sr-only">Countries served as C-level leader</dt>
+                <dd className="text-4xl font-extrabold text-gold sm:text-5xl"><CountUp to={16} suffix="+" /></dd>
+                <p className="mt-1 text-sm text-white/75">countries served as C-level leaders</p>
+              </div>
             </dl>
           </div>
         </div>
