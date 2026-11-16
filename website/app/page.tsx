@@ -98,24 +98,44 @@ export default function Home() {
 
       {/* What I've learned */}
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-extrabold text-navy">What I’ve Learned <span className="block text-xl font-semibold text-gray">(and Why Leaders Invite Me In)</span></h2>
-          <p className="mt-5 max-w-3xl text-lg">
-            Over the years, I’ve learned that businesses rarely stall because of strategy or effort. They stall because the leadership system that
-            created early success no longer fits the scale of the company. That tension shows up differently depending on who is at the top.
-          </p>
-          <div className="mt-10"><AudienceTabs /></div>
-          <div className="mt-12 rounded-lg bg-navy p-8 text-white">
-            <p className="text-lg">Across all three situations, <strong className="text-gold">the work is the same at its core</strong>:</p>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-              {['Clarify decisions', 'Build leadership confidence', 'Remove the bottlenecks that limit scale'].map((x) => (
-                <li key={x} className="rounded-md bg-white/10 px-4 py-3 font-semibold">{x}</li>
-              ))}
-            </ul>
-            <p className="mt-6">
-              If you recognize your situation here, that’s usually the right moment to{' '}
-              <Link href="/contact" className="font-bold text-gold underline">start the conversation</Link>.
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+          <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">Why leaders invite me in</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
+              <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            </div>
+            <p className="text-lg leading-relaxed">
+              Over the years, I’ve learned that businesses rarely stall because of strategy or effort. They stall because the leadership system that
+              created early success no longer fits the scale of the company. That tension shows up differently depending on who is at the top.
             </p>
+          </div>
+
+          <div className="mt-12"><AudienceTabs /></div>
+
+          {/* The common core */}
+          <div className="mt-12 rounded-2xl bg-navy p-8 text-white md:p-12">
+            <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-gold">Across all three situations</p>
+            <h3 className="mt-2 text-center text-2xl font-extrabold md:text-3xl">The work is the same at its core</h3>
+            <div className="relative mt-10">
+            <span className="absolute left-[16.66%] right-[16.66%] top-6 hidden h-px bg-gold/40 md:block" aria-hidden />
+            <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
+              {['Clarify decisions', 'Build leadership confidence', 'Remove the bottlenecks that limit scale'].map((x, i) => (
+                <li key={x} className="relative flex flex-col items-center text-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-lg font-extrabold text-navy ring-8 ring-navy">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="mt-4 max-w-[14rem] text-lg font-bold">{x}</span>
+                </li>
+              ))}
+            </ol>
+            </div>
+            <div className="mt-10 flex flex-col items-center gap-4 border-t border-white/15 pt-8 text-center md:flex-row md:justify-between md:text-left">
+              <p className="text-white/90">If you recognize your situation here, that’s usually the right moment to start the conversation.</p>
+              <Link href="/contact" className="shrink-0 rounded-full bg-gold px-7 py-3 font-bold text-navy hover:bg-gold-deep">
+                Start the Conversation
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { Building2, CircleCheck, Eye, Handshake, TrendingUp, UserRound } from 'lucide-react'
 
 type Tab = {
   key: string
@@ -50,11 +51,28 @@ const TABS: Tab[] = [
   },
 ]
 
-function List({ label, items }: { label: string; items: string[] }) {
+const ICONS = { founders: UserRound, ceos: Building2, companies: TrendingUp } as const
+
+function Column({ icon: Icon, label, items, tone }: {
+  icon: React.ComponentType<{ className?: string }>; label: string; items: string[]; tone: 'muted' | 'navy' | 'gold'
+}) {
+  const box = tone === 'navy' ? 'bg-navy text-white' : tone === 'gold' ? 'bg-gold/15 text-ink ring-1 ring-gold/50' : 'bg-cream text-ink'
+  const head = tone === 'navy' ? 'text-gold' : 'text-navy'
+  const dot = tone === 'navy' ? 'bg-gold' : 'bg-navy'
   return (
-    <div>
-      <p className="font-bold text-navy">{label}</p>
-      <ul className="mt-2 list-disc space-y-1 pl-5">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+    <div className={`flex flex-col rounded-xl p-6 ${box}`}>
+      <div className="flex items-center gap-3">
+        <Icon className={`h-5 w-5 shrink-0 ${head}`} />
+        <p className={`text-sm font-extrabold uppercase tracking-wide ${head}`}>{label.replace(/:$/, '')}</p>
+      </div>
+      <ul className="mt-4 space-y-3">
+        {items.map((i) => (
+          <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+            <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden />
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -63,22 +81,31 @@ export function AudienceTabs() {
   const [active, setActive] = useState(TABS[0].key)
   const tab = TABS.find((t) => t.key === active) ?? TABS[0]
   return (
-    <div>
-      <div role="tablist" aria-label="Who I work with" className="flex flex-wrap gap-2">
-        {TABS.map((t) => (
-          <button key={t.key} role="tab" type="button" aria-selected={t.key === active} onClick={() => setActive(t.key)}
-            className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${t.key === active ? 'bg-navy text-white' : 'bg-white text-navy ring-1 ring-navy/30 hover:ring-navy'}`}>
-            {t.label}
-          </button>
-        ))}
+    <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
+      {/* Tabs: a segmented bar attached to the panel */}
+      <div role="tablist" aria-label="Who I work with" className="grid grid-cols-3 border-b border-line">
+        {TABS.map((t) => {
+          const Icon = ICONS[t.key as keyof typeof ICONS]
+          const on = t.key === active
+          return (
+            <button key={t.key} role="tab" type="button" aria-selected={on} onClick={() => setActive(t.key)}
+              className={`relative flex flex-col items-center justify-center gap-2 px-2 py-4 text-center text-xs font-bold transition sm:flex-row sm:text-[15px] ${
+                on ? 'bg-white text-navy' : 'bg-cream/60 text-gray hover:bg-cream hover:text-navy'}`}>
+              <Icon className={`h-5 w-5 ${on ? 'text-gold-deep' : ''}`} />
+              {t.label}
+              <span className={`absolute inset-x-0 bottom-0 h-1 ${on ? 'bg-gold' : 'bg-transparent'}`} aria-hidden />
+            </button>
+          )
+        })}
       </div>
-      <div role="tabpanel" className="mt-8 rounded-lg bg-white p-6 shadow-sm md:p-10">
-        <div className="space-y-6">
-          <h3 className="text-2xl font-extrabold text-navy">{tab.title}</h3>
-          <p className="text-lg">{tab.lesson}</p>
-          <List label={tab.seeLabel} items={tab.see} />
-          <List label={tab.helpsLabel} items={tab.helps} />
-          <List label={tab.inviteLabel} items={tab.invite} />
+
+      <div role="tabpanel" className="p-6 md:p-10">
+        <h3 className="text-2xl font-extrabold text-navy md:text-3xl">{tab.title}</h3>
+        <p className="mt-5 border-l-4 border-gold pl-5 text-lg italic leading-relaxed md:text-xl">{tab.lesson}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <Column icon={Eye} label={tab.seeLabel} items={tab.see} tone="muted" />
+          <Column icon={CircleCheck} label={tab.helpsLabel} items={tab.helps} tone="gold" />
+          <Column icon={Handshake} label={tab.inviteLabel} items={tab.invite} tone="navy" />
         </div>
       </div>
     </div>
