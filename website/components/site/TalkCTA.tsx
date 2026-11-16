@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Check, Mic } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { PointerVars } from './PointerVars'
 
 /** Closing call-to-action used at the bottom of every page (except Contact, which is the destination). */
@@ -7,6 +7,10 @@ export function TalkCTA() {
   return (
     <section className="group/cta relative isolate overflow-hidden bg-navy text-white">
       <PointerVars />
+      {/* Blurred working-session photo behind everything, tinted navy so the text stays readable */}
+      <img src="/media/cta-background-blur.jpg" alt="" aria-hidden
+        className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover object-[50%_40%]" />
+      <div className="absolute inset-0 -z-10 bg-navy/80" aria-hidden />
       {/* soft spotlight that follows the mouse */}
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/cta:opacity-100"
         style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.14), transparent 60%)' }} aria-hidden />
@@ -38,10 +42,6 @@ export function TalkCTA() {
               Start the Conversation
               <ArrowRight className="h-5 w-5 transition group-hover/btn:translate-x-1" aria-hidden />
             </Link>
-            <Link href="/contact?topic=speaking#form"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold transition hover:border-gold hover:text-gold">
-              <Mic className="h-4 w-4" aria-hidden /> Invite Rich to Speak
-            </Link>
           </div>
         </div>
 
@@ -54,7 +54,6 @@ export function TalkCTA() {
             </div>
           </div>
           <p className="mt-6 font-signature text-5xl leading-none text-gold">Rich Pham</p>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Executive Advisor for Scaling CEOs</p>
         </div>
       </div>
     </section>
