@@ -28,12 +28,12 @@ export function buildWorldMap() {
   const path = geoPath(projection)
 
   const detailed = toFeatures(world50) // has small countries such as Singapore
-  const highlightIds = new Set(PLACES.map((p) => p.id))
+  const highlightIds = new Set(PLACES.flatMap((p) => (p.id ? [p.id] : [])))
 
   return {
     land: base.features.filter((f) => !highlightIds.has(String(f.id))).map((f) => round(path(f))),
     places: PLACES.map((p) => {
-      const shape = detailed.features.find((f) => String(f.id) === p.id)
+      const shape = p.id ? detailed.features.find((f) => String(f.id) === p.id) : undefined
       const [x, y] = projection(p.pin) ?? [0, 0]
       const [[x0, y0], [x1, y1]] = shape ? path.bounds(shape) : [[x, y], [x, y]]
       return { ...p, d: shape ? round(path(shape)) : '', x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, box: [x0, y0, x1, y1] as const }

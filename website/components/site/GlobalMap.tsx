@@ -6,8 +6,9 @@ import type { WorldMapData } from '@/lib/map/world'
 const W = 960, H = 470
 type Box = [number, number, number, number] // x, y, width, height
 
-/** Box around all highlighted places, padded and stretched to the map's shape. */
-function regionBox(places: WorldMapData['places']): Box {
+/** Box around the Southeast Asia places, padded and stretched to the map's shape. */
+function regionBox(all: WorldMapData['places']): Box {
+  const places = all.filter((p) => p.sea)
   const xs = places.flatMap((p) => [p.box[0], p.box[2], p.x]), ys = places.flatMap((p) => [p.box[1], p.box[3], p.y])
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
   const pad = 40; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad
@@ -42,8 +43,12 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
   }, [zoomed])
 
   const scale = vb[2] / W // shrink pins/strokes as we zoom in so they stay the same size on screen
-  const current = data.places.find((p) => p.id === active)
-  const pick = (id: string) => { setActive(id); setZoomed(true) }
+  const current = data.places.find((p) => p.key === active)
+  // Keep the pop-up inside the map: flip below the pin near the top edge, and stay clear of the sides.
+  const popTop = current ? ((current.y - vb[1]) / vb[3]) * 100 : 0
+  const popLeft = current ? Math.min(85, Math.max(15, ((current.x - vb[0]) / vb[2]) * 100)) : 0
+  const popBelow = popTop < 40
+  const pick = (key: string) => { setActive(key); setZoomed(!!data.places.find((p) => p.key === key)?.sea) }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
@@ -62,15 +67,15 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
           <g fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.18)" strokeWidth={0.5 * scale}>
             {data.land.map((d, i) => <path key={i} d={d} />)}
           </g>
-          {data.places.map((p) => (
-            <path key={p.id} d={p.d} strokeWidth={0.8 * scale}
-              className={`cursor-pointer stroke-navy transition-colors ${active === p.id ? 'fill-gold' : 'fill-gold/70 hover:fill-gold'}`}
-              onMouseEnter={() => setActive(p.id)} onClick={() => pick(p.id)} />
+          {data.places.filter((p) => p.d).map((p) => (
+            <path key={p.key} d={p.d} strokeWidth={0.8 * scale}
+              className={`cursor-pointer stroke-navy transition-colors ${active === p.key ? 'fill-gold' : 'fill-gold/55 hover:fill-gold'}`}
+              onMouseEnter={() => setActive(p.key)} onClick={() => pick(p.key)} />
           ))}
           {data.places.map((p) => (
-            <g key={p.id} transform={`translate(${p.x} ${p.y}) scale(${scale})`} className="cursor-pointer"
-              onMouseEnter={() => setActive(p.id)} onClick={() => pick(p.id)}>
-              <circle r={14} className={`fill-gold/30 ${active === p.id ? '' : 'motion-safe:animate-ping'}`} style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
+            <g key={p.key} transform={`translate(${p.x} ${p.y}) scale(${scale})`} className="cursor-pointer"
+              onMouseEnter={() => setActive(p.key)} onClick={() => pick(p.key)}>
+              <circle r={14} className={`fill-gold/30 ${active === p.key ? '' : 'motion-safe:animate-ping'}`} style={{ transformOrigin: 'center', transformBox: 'fill-box' }} />
               <circle r={5.5} className="fill-gold stroke-navy" strokeWidth={2} />
             </g>
           ))}
@@ -78,11 +83,12 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
 
         {/* Pop-up for the selected country */}
         {current && (
-          <div className="pointer-events-none absolute z-10 w-56 -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-xl bg-white p-4 text-navy shadow-2xl"
-            style={{ left: `${((current.x - vb[0]) / vb[2]) * 100}%`, top: `${((current.y - vb[1]) / vb[3]) * 100}%` }}>
+          <div className={`pointer-events-none absolute z-10 w-56 -translate-x-1/2 rounded-xl bg-white p-4 text-navy shadow-2xl ${
+              popBelow ? 'translate-y-[14px]' : '-translate-y-[calc(100%+14px)]'}`}
+            style={{ left: `${popLeft}%`, top: `${popTop}%` }}>
             <p className="flex items-center gap-2 font-extrabold"><MapPin className="h-4 w-4 text-gold-dark" aria-hidden />{current.name}</p>
             {current.note && <p className="mt-1 text-sm leading-snug text-ink/75">{current.note}</p>}
-            <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" aria-hidden />
+            <span className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white ${popBelow ? '-top-1.5' : '-bottom-1.5'}`} aria-hidden />
           </div>
         )}
       </div>
@@ -90,16 +96,16 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
       {/* Country list — also works with keyboard and on phones */}
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Where I’ve led</p>
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
           {data.places.map((p) => (
-            <li key={p.id}>
-              <button type="button" onMouseEnter={() => setActive(p.id)} onFocus={() => setActive(p.id)} onClick={() => pick(p.id)}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition ${
-                  active === p.id ? 'bg-gold text-navy' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]'}`}>
+            <li key={p.key}>
+              <button type="button" onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onClick={() => pick(p.key)}
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left transition ${
+                  active === p.key ? 'bg-gold text-navy' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]'}`}>
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden />
                 <span>
                   <span className="block font-bold">{p.name}</span>
-                  {p.note && <span className={`block text-xs ${active === p.id ? 'text-navy/75' : 'text-white/60'}`}>{p.note}</span>}
+                  {p.note && <span className={`block text-xs ${active === p.key ? 'text-navy/75' : 'text-white/60'}`}>{p.note}</span>}
                 </span>
               </button>
             </li>
