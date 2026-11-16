@@ -1,0 +1,31 @@
+// lib/forms/validate.ts — server-side checks for the contact and newsletter forms
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
+export type Result<T> = { ok: true; value: T } | { ok: false; error: string }
+
+export type ContactInput = { full_name: string; company: string; email: string; message: string }
+
+export function validateContact(body: unknown): Result<ContactInput> {
+  const b = (body ?? {}) as Record<string, unknown>
+  const full_name = str(b.full_name)
+  const company = str(b.company)
+  const email = str(b.email)
+  const message = str(b.message)
+  if (!full_name || full_name.length > 200) return { ok: false, error: 'Please enter your full name.' }
+  if (!company || company.length > 200) return { ok: false, error: 'Please enter your company name.' }
+  if (!EMAIL_RE.test(email) || email.length > 320) return { ok: false, error: 'Please enter a valid email address.' }
+  if (!message || message.length > 5000) return { ok: false, error: 'Please write a message (up to 5,000 characters).' }
+  return { ok: true, value: { full_name, company, email, message } }
+}
+
+export type NewsletterInput = { email: string }
+
+export function validateNewsletter(body: unknown): Result<NewsletterInput> {
+  const b = (body ?? {}) as Record<string, unknown>
+  const email = str(b.email).toLowerCase()
+  if (!EMAIL_RE.test(email) || email.length > 320) return { ok: false, error: 'Please enter a valid email address.' }
+  if (b.consent !== true && b.consent !== 'on' && b.consent !== 'true')
+    return { ok: false, error: 'Please tick the box to confirm you want the newsletter.' }
+  return { ok: true, value: { email } }
+}

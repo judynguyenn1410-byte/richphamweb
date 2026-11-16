@@ -1,0 +1,109 @@
+---
+name: dev-feature-plan
+description: >-
+  Turns an approved feature spec into a concrete build plan and task checklist — validates the feature branch, resolves dev-layer findings, writes impl-plan.md (phases, decisions, risks, estimates) and tasks.md (dependency-ordered checklist with acceptance criteria). Self-contained: no other skills are invoked. Use when the operator says "plan this feature" or "how do we build this", or when pm-epic-writing hands off a completed spec.
+---
+
+# Dev Feature Plan
+
+## Planning: the 5 Ds (Edge8 standard)
+
+Every plan, brief, PRD, spec or epic is structured on the five Ds, in this order. It is the core thing Edge8 teaches (A01). Never substitute another framework (Double Diamond, design-thinking "Discover/Define", "Develop/Deploy").
+
+1. **Define the problem.** A problem statement: who feels it, what it costs, why now. No success criteria here.
+2. **Discover the data.** What data is needed, what exists, what is new. Datasources, tables, migrations, fields and files live here.
+3. **Design the workflow.** The workflows and, for an application, the wireframes. The change list and build phases follow from them.
+4. **Determine the ROI.** The FAST goal (frequently discussed, ambitious, specific, transparent), the success measures and the return. Success lives here.
+5. **Definition of Done.** What counts as finished, where it deploys, and what people need to understand.
+
+Translates a completed, analyzed feature spec into an implementation plan and
+task list. Requires no client input after handoff.
+
+## Inputs
+
+- **Spec**: `.specify/features/{slug}/spec.md` (required)
+- **Dev findings**: `.specify/features/{slug}/dev-findings.md` (optional, from pm-epic-writing)
+
+## Step 1 — Validate the branch
+
+```bash
+git rev-parse --abbrev-ref HEAD
+```
+
+A feature branch is what `pm-epic-writing` created: `NNN-{slug}` (`^[0-9]{3,}-`).
+The spec directory carries **no** prefix — it is `.specify/features/{slug}/`, where
+`{slug}` is the branch name minus its numeric prefix. On a feature branch → confirm
+and check that directory exists. Not on one → warn ("Feature branches look like
+001-{slug}; `pm-epic-writing` creates them") and recommend switching to it, but
+**do not block** — the developer may proceed deliberately. No git repo → skip with a
+warning.
+
+## Step 2 — Load context
+
+Read the spec, `dev-findings.md` (if present), and the corresponding epic
+entry in `docs/product/epics.md`.
+
+## Step 3 — Phase 0: resolve dev findings
+
+For each HIGH finding in `dev-findings.md`: propose a concrete resolution
+(data model definition, technical constraint, threshold) and document it in a
+**Phase 0: Pre-Planning Decisions** section of the plan. A finding that needs
+human input gets flagged explicitly — never silently skipped.
+
+## Step 4 — Write the implementation plan
+
+Write `.specify/features/{slug}/impl-plan.md` — implementation-agnostic
+(*what* and *why*; the *how* happens during the build):
+
+- **Phase 0 — Outline & research**: what's in Phase 1, what's deferred, what
+  needs a prototype first, risks & assumptions (with mitigations)
+- **Phase 1 — Design & contracts**: system architecture and component
+  interactions, API contracts (endpoints, schemas, errors), data model,
+  UI/UX flow, testing strategy
+- **Phase 2+**: later milestones, each mapped to the spec requirements it
+  delivers
+
+Rules: number phases MVP-first; T-shirt effort (S/M/L/XL) per phase; call out
+cross-phase dependencies; every risk carries a mitigation.
+
+## Step 5 — Generate the task checklist (immediately, no pause)
+
+Write `.specify/features/{slug}/tasks.md`. Every task is specific enough to
+start without re-reading the spec — verb-first title, 1–2 sentence
+description, testable acceptance criteria, grouped by phase:
+
+```markdown
+## Phase {N}: {Phase Name}
+
+### Task {N}.{M}: {Verb + object}
+**Description**: {1–2 sentences}
+**Acceptance Criteria**:
+- [ ] {testable criterion — cites the spec criterion it satisfies}
+**Effort**: {S/M/L/XL}
+**Dependencies**: {Task N.M, …} or "None"
+```
+
+Mark `[P]` on tasks that can run in parallel. Order by dependency.
+
+## Step 6 — Mark the epic in flight
+
+In `docs/product/epic-status.md`: set the epic's At-a-glance row to `🔄 in flight`,
+pipeline `●●○○○` (stage 2 reached), and add one line to its Drilldown subsection —
+`Plan: .specify/features/{slug}/impl-plan.md · {n} tasks in {m} phases · {date}`.
+The file is PM-owned, but this is the one field the developer is expected to move;
+the PM's `pm-project-status` reads it to redraw the dashboard.
+
+## Step 7 — Summary
+
+```
+FEATURE PLAN COMPLETE
+─────────────────────
+Feature : {slug}
+Spec    : .specify/features/{slug}/spec.md
+Plan    : .specify/features/{slug}/impl-plan.md
+Tasks   : .specify/features/{slug}/tasks.md
+Dev findings resolved : {n}/{total} (unresolved: {IDs or "none"})
+
+NEXT: review impl-plan.md, then start dev-tdd on Task 1.1 — each test cites
+the acceptance criterion from spec.md it validates.
+```
