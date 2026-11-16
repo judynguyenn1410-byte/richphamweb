@@ -12,7 +12,6 @@ type Tab = {
   helps: string[]
   inviteLabel: string
   invite: string[]
-  image: string
 }
 
 const TABS: Tab[] = [
@@ -26,7 +25,6 @@ const TABS: Tab[] = [
     helps: ['Clarifying which decisions must stay with the founder', 'Moving the rest down with clear ownership and accountability', 'Building leadership confidence so the business can operate without constant escalation'],
     inviteLabel: 'This is usually when founders invite me in:',
     invite: ['They know they need to step back', 'They don’t want to lose control of what they built'],
-    image: '/media/39abad_e8cf0bbf897744c3aed81e8db736a825.jpg',
   },
   {
     key: 'ceos', label: 'For CEOs and Boards',
@@ -38,7 +36,6 @@ const TABS: Tab[] = [
     helps: ['Aligning authority, responsibility, and expectations at the top', 'Making decision ownership explicit so leaders can act with confidence', 'Reducing politics by removing ambiguity, not forcing compliance'],
     inviteLabel: 'This is when professional CEOs and boards invite me in:',
     invite: ['Results are expected', 'The system is working against them'],
-    image: '/media/39abad_01a33a163a4442da85df600ffce391ca.jpg',
   },
   {
     key: 'companies', label: 'For Companies',
@@ -50,7 +47,6 @@ const TABS: Tab[] = [
     helps: ['Fewer priorities, clearly owned', 'A leadership model that matches the company’s current size and complexity', 'Decision-making pushed to the right level so momentum returns'],
     inviteLabel: 'This is when leadership teams bring me in:',
     invite: ['Not to push harder', 'But to reset how the organization leads and decides'],
-    image: '/media/39abad_3c596fa29a4a47d8825ee594e93653da.jpg',
   },
 ]
 
@@ -76,7 +72,7 @@ export function AudienceTabs() {
           </button>
         ))}
       </div>
-      <div role="tabpanel" className="mt-8 grid items-start gap-8 rounded-lg bg-white p-6 shadow-sm md:grid-cols-[1fr_320px] md:p-10">
+      <div role="tabpanel" className="mt-8 rounded-lg bg-white p-6 shadow-sm md:p-10">
         <div className="space-y-6">
           <h3 className="text-2xl font-extrabold text-navy">{tab.title}</h3>
           <p className="text-lg">{tab.lesson}</p>
@@ -84,7 +80,6 @@ export function AudienceTabs() {
           <List label={tab.helpsLabel} items={tab.helps} />
           <List label={tab.inviteLabel} items={tab.invite} />
         </div>
-        <img src={tab.image} alt="" className="aspect-[2/3] w-full rounded-lg object-cover" />
       </div>
     </div>
   )
