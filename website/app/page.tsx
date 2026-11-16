@@ -59,9 +59,6 @@ export default function Home() {
                 Start the Conversation
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
               </Link>
-              <Link href="/about" className="font-semibold text-white/85 underline-offset-4 hover:text-gold hover:underline">
-                Meet Rich
-              </Link>
             </div>
             <dl className="hero-rise mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-8" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
