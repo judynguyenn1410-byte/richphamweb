@@ -166,7 +166,7 @@ export default function Home() {
 
       {/* Testimonials */}
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 md:pb-28 md:pt-14">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">In their words</p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
@@ -174,7 +174,7 @@ export default function Home() {
           </div>
 
           {/* Featured quote */}
-          <figure className="relative mt-12 overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-12">
+          <figure className="relative mt-8 overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-12">
             <Quote className="absolute -right-4 -top-4 h-40 w-40 text-white/5" aria-hidden />
             <Quote className="h-9 w-9 text-gold" aria-hidden />
             <blockquote className="relative mt-4 text-xl leading-relaxed md:text-2xl">{featured.quote}</blockquote>
