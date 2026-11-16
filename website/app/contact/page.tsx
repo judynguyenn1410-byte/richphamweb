@@ -1,59 +1,49 @@
 import type { Metadata } from 'next'
-import { Mic, Compass, Landmark } from 'lucide-react'
-import { ContactForm } from '@/components/site/ContactForm'
+import { ArrowDown, ExternalLink } from 'lucide-react'
+import { ContactExperience } from '@/components/site/ContactExperience'
 
 export const metadata: Metadata = { title: 'Contact' }
-
-const ways = [
-  { icon: Mic, title: 'Speaking', text: 'I speak on leadership, entrepreneurship, breaking through stereotypes, and the lessons I’ve learned from building and advising businesses. Let’s talk about your audience and how I can bring value to your event.' },
-  { icon: Compass, title: 'Coaching', text: 'Whether you’re a founder, executive, or emerging leader, I offer coaching that’s grounded in 30+ years of experience. Together, we’ll clarify your goals, tackle challenges, and develop a path forward that aligns with how you want to lead and grow.' },
-  { icon: Landmark, title: 'Board Positions', text: 'I bring a strategic mindset, governance experience, and a deep understanding of business growth to the boardroom. Let’s explore how I can support your organization as a Non-Executive Director or Advisory Board Member.' },
-]
 
 export default function ContactPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <img src="/media/39abad_5faeaffdcc8745eaa3c68e44646d2cc8.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50" />
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1fr_340px]">
+      {/* Opening: text on navy, photo on the right */}
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <div className="pointer-events-none absolute -left-40 top-1/4 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_360px] md:py-24">
           <div>
-            <h1 className="text-5xl font-extrabold">Let&apos;s Work Together</h1>
-            <p className="mt-6 text-lg text-white/90">
+            <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+              <span className="h-px w-10 bg-gold" aria-hidden />Contact
+            </p>
+            <h1 className="hero-rise mt-4 text-4xl font-extrabold leading-tight sm:text-6xl" style={{ '--d': '0.25s' } as React.CSSProperties}>
+              Let&apos;s Work <span className="font-serif font-semibold italic text-gold">Together</span>
+            </h1>
+            <p className="hero-rise mt-6 max-w-xl text-lg leading-relaxed text-white/85" style={{ '--d': '0.4s' } as React.CSSProperties}>
               Want me to speak, mentor, or help you think through your next move? Whether it&apos;s a one-on-one conversation, a company workshop,
               or sharing my story at your event, I’m here for it.
             </p>
-            <p className="mt-4 text-lg font-semibold text-gold">Drop me a message, and let’s see how we can work together.</p>
-          </div>
-          <img src="/media/39abad_42495638983147e0b004329c48b3c8df.png" alt="Rich Pham" className="w-full rounded-lg object-cover" />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-3xl font-extrabold text-navy">Ways to Work with Me</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {ways.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-lg border-t-4 border-gold bg-cream p-6">
-              <Icon className="h-7 w-7 text-navy" aria-hidden />
-              <h3 className="mt-4 text-xl font-bold text-navy">{title}</h3>
-              <p className="mt-2">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="form" className="bg-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-extrabold text-navy">Anything Else?</h2>
-            <p className="mt-4 text-lg">
-              Have something else in mind? Whether it&apos;s collaboration, advisory work, or a project you want to explore, I’m always open to
-              meaningful conversations.
+            <p className="hero-rise mt-4 text-lg font-semibold text-gold" style={{ '--d': '0.5s' } as React.CSSProperties}>
+              Drop me a message, and let’s see how we can work together.
             </p>
-            <p className="mt-4 text-lg font-semibold">Reach out and let’s see how we can make it happen.</p>
+            <div className="hero-rise mt-8 flex flex-wrap items-center gap-4" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              <a href="#form" className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-navy shadow-lg transition hover:-translate-y-0.5 hover:bg-gold-deep">
+                Send a message <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" aria-hidden />
+              </a>
+              <a href="https://www.linkedin.com/in/richpham/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold text-white transition hover:border-gold hover:text-gold">
+                Connect on LinkedIn <ExternalLink className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
           </div>
-          <ContactForm />
+          <div className="relative mx-auto w-full max-w-xs md:max-w-none">
+            <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
+            <img src="/media/39abad_42495638983147e0b004329c48b3c8df.png" alt="Rich Pham"
+              className="hero-photo relative aspect-[3/4] w-full rounded-2xl object-cover object-top shadow-2xl" />
+          </div>
         </div>
       </section>
+
+      <ContactExperience />
     </>
   )
 }

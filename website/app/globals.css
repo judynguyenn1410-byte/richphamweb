@@ -47,3 +47,4 @@ body {
 }
 @keyframes hero-photo { from { transform: scale(1.08); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 @keyframes hero-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }

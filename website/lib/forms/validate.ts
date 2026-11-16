@@ -4,7 +4,10 @@ const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string }
 
-export type ContactInput = { full_name: string; company: string; email: string; message: string }
+export const CONTACT_TOPICS = ['speaking', 'coaching', 'board', 'other'] as const
+export type ContactTopic = (typeof CONTACT_TOPICS)[number]
+
+export type ContactInput = { full_name: string; company: string; email: string; message: string; topic: ContactTopic | null }
 
 export function validateContact(body: unknown): Result<ContactInput> {
   const b = (body ?? {}) as Record<string, unknown>
@@ -12,11 +15,13 @@ export function validateContact(body: unknown): Result<ContactInput> {
   const company = str(b.company)
   const email = str(b.email)
   const message = str(b.message)
+  const rawTopic = str(b.topic)
+  const topic = (CONTACT_TOPICS as readonly string[]).includes(rawTopic) ? (rawTopic as ContactTopic) : null
   if (!full_name || full_name.length > 200) return { ok: false, error: 'Please enter your full name.' }
   if (!company || company.length > 200) return { ok: false, error: 'Please enter your company name.' }
   if (!EMAIL_RE.test(email) || email.length > 320) return { ok: false, error: 'Please enter a valid email address.' }
   if (!message || message.length > 5000) return { ok: false, error: 'Please write a message (up to 5,000 characters).' }
-  return { ok: true, value: { full_name, company, email, message } }
+  return { ok: true, value: { full_name, company, email, message, topic } }
 }
 
 export type NewsletterInput = { email: string }
