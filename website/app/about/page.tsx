@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
+import { Layers, Target, Trophy, Users } from 'lucide-react'
 import { PostCard } from '@/components/site/PostCard'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { getAllPosts } from '@/lib/content/posts'
 
 export const metadata: Metadata = { title: 'About' }
 
-const approach = ['Strategic Expertise', 'Industry Versatility', 'Proven Results', 'Collaborative Approach']
+const approach = [
+  { label: 'Strategic Expertise', icon: Target },
+  { label: 'Industry Versatility', icon: Layers },
+  { label: 'Proven Results', icon: Trophy },
+  { label: 'Collaborative Approach', icon: Users },
+]
 // Logos are trimmed to their edges; heights are set so each logo covers about the same area
 // (wide logos get shorter, compact ones taller) and none looks bigger than the others.
 const partners = [
@@ -93,18 +99,44 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-extrabold text-navy">My Approach</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-4">
-          {approach.map((a) => <li key={a} className="rounded-md bg-cream px-4 py-4 text-center font-bold text-navy">{a}</li>)}
-        </ul>
-        <h2 className="mt-14 text-2xl font-extrabold text-navy">Partner with</h2>
-        <div className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-10 [--logo-scale:0.75] sm:grid-cols-4 sm:[--logo-scale:1]">
-          {partners.map((p) => (
-            <div key={p.alt} className="flex h-20 items-center justify-center">
-              <img src={p.src} alt={p.alt} style={{ height: `calc(${p.h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain" />
-            </div>
-          ))}
+      {/* My Approach */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <div className="text-center">
+            <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />How I work<span className="h-px w-10 bg-gold" aria-hidden />
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">My Approach</h2>
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {approach.map(({ label, icon: Icon }, i) => (
+              <li key={label}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.08]">
+                <span className="absolute inset-x-0 top-0 h-1 bg-gold opacity-0 transition group-hover:opacity-100" aria-hidden />
+                <div className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-navy">
+                    <Icon className="h-6 w-6" aria-hidden />
+                  </span>
+                  <span className="font-serif text-3xl italic text-white/20">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <p className="mt-8 text-lg font-bold leading-snug">{label}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Partner with */}
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-14">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-gray sm:text-sm">Partner with</p>
+          <div className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-10 [--logo-scale:0.75] sm:grid-cols-4 sm:divide-x sm:divide-line sm:[--logo-scale:1]">
+            {partners.map((p) => (
+              <div key={p.alt} className="flex h-20 items-center justify-center px-4">
+                <img src={p.src} alt={p.alt} style={{ height: `calc(${p.h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
