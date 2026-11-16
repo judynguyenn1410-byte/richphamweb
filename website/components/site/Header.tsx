@@ -21,7 +21,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/contact" className="rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy hover:bg-gold-deep">
+          <Link href="/contact?topic=speaking#form" className="rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy hover:bg-gold-deep">
             Invite Rich to Speak
           </Link>
         </nav>
@@ -38,7 +38,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/contact" onClick={() => setOpen(false)}
+          <Link href="/contact?topic=speaking#form" onClick={() => setOpen(false)}
             className="mt-3 inline-block rounded-full bg-gold px-5 py-2.5 font-bold text-navy">
             Invite Rich to Speak
           </Link>
