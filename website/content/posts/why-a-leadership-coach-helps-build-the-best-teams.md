@@ -1,4 +1,5 @@
 ---
+category: "people-s-power"
 title: "Why a Leadership Coach Helps Build the Best Teams"
 date: "2025-01-23"
 image: "/media/3eaf1d_6d81ef1db23b4cef8fd5db8a3c21446d.jpg"

@@ -1,4 +1,5 @@
 ---
+category: "curiosity-driven-leadership"
 title: "Why Great Leaders Never Stop Learning (and You Should Either)"
 date: "2025-01-23"
 image: "/media/3eaf1d_775ace2890774365910e62a556da652d.jpg"

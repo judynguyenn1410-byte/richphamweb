@@ -1,4 +1,5 @@
 ---
+category: "lessons-from-the-real-world"
 title: "The Ultimate Playbook: Expert Advice for Entrepreneurs to Succeed"
 date: "2025-01-23"
 image: "/media/3eaf1d_62ab226f2fb740f1b42f405ac0bd185d.jpg"

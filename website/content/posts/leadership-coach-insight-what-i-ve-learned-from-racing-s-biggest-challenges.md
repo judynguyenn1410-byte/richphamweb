@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "Racing and Business: How Can Racing Benefit A Leadership Coach?"
 date: "2025-01-22"
 image: "/media/3eaf1d_6cc9d200788249489022d7a6417dbb35.jpg"

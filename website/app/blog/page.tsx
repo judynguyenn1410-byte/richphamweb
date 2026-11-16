@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { PostCard } from '@/components/site/PostCard'
+import { BlogExplorer } from '@/components/site/BlogExplorer'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { getAllPosts } from '@/lib/content/posts'
+import { CATEGORIES } from '@/lib/content/categories'
 
 export const metadata: Metadata = { title: 'Blog' }
 
@@ -9,15 +10,27 @@ export default function BlogPage() {
   const posts = getAllPosts()
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <img src="/media/39abad_e9b32913f0674339ae86d35fccd8bbc8.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">Insights and Inspiration on the Journey to Legacy</h1>
+      {/* Editorial header */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-12 md:pt-20">
+          <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+            <span className="h-px w-10 bg-gold" aria-hidden />The Blog
+          </p>
+          <h1 className="hero-rise mt-4 max-w-3xl text-4xl font-extrabold leading-[1.1] text-navy sm:text-5xl" style={{ '--d': '0.25s' } as React.CSSProperties}>
+            Insights and Inspiration on the <span className="font-serif font-semibold italic text-gold-dark">Journey to Legacy</span>
+          </h1>
+          <p className="hero-rise mt-5 text-lg text-ink/75" style={{ '--d': '0.4s' } as React.CSSProperties}>
+            {posts.length} articles across {CATEGORIES.length} themes.
+          </p>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+          <BlogExplorer posts={posts} />
+        </div>
       </section>
+
       <TalkCTA />
     </>
   )

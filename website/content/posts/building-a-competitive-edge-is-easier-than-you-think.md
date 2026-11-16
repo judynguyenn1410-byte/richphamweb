@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "Building a Competitive Edge Is Easier Than You Think"
 date: "2025-01-23"
 image: "/media/3eaf1d_326c8656dcf546b8adbe1eaa213cf680.jpg"

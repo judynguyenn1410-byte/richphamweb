@@ -1,4 +1,5 @@
 ---
+category: "lessons-from-the-real-world"
 title: "How Perseverance Builds Resilient Businesses"
 date: "2025-01-24"
 image: "/media/3eaf1d_6326a76a599044069dda8dbc598a1d17.jpg"

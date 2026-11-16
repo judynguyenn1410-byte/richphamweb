@@ -1,4 +1,5 @@
 ---
+category: "reinvent-to-succeed"
 title: "The Role of a Leadership Coach in Turning Failure Into a Comeback Story"
 date: "2025-01-23"
 image: "/media/3eaf1d_1f17a687167e487ea3416aee50d4588a.jpg"

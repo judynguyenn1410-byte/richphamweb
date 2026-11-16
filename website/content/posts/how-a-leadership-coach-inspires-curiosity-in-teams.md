@@ -1,4 +1,5 @@
 ---
+category: "curiosity-driven-leadership"
 title: "How a Leadership Coach Inspires Curiosity in Teams"
 date: "2025-01-23"
 image: "/media/3eaf1d_c59ad7f061584333adeb578c7629d2f1.jpg"

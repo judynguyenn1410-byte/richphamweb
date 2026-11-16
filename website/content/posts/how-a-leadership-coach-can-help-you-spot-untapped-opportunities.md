@@ -1,4 +1,5 @@
 ---
+category: "people-s-power"
 title: "How a Leadership Coach Can Help You Spot Untapped Opportunities"
 date: "2025-01-24"
 image: "/media/3eaf1d_b6561e72d6aa4a2aaceeabbfa7e4f696.jpg"

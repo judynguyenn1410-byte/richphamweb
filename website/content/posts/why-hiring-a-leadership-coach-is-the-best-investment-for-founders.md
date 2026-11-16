@@ -1,4 +1,5 @@
 ---
+category: "lessons-from-the-real-world"
 title: "Why Hiring a Leadership Coach Is the Best Investment for Founders"
 date: "2025-01-23"
 image: "/media/3eaf1d_850bbd77170945eeb52f8e1a18248140.jpg"

@@ -9,6 +9,8 @@ export type PostMeta = {
   date: string
   image: string
   description: string
+  category: string
+  minutes: number
 }
 export type Post = PostMeta & { body: string }
 
@@ -24,6 +26,8 @@ function read(slug: string): Post | null {
     date: String(data.date ?? ''),
     image: String(data.image ?? ''),
     description: String(data.description ?? ''),
+    category: String(data.category ?? ''),
+    minutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 230)),
     body: content,
   }
 }
@@ -43,11 +47,8 @@ export function getPost(slug: string): Post | null {
   return read(slug)
 }
 
-export function formatDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`)
-  if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-}
+// formatDate lives in ./format so browser-side components can use it without file-system code.
+export { formatDate } from './format'
 
 export function readMinutes(body: string): number {
   return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230))

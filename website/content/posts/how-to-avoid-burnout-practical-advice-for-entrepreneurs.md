@@ -1,4 +1,5 @@
 ---
+category: "lessons-from-the-real-world"
 title: "How to Avoid Burnout: Practical Advice for Entrepreneurs"
 date: "2025-01-21"
 image: "/media/3eaf1d_08f58e91d552470b89cf9463a4112b59.jpg"

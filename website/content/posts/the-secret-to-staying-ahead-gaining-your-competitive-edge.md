@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "The Secret to Staying Ahead: Gaining Your Competitive Edge"
 date: "2025-01-22"
 image: "/media/3eaf1d_9482a81f2a454117a3a89ed4bc5d221a.jpg"

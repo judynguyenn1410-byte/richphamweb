@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "From Zero to Factory: How I Brought Pocari Sweat to Vietnam’s Fast Lane"
 date: "2025-04-17"
 image: "/media/3eaf1d_2b556ee3354c42f59fb2270f0a381e79.png"

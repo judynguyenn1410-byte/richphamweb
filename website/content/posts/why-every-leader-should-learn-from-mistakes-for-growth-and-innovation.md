@@ -1,4 +1,5 @@
 ---
+category: "reinvent-to-succeed"
 title: "Why Every Leader Should Learn from Mistakes for Growth and Innovation"
 date: "2025-01-22"
 image: "/media/3eaf1d_aa25d46afd5d415a95a37ab4730e2252.jpg"

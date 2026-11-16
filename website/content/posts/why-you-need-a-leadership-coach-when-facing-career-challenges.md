@@ -1,4 +1,5 @@
 ---
+category: "reinvent-to-succeed"
 title: "Why You Need a Leadership Coach When Facing Career Challenges"
 date: "2025-01-21"
 image: "/media/3eaf1d_dd9c70acbfa445d3a3b8a0c51edc2bc4.jpg"

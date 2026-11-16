@@ -1,4 +1,5 @@
 ---
+category: "people-s-power"
 title: "Talent Management Tips for Leaders: Building High-Performing Teams"
 date: "2025-01-21"
 image: "/media/3eaf1d_57ea4e79cb43490b8c358680a53316f3.jpg"

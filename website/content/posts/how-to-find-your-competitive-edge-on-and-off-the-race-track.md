@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "How to Find Your Competitive Edge On and Off The Race Track"
 date: "2025-01-21"
 image: "/media/3eaf1d_db594db587994ac59b69b2649e57f3d9.jpg"

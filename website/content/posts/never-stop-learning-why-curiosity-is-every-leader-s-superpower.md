@@ -1,4 +1,5 @@
 ---
+category: "curiosity-driven-leadership"
 title: "Never Stop Learning: Why Curiosity is Every Leader’s Superpower"
 date: "2025-01-21"
 image: "/media/3eaf1d_69a166490c894320b58de8c9d7349257.jpg"

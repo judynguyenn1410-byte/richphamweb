@@ -1,4 +1,5 @@
 ---
+category: "curiosity-driven-leadership"
 title: "Why Every Leader Needs a Leadership Coach to Stay Curious"
 date: "2025-01-23"
 image: "/media/3eaf1d_809bf3cb9f9a466aa65c3bcccc9c90f7.jpg"

@@ -1,4 +1,5 @@
 ---
+category: "racing-through-life"
 title: "Why Every CEO Needs a Leadership Coach: Lessons from the Race Track"
 date: "2025-01-22"
 image: "/media/3eaf1d_2393e0c8fc2647f89748f3fae7b3a5de.jpg"

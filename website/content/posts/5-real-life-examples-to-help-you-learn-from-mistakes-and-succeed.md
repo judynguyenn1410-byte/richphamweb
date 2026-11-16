@@ -1,4 +1,5 @@
 ---
+category: "reinvent-to-succeed"
 title: "5 Real-Life Examples to Help You Learn from Mistakes and Succeed"
 date: "2025-01-22"
 image: "/media/3eaf1d_1910c5a4ecb045f6a67a5308f2c3eeee.jpg"

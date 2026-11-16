@@ -1,4 +1,5 @@
 ---
+category: "people-s-power"
 title: "The Secret to Great Talent Management: It’s All About the Right Fit"
 date: "2025-01-23"
 image: "/media/3eaf1d_9cedb9b32404441984ec017cda6365af.jpg"
