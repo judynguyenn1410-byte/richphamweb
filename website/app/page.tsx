@@ -100,28 +100,28 @@ export default function Home() {
 
       {/* What I've learned */}
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
           <header className="mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />
               Why leaders invite me in
               <span className="h-px w-10 bg-gold" aria-hidden />
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-5xl">What I’ve Learned</h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
+            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
               Over the years, I’ve learned that businesses rarely stall because of strategy or effort.
             </p>
-            <blockquote className="mx-auto mt-8 max-w-2xl border-y border-gold/60 py-8">
-              <p className="font-serif text-2xl italic leading-snug text-navy sm:text-3xl">
+            <blockquote className="mx-auto mt-5 max-w-3xl border-y border-gold/60 py-5">
+              <p className="font-serif text-xl italic leading-snug text-navy sm:text-2xl">
                 “They stall because the leadership system that created early success no longer fits the scale of the company.”
               </p>
             </blockquote>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-ink/70">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
               That tension shows up differently depending on who is at the top.
             </p>
           </header>
 
-          <div className="mt-12"><AudienceTabs /></div>
+          <div className="mt-8 md:mt-10"><AudienceTabs /></div>
 
           {/* The common core — compact numbered list on phones, 3 columns on larger screens */}
           <div className="mt-10 rounded-2xl bg-navy px-6 py-7 text-white md:mt-12 md:p-12">
