@@ -78,8 +78,7 @@ export default function AboutPage() {
             </p>
             {/* Signature */}
             <div className="mt-8">
-              <p className="font-signature text-5xl leading-none text-navy sm:text-6xl" aria-hidden>Rich Pham</p>
-              <p className="mt-2 text-sm font-bold uppercase tracking-[0.2em] text-gray">Rich Pham</p>
+              <p className="font-signature text-5xl leading-none text-navy sm:text-6xl">Rich Pham</p>
             </div>
           </div>
 
