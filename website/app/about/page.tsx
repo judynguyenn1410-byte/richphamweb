@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Award, Flag, Globe2, HeartHandshake, Layers, Quote, Settings2, Target, Trophy, Users } from 'lucide-react'
+import { ArrowRight, Award, BookOpen, Flag, Globe2, HeartHandshake, Layers, Quote, Settings2, Target, TrendingUp, Trophy, Users } from 'lucide-react'
 import { PostCard } from '@/components/site/PostCard'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { getAllPosts } from '@/lib/content/posts'
@@ -66,42 +66,66 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_420px] md:gap-16 md:py-24">
           <div>
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+            <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />About Rich
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-navy sm:text-6xl">
-              Leadership
-              <span className="block font-serif font-semibold italic text-gold-dark">is the engine.</span>
+              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Leadership</span>
+              <span className="hero-rise block font-serif font-semibold italic text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
-            <p className="mt-5 text-lg font-bold text-navy sm:text-xl">Strategy is the plan. Implementation is the race.</p>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
-            <p className="mt-6 text-[17px] leading-relaxed text-ink/85">
+            <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
+            <div className="draw-x mt-4 h-1 w-16 rounded-full bg-gold" style={{ '--d': '0.75s' } as React.CSSProperties} aria-hidden />
+            <p className="hero-rise mt-6 text-[17px] leading-relaxed text-ink/85" style={{ '--d': '0.85s' } as React.CSSProperties}>
               My name is Rich Pham. I rose from <strong className="text-navy">entry-level roles to the C-suite</strong>, founded multiple companies, and earned
               my MBA from the <strong className="text-navy">University of Chicago Booth School of Business</strong>, joining a global network of top-tier leaders.
               I’ve experienced the full journey—failures, growth, and the hands-on work of building businesses across industries and countries.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p className="hero-rise mt-4 text-[17px] leading-relaxed text-ink/85" style={{ '--d': '1s' } as React.CSSProperties}>
               Now, I help C-level executives and owners do the same. Every business hits a plateau, and that’s where real experience matters. Whether
               you’re trying to get unstuck, lead more effectively, or build systems that free you to focus on the bigger picture, I bring the clarity and
               perspective to help you move forward with confidence.
             </p>
             {/* Signature */}
             <div className="mt-8">
-              <p className="font-signature text-5xl leading-none text-navy sm:text-6xl">Rich Pham</p>
+              <p className="write-on inline-block pr-4 font-signature text-5xl leading-none text-navy sm:text-6xl" style={{ '--d': '1.4s' } as React.CSSProperties}>Rich Pham</p>
             </div>
           </div>
 
           {/* Portrait with navy offset block */}
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <div className="absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-navy" aria-hidden />
-            <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham"
-              className="relative aspect-[4/5] w-full rounded-2xl object-cover object-[55%_top] shadow-2xl" />
+            <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-navy" style={{ '--d': '0.5s' } as React.CSSProperties} aria-hidden />
+            <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
+              className="wipe-up relative aspect-[4/5] w-full rounded-2xl object-cover object-[55%_top] shadow-2xl" />
           </div>
         </div>
+
+        {/* Quick-jump bar */}
+        <nav aria-label="On this page" className="hero-rise border-t border-gold/30 bg-white/60 backdrop-blur" style={{ '--d': '1.2s' } as React.CSSProperties}>
+          <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-4 sm:px-6">
+            <span className="mr-2 shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gray">Explore</span>
+            {[
+              ['approach', 'My Approach', Target],
+              ['pocari', 'Pocari Vietnam', TrendingUp],
+              ['eo', 'EO Vietnam', HeartHandshake],
+              ['global', 'Global Footprint', Globe2],
+              ['racing', 'Racing', Flag],
+              ['stories', 'Stories', BookOpen],
+            ].map(([id, label, Icon]) => {
+              const I = Icon as typeof Target
+              return (
+                <a key={id as string} href={`#${id}`}
+                  className="group flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy shadow-sm ring-1 ring-line transition hover:-translate-y-0.5 hover:bg-navy hover:text-white hover:shadow-md">
+                  <I className="h-4 w-4 text-gold-dark transition group-hover:text-gold" aria-hidden />
+                  {label as string}
+                </a>
+              )
+            })}
+          </div>
+        </nav>
       </section>
 
       {/* My Approach */}
-      <section className="bg-navy text-white">
+      <section id="approach" className="scroll-mt-20 bg-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <div className="text-center">
             <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
@@ -142,7 +166,7 @@ export default function AboutPage() {
       </section>
 
       {/* Pocari Vietnam */}
-      <section className="bg-cream">
+      <section id="pocari" className="scroll-mt-20 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <div>
             <div>
@@ -192,7 +216,7 @@ export default function AboutPage() {
       </section>
 
       {/* EO Vietnam */}
-      <section className="bg-white">
+      <section id="eo" className="scroll-mt-20 bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           {/* Photo with the quote laid over it */}
           <figure className="relative">
@@ -233,7 +257,7 @@ export default function AboutPage() {
       </section>
 
       {/* Global experience — interactive map */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -273,7 +297,7 @@ export default function AboutPage() {
       </section>
 
       {/* Racing — dramatic, full-bleed black & white */}
-      <section className="relative isolate overflow-hidden bg-black text-white">
+      <section id="racing" className="relative isolate scroll-mt-20 overflow-hidden bg-black text-white">
         <img src="/media/39abad_fc58ca1f23554d0fbcbf391fc3de20a6.jpg" alt="Rich Pham in his race car"
           className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[60%_30%] opacity-60 lg:w-[62%] lg:opacity-100" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/30 lg:via-black/70 lg:via-40% lg:to-transparent lg:to-75%" aria-hidden />
@@ -320,7 +344,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-cream">
+      <section id="stories" className="scroll-mt-20 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-extrabold text-navy">Follow My Stories</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>

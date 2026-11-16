@@ -67,3 +67,18 @@ body {
 
 /* Gentle bounce for the scroll cue */
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ---------- About page entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* portrait is uncovered from bottom to top */
+  .wipe-up { animation: wipe-up 1.1s cubic-bezier(.7,0,.2,1) both; animation-delay: var(--d, 0s); }
+  /* navy block slides in behind it */
+  .slide-in-bl { animation: slide-in-bl .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+  /* signature "writes" itself left to right */
+  .write-on { animation: write-on 1.8s cubic-bezier(.6,0,.3,1) both; animation-delay: var(--d, 0s); }
+  /* underline draws in */
+  .draw-x { animation: grow-x .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); transform-origin: left; }
+}
+@keyframes wipe-up { from { clip-path: inset(100% 0 0 0); transform: scale(1.06); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes slide-in-bl { from { opacity: 0; transform: translate(-30px, 30px); } to { opacity: 1; transform: none; } }
+@keyframes write-on { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
