@@ -41,10 +41,8 @@ export default function Home() {
           style={{ background: 'radial-gradient(500px circle at var(--mx) var(--my), rgba(244,212,98,0.12), transparent 60%)' }} aria-hidden />
         {/* Photo: on top for phones, right-hand side for larger screens */}
         <div className="relative h-[300px] overflow-hidden sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
-          <div className="h-full w-full transition-transform duration-300 ease-out lg:[transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-10px),0)_scale(1.05)]">
-            <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-              className="hero-photo h-full w-full object-cover object-[78%_30%]" />
-          </div>
+          <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
+            className="hero-photo h-full w-full object-cover object-[78%_30%]" />
           {/* blend into the navy: from below on phones, from the left on large screens */}
           <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/40 lg:via-20% lg:to-transparent lg:to-55%" aria-hidden />
         </div>
