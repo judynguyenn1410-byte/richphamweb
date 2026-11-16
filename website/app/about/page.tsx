@@ -140,13 +140,54 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Pocari Vietnam */}
       <section className="bg-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-          <img src="/media/39abad_89bb788e295c44f99441820a345851c9.jpg" alt="Pocari Sweat Vietnam" className="w-full rounded-lg object-cover" />
-          <div>
-            <h2 className="text-3xl font-extrabold text-navy">Entrepreneurial Success with Pocari Vietnam</h2>
-            <div className="mt-6"><Cards items={pocari} /></div>
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+                <span className="h-px w-10 bg-gold" aria-hidden />Case study
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Entrepreneurial Success with Pocari Vietnam</h2>
+            </div>
+            <img src="/media/logo-pocari.png" alt="Pocari Sweat" className="hidden h-14 w-auto md:block" />
           </div>
+
+          {/* Banner + headline numbers */}
+          <div className="mt-10 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
+            <img src="/media/39abad_89bb788e295c44f99441820a345851c9.jpg" alt="Pocari Sweat product line"
+              className="aspect-[16/5] w-full object-cover" />
+            <dl className="grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
+              {[
+                ['$200M+', 'company valuation'],
+                ['#1', 'market share in 3 years'],
+                ['250', 'employees at scale'],
+                ['1 of 8', 'Pocari factories worldwide'],
+              ].map(([n, l]) => (
+                <div key={l} className="px-5 py-6 text-center">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-3xl font-extrabold text-navy sm:text-4xl">{n}</dd>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray sm:text-[13px]">{l}</p>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* The journey: 5 milestones */}
+          <ol className="relative mt-14 grid gap-8 md:grid-cols-5 md:gap-4">
+            <span className="absolute bottom-2 left-[19px] top-2 w-px bg-gold/60 md:bottom-auto md:left-[10%] md:right-[10%] md:top-5 md:h-px md:w-auto" aria-hidden />
+            {pocari.map(([title, body], i) => (
+              <li key={title} className="relative flex gap-5 md:flex-col md:items-center md:gap-0 md:text-center">
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-extrabold text-gold ring-4 ring-cream">
+                  {i + 1}
+                </span>
+                <div className="md:mt-5">
+                  <h3 className="font-bold text-navy">{title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
