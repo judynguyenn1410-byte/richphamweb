@@ -35,9 +35,8 @@ export default function Home() {
           <div className="max-w-xl">
             <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">Work on Your Business, Not in Your Business</h1>
             <p className="mt-6 text-lg text-white/90">
-              After early success, growth depends less on effort and more on how leadership decisions are made. With over{' '}
-              <strong>three decades of hands-on experience</strong>, I work with founders, CEOs, and owners navigating that shift,
-              helping them move forward with clarity and confidence.
+              With over <strong>three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth, strengthen
+              leadership, and make better decisions.
             </p>
             <Link href="/contact" className="mt-8 inline-block rounded-full bg-gold px-8 py-3.5 font-bold text-navy hover:bg-gold-deep">
               Start the Conversation
