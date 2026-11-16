@@ -72,11 +72,6 @@ export default function Home() {
               I am a business leader and advisor with <strong>30+ years of operating experience</strong>, having served as CEO, COO, Chairman,
               Chief of Staff, and Board-level leader across <strong>16+ countries</strong> in Asia, Europe, and the Middle East.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Roles held">
-              {['CEO', 'COO', 'Chairman', 'Chief of Staff', 'Board Leader'].map((r) => (
-                <li key={r} className="rounded-full bg-cream px-3 py-1 text-sm font-semibold text-navy ring-1 ring-gold/60">{r}</li>
-              ))}
-            </ul>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
