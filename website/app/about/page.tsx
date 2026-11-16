@@ -144,14 +144,13 @@ export default function AboutPage() {
       {/* Pocari Vietnam */}
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
                 <span className="h-px w-10 bg-gold" aria-hidden />Case study
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Entrepreneurial Success with Pocari Vietnam</h2>
             </div>
-            <img src="/media/logo-pocari.png" alt="Pocari Sweat" className="hidden h-14 w-auto md:block" />
           </div>
 
           {/* Banner + headline numbers */}
