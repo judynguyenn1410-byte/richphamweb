@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
-import { Layers, Target, Trophy, Users } from 'lucide-react'
+import { Globe2, Layers, Settings2, Target, Trophy, Users } from 'lucide-react'
 import { PostCard } from '@/components/site/PostCard'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { getAllPosts } from '@/lib/content/posts'
+import { buildWorldMap } from '@/lib/map/world'
+import { GlobalMap } from '@/components/site/GlobalMap'
+import { CountUp } from '@/components/site/CountUp'
 
 export const metadata: Metadata = { title: 'About' }
 
@@ -54,6 +57,7 @@ function Cards({ items }: { items: readonly (readonly [string, React.ReactNode])
 }
 
 export default function AboutPage() {
+  const worldMap = buildWorldMap()
   const stories = ['from-zero-to-factory-how-i-brought-pocari-sweat-to-vietnam-s-fast-lane',
     'how-a-leadership-coach-can-help-you-spot-untapped-opportunities', 'how-perseverance-builds-resilient-businesses']
   const posts = getAllPosts().filter((p) => stories.includes(p.slug)).sort((a, b) => stories.indexOf(a.slug) - stories.indexOf(b.slug))
@@ -202,18 +206,41 @@ export default function AboutPage() {
         <img src="/media/8bf47d_e0439eefa4c64f72b61608450958afab.jpg" alt="Entrepreneurs' Organization Vietnam" className="w-full rounded-lg object-cover" />
       </section>
 
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-          <img src="/media/39abad_ab2975484c9f41249a5024652cd4f1d4.png" alt="Map of countries" className="w-full" />
-          <div>
-            <h2 className="text-3xl font-extrabold">Extensive Global Experience</h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div><p className="text-5xl font-extrabold text-gold">11+</p><p className="mt-2">Countries of hands-on global experience, leading and adapting across diverse markets.</p></div>
-              <div><p className="text-5xl font-extrabold text-gold">4/10</p><p className="mt-2">Senior leadership roles in four of the top ten Fortune 500 companies — Coca-Cola, J&amp;J, P&amp;G, and Danone.</p></div>
+      {/* Global experience — interactive map */}
+      <section className="relative overflow-hidden bg-navy text-white">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
+                <span className="h-px w-10 bg-gold" aria-hidden />Global footprint
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Extensive Global Experience</h2>
             </div>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div><h3 className="font-bold text-gold">Cultural Adaptability</h3><p>Leveraged diverse cultural insights to drive global strategies.</p></div>
-              <div><h3 className="font-bold text-gold">Operational Excellence</h3><p>Enhanced performance through effective management practices.</p></div>
+            <dl className="grid grid-cols-2 gap-8 lg:gap-12">
+              <div>
+                <dt className="sr-only">Countries</dt>
+                <dd className="text-5xl font-extrabold text-gold"><CountUp to={11} suffix="+" /></dd>
+                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
+              </div>
+              <div>
+                <dt className="sr-only">Fortune 500 roles</dt>
+                <dd className="text-5xl font-extrabold text-gold">4/10</dd>
+                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Senior leadership roles in four of the top ten Fortune 500 companies — Coca-Cola, J&amp;J, P&amp;G, and Danone.</p>
+              </div>
+            </dl>
+          </div>
+
+          <div className="mt-10"><GlobalMap data={worldMap} /></div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+              <Globe2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
+              <div><h3 className="font-bold text-gold">Cultural Adaptability</h3><p className="mt-1 text-white/85">Leveraged diverse cultural insights to drive global strategies.</p></div>
+            </div>
+            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+              <Settings2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
+              <div><h3 className="font-bold text-gold">Operational Excellence</h3><p className="mt-1 text-white/85">Enhanced performance through effective management practices.</p></div>
             </div>
           </div>
         </div>
