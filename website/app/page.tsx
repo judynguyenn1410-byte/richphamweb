@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RefreshCw, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { TalkCTA } from '@/components/site/TalkCTA'
 
@@ -50,29 +51,55 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1fr_380px]">
-        <div>
-          <h2 className="text-3xl font-extrabold text-navy">About Rich Pham</h2>
-          <p className="mt-5 text-lg">
-            I am a business leader and advisor with 30+ years of operating experience, having served as CEO, COO, Chairman, Chief of Staff,
-            and Board-level leader across 16+ countries in Asia, Europe, and the Middle East.
-          </p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            <div className="rounded-lg border-l-4 border-gold bg-cream p-5">
-              <h3 className="text-lg font-bold text-navy">Business Scaling</h3>
-              <p className="mt-2">I have built and scaled businesses from zero to market leadership, including growing <strong>Pocari Sweat Vietnam to #1 market share in 3 years</strong>, <strong>scaling to 250 employees</strong>, and delivering <strong>multiple 2–3× growth phases</strong>.</p>
-            </div>
-            <div className="rounded-lg border-l-4 border-gold bg-cream p-5">
-              <h3 className="text-lg font-bold text-navy">Turnaround Leadership</h3>
-              <p className="mt-2">I have also led turnarounds and category-leading growth at <strong>Danone and Coca-Cola</strong>, and advised technology organizations operating across global markets.</p>
+      <section className="relative overflow-hidden bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
+          {/* Portrait with gold offset frame */}
+          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+            <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
+            <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
+              className="relative aspect-[2/3] w-full rounded-2xl object-cover shadow-xl" />
+            <div className="absolute -bottom-6 left-6 rounded-xl bg-navy px-5 py-4 text-white shadow-lg">
+              <p className="text-3xl font-extrabold leading-none text-gold">30+</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">years operating</p>
             </div>
           </div>
-          <p className="mt-8 text-lg">
-            Today, I work with founders, CEOs, and owners at the post-traction stage—helping them remove leadership bottlenecks, sharpen focus,
-            and scale with confidence.
-          </p>
+
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">About Rich Pham</h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <p className="mt-6 text-lg leading-relaxed">
+              I am a business leader and advisor with <strong>30+ years of operating experience</strong>, having served as CEO, COO, Chairman,
+              Chief of Staff, and Board-level leader across <strong>16+ countries</strong> in Asia, Europe, and the Middle East.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Roles held">
+              {['CEO', 'COO', 'Chairman', 'Chief of Staff', 'Board Leader'].map((r) => (
+                <li key={r} className="rounded-full bg-cream px-3 py-1 text-sm font-semibold text-navy ring-1 ring-gold/60">{r}</li>
+              ))}
+            </ul>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-5 w-5" aria-hidden /></span>
+                <h3 className="mt-4 text-lg font-bold text-navy">Business Scaling</h3>
+                <p className="mt-2 text-[15px] leading-relaxed">I have built and scaled businesses from zero to market leadership, including growing <strong>Pocari Sweat Vietnam to #1 market share in 3 years</strong>, <strong>scaling to 250 employees</strong>, and delivering <strong>multiple 2–3× growth phases</strong>.</p>
+              </div>
+              <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-5 w-5" aria-hidden /></span>
+                <h3 className="mt-4 text-lg font-bold text-navy">Turnaround Leadership</h3>
+                <p className="mt-2 text-[15px] leading-relaxed">I have also led turnarounds and category-leading growth at <strong>Danone and Coca-Cola</strong>, and advised technology organizations operating across global markets.</p>
+              </div>
+            </div>
+
+            <p className="mt-8 border-l-4 border-gold pl-5 text-lg italic text-ink/90">
+              Today, I work with founders, CEOs, and owners at the post-traction stage—helping them remove leadership bottlenecks, sharpen focus,
+              and scale with confidence.
+            </p>
+            <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-bold text-navy hover:gap-3 hover:underline">
+              More about Rich <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
-        <img src="/media/39abad_ff53a0e2992946f085958a443ad83422.jpg" alt="Rich Pham" className="aspect-[2/3] w-full rounded-lg object-cover" />
       </section>
 
       {/* What I've learned */}
