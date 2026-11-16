@@ -52,24 +52,49 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <img src="/media/39abad_5faeaffdcc8745eaa3c68e44646d2cc8.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50" />
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1fr_360px]">
+      {/* Opening */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_420px] md:gap-16 md:py-24">
           <div>
-            <h1 className="text-5xl font-extrabold leading-tight">Leadership <span className="block text-gold">is the engine.</span></h1>
-            <p className="mt-4 text-xl font-semibold">Strategy is the plan. Implementation is the race.</p>
-            <p className="mt-6 text-lg text-white/90">
-              My name is Rich Pham. I rose from <strong>entry-level roles to the C-suite</strong>, founded multiple companies, and earned my MBA from the{' '}
-              <strong>University of Chicago Booth School of Business</strong>, joining a global network of top-tier leaders. I’ve experienced the full
-              journey—failures, growth, and the hands-on work of building businesses across industries and countries.
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />About Rich
             </p>
-            <p className="mt-4 text-lg text-white/90">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-navy sm:text-6xl">
+              Leadership
+              <span className="block font-serif font-semibold italic text-gold-dark">is the engine.</span>
+            </h1>
+            <p className="mt-5 text-lg font-bold text-navy sm:text-xl">Strategy is the plan. Implementation is the race.</p>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <p className="mt-6 text-[17px] leading-relaxed text-ink/85">
+              My name is Rich Pham. I rose from <strong className="text-navy">entry-level roles to the C-suite</strong>, founded multiple companies, and earned
+              my MBA from the <strong className="text-navy">University of Chicago Booth School of Business</strong>, joining a global network of top-tier leaders.
+              I’ve experienced the full journey—failures, growth, and the hands-on work of building businesses across industries and countries.
+            </p>
+            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               Now, I help C-level executives and owners do the same. Every business hits a plateau, and that’s where real experience matters. Whether
               you’re trying to get unstuck, lead more effectively, or build systems that free you to focus on the bigger picture, I bring the clarity and
               perspective to help you move forward with confidence.
             </p>
+            {/* Signature */}
+            <div className="mt-8">
+              <p className="font-signature text-5xl leading-none text-navy sm:text-6xl" aria-hidden>Rich Pham</p>
+              <p className="mt-2 text-sm font-bold uppercase tracking-[0.2em] text-gray">Rich Pham</p>
+            </div>
           </div>
-          <img src="/media/39abad_61beb96a67dc4c7695a64547c1fc67ef.jpg" alt="Rich Pham" className="aspect-[3/4] w-full rounded-lg object-cover" />
+
+          {/* Portrait with navy offset block */}
+          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+            <div className="absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-navy" aria-hidden />
+            <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham"
+              className="relative aspect-[4/5] w-full rounded-2xl object-cover object-[55%_top] shadow-2xl" />
+            <div className="absolute -right-3 top-6 rounded-xl bg-white px-4 py-3 shadow-lg sm:-right-6">
+              <p className="text-2xl font-extrabold leading-none text-navy">30+</p>
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-gray">years operating</p>
+            </div>
+            <div className="absolute -bottom-9 right-4 rounded-xl bg-gold px-4 py-3 shadow-lg">
+              <p className="text-sm font-extrabold leading-tight text-navy">MBA, Chicago Booth</p>
+            </div>
+          </div>
         </div>
       </section>
 

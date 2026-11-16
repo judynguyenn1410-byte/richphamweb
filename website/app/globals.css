@@ -6,6 +6,8 @@
   --color-navy-deep: #001740;
   --color-gold: #f4d462;
   --color-gold-deep: #f4c400;
+  --color-gold-dark: #9c7a12; /* gold that reads on light backgrounds */
+  --color-sand: #f3e9df;
   --color-cream: #fffdf0;
   --color-ink: #212121;
   --color-gray: #757575;
@@ -13,6 +15,7 @@
   --color-error: #df3131;
   --font-sans: var(--font-nunito-sans);
   --font-serif: var(--font-playfair);
+  --font-signature: var(--font-great-vibes);
 }
 
 html { scroll-behavior: smooth; }

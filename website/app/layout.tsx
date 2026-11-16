@@ -1,4 +1,4 @@
-import { Nunito_Sans, Playfair_Display } from "next/font/google";
+import { Great_Vibes, Nunito_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { baseMetadata } from "@/lib/seo/metadata";
@@ -7,6 +7,8 @@ import { Footer } from "@/components/site/Footer";
 
 const nunito = Nunito_Sans({ variable: "--font-nunito-sans", subsets: ["latin"] });
 // Editorial serif, used sparingly for statement lines.
+// Handwritten script, used only for Rich's signature.
+const greatVibes = Great_Vibes({ variable: "--font-great-vibes", subsets: ["latin"], weight: "400" });
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata = {
@@ -18,7 +20,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${nunito.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="en" className={`${nunito.variable} ${playfair.variable} ${greatVibes.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Providers>
           <Header />
