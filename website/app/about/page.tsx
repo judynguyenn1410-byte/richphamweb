@@ -6,11 +6,13 @@ import { getAllPosts } from '@/lib/content/posts'
 export const metadata: Metadata = { title: 'About' }
 
 const approach = ['Strategic Expertise', 'Industry Versatility', 'Proven Results', 'Collaborative Approach']
+// Logos are trimmed to their edges; heights are set so each logo covers about the same area
+// (wide logos get shorter, compact ones taller) and none looks bigger than the others.
 const partners = [
-  { src: '/media/fb347a_68290b256c2d468f881645d4f23956b5.png', alt: 'Coca-Cola' },
-  { src: '/media/fb347a_381e1b73c46a47df9dd120ab051256cd.png', alt: 'Pocari Sweat' },
-  { src: '/media/fb347a_6bf54eda995545da8a9d0c355999106c.png', alt: 'NFQ' },
-  { src: '/media/fb347a_e1a59e91dd5546c48f7adcb42301762c.png', alt: 'Johnson & Johnson' },
+  { src: '/media/logo-cocacola.png', alt: 'Coca-Cola', h: 53 },
+  { src: '/media/logo-pocari.png', alt: 'Pocari Sweat', h: 72 },
+  { src: '/media/logo-gradion.png', alt: 'Gradion', h: 46 },
+  { src: '/media/logo-jnj.png', alt: 'Johnson & Johnson', h: 40 },
 ]
 const pocari = [
   ['Founding Vision', <>Established Pocari Vietnam, a leading venture in the market.</>],
@@ -87,13 +89,6 @@ export default function AboutPage() {
             <div className="absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-navy" aria-hidden />
             <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham"
               className="relative aspect-[4/5] w-full rounded-2xl object-cover object-[55%_top] shadow-2xl" />
-            <div className="absolute -right-3 top-6 rounded-xl bg-white px-4 py-3 shadow-lg sm:-right-6">
-              <p className="text-2xl font-extrabold leading-none text-navy">30+</p>
-              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-gray">years operating</p>
-            </div>
-            <div className="absolute -bottom-9 right-4 rounded-xl bg-gold px-4 py-3 shadow-lg">
-              <p className="text-sm font-extrabold leading-tight text-navy">MBA, Chicago Booth</p>
-            </div>
           </div>
         </div>
       </section>
@@ -104,8 +99,12 @@ export default function AboutPage() {
           {approach.map((a) => <li key={a} className="rounded-md bg-cream px-4 py-4 text-center font-bold text-navy">{a}</li>)}
         </ul>
         <h2 className="mt-14 text-2xl font-extrabold text-navy">Partner with</h2>
-        <div className="mt-6 grid grid-cols-2 items-center gap-8 sm:grid-cols-4">
-          {partners.map((p) => <img key={p.alt} src={p.src} alt={p.alt} className="mx-auto max-h-16 w-auto object-contain" />)}
+        <div className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-10 [--logo-scale:0.75] sm:grid-cols-4 sm:[--logo-scale:1]">
+          {partners.map((p) => (
+            <div key={p.alt} className="flex h-20 items-center justify-center">
+              <img src={p.src} alt={p.alt} style={{ height: `calc(${p.h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain" />
+            </div>
+          ))}
         </div>
       </section>
 
