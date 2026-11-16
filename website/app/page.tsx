@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RefreshCw, TrendingUp } from 'lucide-react'
+import { Quote, RefreshCw, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
@@ -24,6 +24,7 @@ const testimonials = [
 ]
 
 export default function Home() {
+  const [featured, ...others] = testimonials
   return (
     <>
       {/* Hero */}
@@ -100,16 +101,17 @@ export default function Home() {
       {/* What I've learned */}
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-          <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">Why leaders invite me in</p>
-              <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
-              <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
-            </div>
-            <p className="text-lg leading-relaxed">
-              Over the years, I’ve learned that businesses rarely stall because of strategy or effort. They stall because the leadership system that
-              created early success no longer fits the scale of the company. That tension shows up differently depending on who is at the top.
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">Why leaders invite me in</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <p className="mt-8 text-lg leading-relaxed text-ink/80">
+              Over the years, I’ve learned that businesses rarely stall because of strategy or effort.
             </p>
+            <p className="mt-3 text-xl font-bold leading-snug text-navy sm:text-2xl">
+              They stall because the leadership system that created early success no longer fits the scale of the company.
+            </p>
+            <p className="mt-3 text-lg leading-relaxed text-ink/80">That tension shows up differently depending on who is at the top.</p>
           </div>
 
           <div className="mt-12"><AudienceTabs /></div>
@@ -156,18 +158,44 @@ export default function Home() {
       </ParallaxBand>
 
       {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-extrabold text-navy">Hear from Top Executives</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-lg border border-line p-6">
-              <blockquote className="flex-1 text-[17px] italic">&ldquo;{t.quote}&rdquo;</blockquote>
-              <figcaption className="mt-6 flex items-center gap-4">
-                <img src={t.photo} alt={t.name} className="h-14 w-14 rounded-full object-cover" />
-                <div><p className="font-bold text-navy">{t.name}</p><p className="text-sm text-gray">{t.role}</p></div>
-              </figcaption>
-            </figure>
-          ))}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">In their words</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+          </div>
+
+          {/* Featured quote */}
+          <figure className="relative mt-12 overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-12">
+            <Quote className="absolute -right-4 -top-4 h-40 w-40 text-white/5" aria-hidden />
+            <Quote className="h-9 w-9 text-gold" aria-hidden />
+            <blockquote className="relative mt-4 text-xl leading-relaxed md:text-2xl">{featured.quote}</blockquote>
+            <figcaption className="relative mt-8 flex items-center gap-4">
+              <img src={featured.photo} alt={featured.name} className="h-16 w-16 rounded-full object-cover ring-2 ring-gold" />
+              <div>
+                <p className="text-lg font-bold">{featured.name}</p>
+                <p className="text-sm text-gold">{featured.role}</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          {/* The rest */}
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {others.map((t) => (
+              <figure key={t.name} className="flex flex-col rounded-2xl border border-line bg-cream/50 p-6 transition hover:-translate-y-0.5 hover:shadow-md">
+                <Quote className="h-6 w-6 text-gold-deep" aria-hidden />
+                <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-ink/90">{t.quote}</blockquote>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                  <img src={t.photo} alt={t.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
+                  <div>
+                    <p className="font-bold text-navy">{t.name}</p>
+                    <p className="text-xs leading-snug text-gray">{t.role}</p>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
