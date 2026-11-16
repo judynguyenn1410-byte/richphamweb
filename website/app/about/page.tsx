@@ -47,9 +47,18 @@ const racing = [
 
 export default function AboutPage() {
   const worldMap = buildWorldMap()
-  const stories = ['from-zero-to-factory-how-i-brought-pocari-sweat-to-vietnam-s-fast-lane',
-    'how-a-leadership-coach-can-help-you-spot-untapped-opportunities', 'how-perseverance-builds-resilient-businesses']
-  const posts = getAllPosts().filter((p) => stories.includes(p.slug)).sort((a, b) => stories.indexOf(a.slug) - stories.indexOf(b.slug))
+  // Personal stories (racing, comebacks) — chosen so they never repeat the home page's "Latest from the Blog" (the 3 newest posts).
+  const all = getAllPosts()
+  const onHome = new Set(all.slice(0, 3).map((p) => p.slug))
+  const stories = [
+    // (the racing section above already links to 'how-to-find-your-competitive-edge…', so it isn't repeated here)
+    'why-every-ceo-needs-a-leadership-coach-lessons-from-the-race-track',
+    'leadership-coach-insight-what-i-ve-learned-from-racing-s-biggest-challenges',
+    'the-role-of-a-leadership-coach-in-turning-failure-into-a-comeback-story',
+  ]
+  const picked = all.filter((p) => stories.includes(p.slug) && !onHome.has(p.slug)).sort((a, b) => stories.indexOf(a.slug) - stories.indexOf(b.slug))
+  // top up with other posts not on the home page if any chosen story is missing
+  const posts = [...picked, ...all.filter((p) => !onHome.has(p.slug) && !stories.includes(p.slug))].slice(0, 3)
 
   return (
     <>
