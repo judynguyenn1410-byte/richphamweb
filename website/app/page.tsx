@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { RefreshCw, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
+import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
 
 const testimonials = [
@@ -140,20 +141,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Photo band */}
-      <section className="relative isolate h-[420px] overflow-hidden bg-cream sm:h-[520px] lg:h-[640px]">
-        <img src="/media/working-session.jpg" alt="Rich Pham in a working session with a client"
-          className="band-zoom absolute inset-0 -z-10 h-full w-full object-cover object-[40%_30%] md:object-[center_30%]" />
-        {/* Soft fade from the cream section above and into the white section below */}
-        <div className="absolute inset-x-0 top-0 -z-10 h-16 bg-gradient-to-b from-cream to-transparent" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-white via-white/80 to-transparent" aria-hidden />
-        <div className="band-rise absolute inset-x-0 bottom-0">
-          <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 md:pb-12">
-            <p className="text-3xl font-extrabold text-navy sm:text-4xl">Working sessions, not slide decks.</p>
-            <p className="mt-2 text-base text-ink/80 sm:text-lg">Hands-on time on the real decisions in front of you.</p>
+      {/* Photo band — the picture slides up as you scroll down */}
+      <ParallaxBand src="/media/working-session.jpg" alt="Rich Pham in a working session with a client">
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 md:pb-10">
+            <div className="inline-block max-w-xl rounded-xl border-l-4 border-gold bg-navy px-6 py-5 text-white shadow-2xl md:px-8 md:py-6">
+              <p className="text-2xl font-extrabold leading-tight sm:text-4xl">Working sessions, not slide decks.</p>
+              <p className="mt-2 text-base text-white/90 sm:text-lg">Hands-on time on the real decisions in front of you.</p>
+            </div>
           </div>
         </div>
-      </section>
+      </ParallaxBand>
 
       {/* Testimonials */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
