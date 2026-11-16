@@ -146,10 +146,10 @@ export default function Home() {
       {/* Photo band — the picture slides up as you scroll down */}
       <ParallaxBand src="/media/working-session.jpg" alt="Rich Pham in a working session with a client">
         <div className="absolute inset-x-0 bottom-0">
-          <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6 md:pb-10">
-            <div className="inline-block max-w-xl rounded-xl border-l-4 border-gold bg-navy px-6 py-5 text-white shadow-2xl md:px-8 md:py-6">
-              <p className="text-2xl font-extrabold leading-tight sm:text-4xl">Working sessions, not slide decks.</p>
-              <p className="mt-2 text-base text-white/90 sm:text-lg">Hands-on time on the real decisions in front of you.</p>
+          <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6 md:pb-8">
+            <div className="inline-block rounded-lg border-l-4 border-gold bg-navy/90 px-4 py-3 text-white shadow-lg md:px-5 md:py-4">
+              <p className="text-base font-extrabold leading-tight sm:text-xl">Working sessions, not slide decks.</p>
+              <p className="mt-1 text-xs text-white/85 sm:text-sm">Hands-on time on the real decisions in front of you.</p>
             </div>
           </div>
         </div>

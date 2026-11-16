@@ -38,9 +38,9 @@ export function ParallaxBand({ src, alt, children }: { src: string; alt: string;
   }, [])
 
   return (
-    <section ref={frame} className="relative isolate h-[440px] overflow-hidden bg-navy sm:h-[540px] lg:h-[660px]">
+    <section ref={frame} className="relative isolate h-[240px] overflow-hidden bg-navy sm:h-[320px] lg:h-[400px] xl:h-[440px]">
       <img ref={img} src={src} alt={alt}
-        className="absolute inset-x-0 top-0 -z-10 h-[133.4%] w-full object-cover object-[40%_center] will-change-transform md:object-center" />
+        className="absolute inset-x-0 top-0 -z-10 h-[133.4%] w-full object-cover object-[40%_30%] will-change-transform md:object-[center_30%]" />
       {children}
     </section>
   )
