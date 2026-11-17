@@ -21,14 +21,6 @@ const approach = [
   { label: 'Proven Results', icon: Trophy },
   { label: 'Collaborative Approach', icon: Users },
 ]
-// Logos are trimmed to their edges; heights are set so each logo covers about the same area
-// (wide logos get shorter, compact ones taller) and none looks bigger than the others.
-const partners = [
-  { src: '/media/logo-cocacola.png', alt: 'Coca-Cola', h: 53 },
-  { src: '/media/logo-pocari.png', alt: 'Pocari Sweat', h: 72 },
-  { src: '/media/logo-gradion.png', alt: 'Gradion', h: 46 },
-  { src: '/media/logo-jnj.png', alt: 'Johnson & Johnson', h: 40 },
-]
 const pocari = [
   ['Founding Vision', <>Established Pocari Vietnam, a leading venture in the market.</>],
   ['Leadership Excellence', <>Guided the company through strategic milestones and challenges.</>],
@@ -104,23 +96,6 @@ export default function AboutPage() {
               <img src="/media/rich-about-slate.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
                 className="wipe-up aspect-[4/5] w-full object-cover object-[55%_20%]" />
             </div>
-          </div>
-        </div>
-
-        {/* Experienced with — part of the introduction, just under it */}
-        <div className="hero-rise relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-16" style={{ '--d': '1.1s' } as React.CSSProperties}>
-          <div className="flex flex-col gap-6 rounded-lg bg-white/90 px-6 py-6 shadow-sm ring-1 ring-line backdrop-blur md:flex-row md:items-center md:gap-10 md:px-8">
-            <div className="shrink-0 md:w-36">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray">Experienced with</p>
-            </div>
-            <ul className="grid flex-1 grid-cols-2 items-center gap-x-6 gap-y-6 [--logo-scale:0.7] sm:grid-cols-4 sm:[--logo-scale:0.85] md:border-l md:border-line md:pl-10">
-              {partners.map((p) => (
-                <li key={p.alt} className="flex h-16 items-center justify-center">
-                  <img src={p.src} alt={p.alt} style={{ height: `calc(${p.h}px * var(--logo-scale))` }}
-                    className="w-auto max-w-full object-contain" />
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
