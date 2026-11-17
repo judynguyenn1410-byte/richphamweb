@@ -3,7 +3,7 @@ import { ArrowRight, ChevronDown, Quote, RefreshCw, TrendingUp } from 'lucide-re
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { CountUp } from '@/components/site/CountUp'
 import { PointerVars } from '@/components/site/PointerVars'
-import { TestimonialShowcase } from '@/components/site/TestimonialShowcase'
+import { TestimonialWall } from '@/components/site/TestimonialWall'
 import { TiltCard } from '@/components/site/TiltCard'
 import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
@@ -208,7 +208,8 @@ export default function Home() {
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
           </div>
 
-          <div className="reveal mt-10"><TestimonialShowcase items={testimonials} /></div>
+          {/* all four visible at once; order balances the two columns (long + short on each side) */}
+          <div className="mt-10"><TestimonialWall items={[testimonials[0], testimonials[2], testimonials[1], testimonials[3]]} /></div>
         </div>
       </section>
 
