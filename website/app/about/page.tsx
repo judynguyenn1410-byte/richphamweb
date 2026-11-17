@@ -9,6 +9,7 @@ import { GlobalMap } from '@/components/site/GlobalMap'
 import { CountUp } from '@/components/site/CountUp'
 import { PointerVars } from '@/components/site/PointerVars'
 import { JourneyTrack } from '@/components/site/JourneyTrack'
+import { PocariBanner } from '@/components/site/PocariBanner'
 
 export const metadata: Metadata = { title: 'About' }
 
@@ -175,44 +176,47 @@ export default function AboutPage() {
       {/* Pocari Vietnam */}
       <section id="pocari" className="scroll-mt-20 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          <div>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
                 <span className="h-px w-10 bg-gold" aria-hidden />Case study
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Entrepreneurial Success with Pocari Vietnam</h2>
             </div>
+            <p className="max-w-xs font-serif text-lg italic text-gold-dark md:text-right">From founding vision to a successful exit.</p>
           </div>
 
           {/* Banner + headline numbers */}
-          <div className="mt-10 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
-            <img src="/media/39abad_89bb788e295c44f99441820a345851c9.jpg" alt="Pocari Sweat product line"
-              className="aspect-[16/5] w-full object-cover" />
+          <div className="mt-10 overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-line">
+            <PocariBanner src="/media/39abad_89bb788e295c44f99441820a345851c9.jpg" alt="Pocari Sweat product line" />
             <dl className="grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
               {[
-                ['$200M+', 'company valuation'],
+                [<>$<CountUp to={200} />M+</>, 'company valuation'],
                 ['#1', 'market share in 3 years'],
-                ['250', 'employees at scale'],
+                [<CountUp key="e" to={250} />, 'employees at scale'],
                 ['1 of 8', 'Pocari factories worldwide'],
               ].map(([n, l]) => (
-                <div key={l} className="px-5 py-6 text-center">
+                <div key={l as string} className="group relative px-5 py-6 text-center transition hover:bg-cream">
+                  <span className="absolute inset-x-6 top-0 h-[3px] origin-center scale-x-0 rounded-full bg-gold transition-transform duration-300 group-hover:scale-x-100" aria-hidden />
                   <dt className="sr-only">{l}</dt>
-                  <dd className="text-3xl font-extrabold text-navy sm:text-4xl">{n}</dd>
+                  <dd className="text-3xl font-extrabold tabular-nums text-navy transition group-hover:-translate-y-0.5 sm:text-4xl">{n}</dd>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray sm:text-[13px]">{l}</p>
                 </div>
               ))}
             </dl>
           </div>
 
-          {/* The journey: 5 milestones */}
-          <ol className="relative mt-14 grid gap-8 md:grid-cols-5 md:gap-4">
-            <span className="absolute bottom-2 left-[19px] top-2 w-px bg-gold/60 md:bottom-auto md:left-[10%] md:right-[10%] md:top-5 md:h-px md:w-auto" aria-hidden />
+          {/* The journey: 5 milestones along a gold line that fills as you scroll */}
+          <ol className="relative mt-14 grid gap-5 md:grid-cols-5 md:gap-4">
+            <span className="absolute bottom-6 left-[19px] top-6 w-[2px] bg-gold/25 md:bottom-auto md:left-[10%] md:right-[10%] md:top-5 md:h-[2px] md:w-auto" aria-hidden />
+            <span className="line-fill-y absolute bottom-6 left-[19px] top-6 w-[2px] bg-gold md:hidden" aria-hidden />
+            <span className="line-fill absolute left-[10%] right-[10%] top-5 hidden h-[2px] bg-gold md:block" aria-hidden />
             {pocari.map(([title, body], i) => (
-              <li key={title} className="relative flex gap-5 md:flex-col md:items-center md:gap-0 md:text-center">
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-extrabold text-gold ring-4 ring-cream">
+              <li key={title} className="group relative flex gap-5 md:flex-col md:items-center md:gap-0 md:text-center">
+                <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-extrabold text-gold ring-4 ring-cream transition duration-300 group-hover:scale-110 group-hover:bg-gold group-hover:text-navy">
                   {i + 1}
                 </span>
-                <div className="md:mt-5">
+                <div className="flex-1 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-line transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:ring-gold/60 md:mt-5 md:w-full">
                   <h3 className="font-bold text-navy">{title}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{body}</p>
                 </div>
