@@ -96,12 +96,12 @@ export default function Home() {
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-5 w-5" aria-hidden /></span>
                 <h3 className="mt-4 text-lg font-bold text-navy">Business Scaling</h3>
-                <p className="mt-2 text-[15px] leading-relaxed">Took <strong>Pocari Sweat Vietnam to #1 in 3 years</strong> with 250 employees and <strong>multiple 2–3× growth phases</strong>. I’ve also <strong>had startups fail</strong>, and learned as much from those.</p>
+                <p className="mt-2 text-[15px] leading-relaxed">I have built and scaled businesses from the ground up, leading <strong>Pocari Sweat Vietnam to #1 market share within three years</strong> and delivering <strong>multiple 2–3× growth phases</strong>. I have also experienced <strong>startup failures</strong>, and those lessons inform my counsel as much as my successes.</p>
               </div>
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-5 w-5" aria-hidden /></span>
                 <h3 className="mt-4 text-lg font-bold text-navy">Turnaround Leadership</h3>
-                <p className="mt-2 text-[15px] leading-relaxed">Led turnarounds and category growth at <strong>Danone and Coca-Cola</strong>, and advised tech companies across global markets.</p>
+                <p className="mt-2 text-[15px] leading-relaxed">I have led turnarounds and category-leading growth at <strong>Danone and Coca-Cola</strong>, and advised technology organizations across global markets.</p>
               </div>
             </div>
 
