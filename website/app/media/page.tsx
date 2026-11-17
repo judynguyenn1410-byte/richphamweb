@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Download, Mic, Newspaper, Radio } from 'lucide-react'
+import { ArrowRight, Calendar, Download, Headphones, Languages, Mic, Newspaper, Radio } from 'lucide-react'
 import { CopyButton } from '@/components/site/CopyButton'
 import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
@@ -24,6 +24,22 @@ const FORMATS = [
   { icon: Mic, title: 'Interviews', text: 'Print and online features on leadership and scaling.' },
   { icon: Radio, title: 'Podcasts', text: 'Long-form conversations for founders and executives.' },
   { icon: Newspaper, title: 'Expert comment', text: 'Perspective on growth, turnarounds and leadership in Asia.' },
+]
+
+// Appearances. Add new ones to the top of this list.
+const FEATURES = [
+  {
+    kind: 'Podcast',
+    show: 'digital kompakt',
+    host: 'Joël Kaczmarek',
+    title: 'Emerging Markets Trailblazer Rich Pham: Always say yes',
+    date: '4 July 2025',
+    language: 'In German',
+    summary: 'Rich talks with host Joël Kaczmarek about his path from Vietnam to the United States and across Asia, his years at Procter & Gamble and Johnson & Johnson, building and exiting Pocari Sweat Vietnam, and five lessons he would give his younger self.',
+    topics: ['Career path', 'Saying yes', 'Dependability & execution', 'Pivoting'],
+    image: 'https://digitalkompakt.de/covers/recR0udu5CCEaKIRT.webp',
+    url: 'https://digitalkompakt.de/en/podcast/rich-pham-nfq-pocari-sweat-vietnam',
+  },
 ]
 
 export default function MediaPage() {
@@ -60,6 +76,48 @@ export default function MediaPage() {
                   <p className="font-bold">{title}</p>
                   <p className="mt-1 text-sm text-white/70">{text}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Featured appearances */}
+      <section id="featured" className="scroll-mt-20 bg-white">
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+            <span className="h-px w-10 bg-gold" aria-hidden />Featured
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Listen &amp; read</h2>
+          <ul className="mt-10 space-y-6">
+            {FEATURES.map((f) => (
+              <li key={f.url}>
+                <article className="group grid overflow-hidden rounded-lg bg-navy text-white shadow-xl md:grid-cols-[300px_1fr]">
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="relative block overflow-hidden bg-navy-deep" aria-label={`Listen: ${f.title}`}>
+                    <img src={f.image} alt={`${f.show} podcast cover`} loading="lazy" className="aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute inset-0 flex items-center justify-center bg-navy/50 opacity-0 transition group-hover:opacity-100">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-navy shadow-lg"><Headphones className="h-7 w-7" aria-hidden /></span>
+                    </span>
+                  </a>
+                  <div className="flex flex-col p-6 md:p-8">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
+                      <span className="inline-flex items-center gap-1.5"><Mic className="h-3.5 w-3.5" aria-hidden />{f.kind} · {f.show}</span>
+                      <span className="inline-flex items-center gap-1.5 text-white/70"><Calendar className="h-3.5 w-3.5" aria-hidden />{f.date}</span>
+                      <span className="inline-flex items-center gap-1.5 text-white/70"><Languages className="h-3.5 w-3.5" aria-hidden />{f.language}</span>
+                    </div>
+                    <h3 className="mt-4 text-2xl font-extrabold leading-tight md:text-3xl">{f.title}</h3>
+                    <p className="mt-1 text-sm text-white/60">Hosted by {f.host}</p>
+                    <p className="mt-4 leading-relaxed text-white/85">{f.summary}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {f.topics.map((x) => <li key={x} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">{x}</li>)}
+                    </ul>
+                    <a href={f.url} target="_blank" rel="noopener noreferrer"
+                      className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
+                      <Headphones className="h-4 w-4" aria-hidden />Listen to the episode
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+                    </a>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>
