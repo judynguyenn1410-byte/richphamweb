@@ -1,4 +1,5 @@
 'use client'
+import { CONTACT_TOPICS } from '@/lib/forms/validate'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Compass, Landmark, Mic } from 'lucide-react'
 import { ContactForm } from './ContactForm'
@@ -21,7 +22,7 @@ export function ContactExperience() {
   // Links like /contact?topic=speaking (e.g. "Invite Rich to Speak") arrive with that topic already chosen.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get('topic')
-    if (t && (WAYS.some((w) => w.topic === t) || t === 'other')) setTopic(t as ContactTopic) // eslint-disable-line react-hooks/set-state-in-effect
+    if (t && (CONTACT_TOPICS as readonly string[]).includes(t)) setTopic(t as ContactTopic) // eslint-disable-line react-hooks/set-state-in-effect
   }, [])
 
   const choose = (t: ContactTopic) => {

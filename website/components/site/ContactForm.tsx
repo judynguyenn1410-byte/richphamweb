@@ -8,6 +8,7 @@ export const TOPIC_LABELS: Record<ContactTopic, string> = {
   speaking: 'Speaking',
   coaching: 'Coaching',
   board: 'Board position',
+  media: 'Media / press',
   other: 'Something else',
 }
 

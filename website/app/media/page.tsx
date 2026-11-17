@@ -1,0 +1,169 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowRight, Download, Mic, Newspaper, Radio } from 'lucide-react'
+import { CopyButton } from '@/components/site/CopyButton'
+import { PostCard } from '@/components/site/PostCard'
+import { getAllPosts } from '@/lib/content/posts'
+import { CATEGORIES } from '@/lib/content/categories'
+
+export const metadata: Metadata = { title: 'Media' }
+
+// Every fact below is taken from elsewhere on this site (Home and About pages).
+const SHORT_BIO =
+  'Rich Pham is a business leader and advisor with 30+ years of operating experience. He has served as CEO, COO, Chairman, Chief of Staff and board-level leader across 16+ countries in Asia, Europe and the Middle East, and today works with founders, CEOs and owners at the post-traction stage.'
+const LONG_BIO = `${SHORT_BIO} He founded Pocari Sweat Vietnam, growing it to #1 market share within three years and a valuation above $200 million, and has led turnarounds and category-leading growth at Danone and Coca-Cola. He holds an MBA from the University of Chicago Booth School of Business, is a founding member and former President of Entrepreneurs’ Organization (EO) Vietnam, and has more than 45 podium finishes as a racing driver.`
+
+const PHOTOS = [
+  { src: '/media/rich-about-slate.jpg', label: 'Studio portrait', aspect: 'aspect-square' },
+  { src: '/media/hero-rich.jpg', label: 'Executive portrait', aspect: 'aspect-square' },
+  { src: '/media/rich-portrait.jpg', label: 'Classic portrait', aspect: 'aspect-square' },
+  { src: '/media/racing-cockpit.jpg', label: 'On the track', aspect: 'aspect-square' },
+]
+
+const FORMATS = [
+  { icon: Mic, title: 'Interviews', text: 'Print and online features on leadership and scaling.' },
+  { icon: Radio, title: 'Podcasts', text: 'Long-form conversations for founders and executives.' },
+  { icon: Newspaper, title: 'Expert comment', text: 'Perspective on growth, turnarounds and leadership in Asia.' },
+]
+
+export default function MediaPage() {
+  const latest = getAllPosts().slice(0, 3)
+  return (
+    <>
+      {/* Opening */}
+      <section className="relative overflow-hidden bg-navy text-white">
+        <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+            <span className="h-px w-10 bg-gold" aria-hidden />Media &amp; Press
+          </p>
+          <h1 className="hero-rise mt-4 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-6xl" style={{ '--d': '0.2s' } as React.CSSProperties}>
+            Talking leadership, <span className="text-gold">from the boardroom to the race track.</span>
+          </h1>
+          <p className="hero-rise mt-5 max-w-2xl text-lg text-white/80" style={{ '--d': '0.35s' } as React.CSSProperties}>
+            For journalists, podcast hosts and editors: everything you need to feature Rich, in one place.
+          </p>
+          <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ '--d': '0.5s' } as React.CSSProperties}>
+            <Link href="/contact?topic=media#form" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
+              Media inquiry <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <a href="#kit" className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/10">
+              Get the media kit
+            </a>
+          </div>
+
+          <ul className="mt-12 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
+            {FORMATS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-gold text-navy"><Icon className="h-5 w-5" aria-hidden /></span>
+                <div>
+                  <p className="font-bold">{title}</p>
+                  <p className="mt-1 text-sm text-white/70">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Talking points */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+            <span className="h-px w-10 bg-gold" aria-hidden />What Rich talks about
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Talking points</h2>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-lg bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
+            {CATEGORIES.map((c, i) => (
+              <li key={c.slug}>
+                <Link href={`/blog?category=${c.slug}`} className="group flex h-full flex-col bg-white p-6 transition hover:bg-navy">
+                  <span className="text-sm font-extrabold text-gold-dark group-hover:text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mt-3 font-bold leading-snug text-navy group-hover:text-white">{c.name}</span>
+                  <span className="mt-1 text-sm text-gray group-hover:text-white/70">{c.tagline}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Media kit */}
+      <section id="kit" className="scroll-mt-20 bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+            <span className="h-px w-10 bg-gold" aria-hidden />Media kit
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Bio and approved photos</h2>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-line md:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray">Short bio · 50 words</p>
+                <CopyButton text={SHORT_BIO} />
+              </div>
+              <p className="mt-4 leading-relaxed text-ink/85">{SHORT_BIO}</p>
+            </div>
+            <div className="rounded-lg bg-navy p-6 text-white shadow-sm md:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Full bio · 120 words</p>
+                <CopyButton text={LONG_BIO} dark />
+              </div>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/85">{LONG_BIO}</p>
+            </div>
+          </div>
+
+          <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {PHOTOS.map((p) => (
+              <li key={p.src}>
+                <a href={p.src} download className="group block overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-line">
+                  <div className="relative overflow-hidden">
+                    <img src={p.src} alt={`Rich Pham — ${p.label}`} loading="lazy" className={`${p.aspect} w-full object-cover object-top transition duration-500 group-hover:scale-105`} />
+                    <span className="absolute inset-0 flex items-center justify-center bg-navy/60 opacity-0 transition group-hover:opacity-100">
+                      <Download className="h-7 w-7 text-gold" aria-hidden />
+                    </span>
+                  </div>
+                  <p className="flex items-center justify-between px-4 py-3 text-sm font-bold text-navy">
+                    {p.label}<Download className="h-4 w-4 text-gold-dark" aria-hidden />
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Latest writing */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+                <span className="h-px w-10 bg-gold" aria-hidden />By Rich
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Latest articles</h2>
+            </div>
+            <Link href="/blog" className="group inline-flex items-center gap-2 font-bold text-navy hover:text-gold-dark">
+              All articles <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {latest.map((p) => <PostCard key={p.slug} post={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* Inquiry */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-2xl font-extrabold sm:text-3xl">Working on a story?</h2>
+            <p className="mt-2 text-white/75">Tell us your outlet, topic and deadline, and Rich will get back to you.</p>
+          </div>
+          <Link href="/contact?topic=media#form" className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
+            Send a media inquiry <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+          </Link>
+        </div>
+      </section>
+    </>
+  )
+}

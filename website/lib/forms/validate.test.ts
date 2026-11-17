@@ -16,6 +16,10 @@ describe('validateContact', () => {
     const r = validateContact({ ...good, topic: 'speaking' })
     expect(r.ok && r.value.topic).toBe('speaking')
   })
+  it('keeps the media topic', () => {
+    const r = validateContact({ ...good, topic: 'media' })
+    expect(r.ok && r.value.topic).toBe('media')
+  })
   it('drops an unknown topic instead of failing', () => {
     const r = validateContact({ ...good, topic: 'hacking' })
     expect(r.ok && r.value.topic).toBe(null)

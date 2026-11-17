@@ -4,7 +4,7 @@ const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string }
 
-export const CONTACT_TOPICS = ['speaking', 'coaching', 'board', 'other'] as const
+export const CONTACT_TOPICS = ['speaking', 'coaching', 'board', 'media', 'other'] as const
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]
 
 export type ContactInput = { full_name: string; company: string; email: string; message: string; topic: ContactTopic | null }
