@@ -6,7 +6,7 @@ import type { WorldMapData } from '@/lib/map/world'
 const W = 960, H = 470
 type Box = [number, number, number, number] // x, y, width, height
 
-/** Box around the Southeast Asia places, padded and stretched to the map's shape. */
+/** Box around the Asia places, padded and stretched to the map's shape. */
 function regionBox(all: WorldMapData['places']): Box {
   const places = all.filter((p) => p.sea)
   const xs = places.flatMap((p) => [p.box[0], p.box[2], p.x]), ys = places.flatMap((p) => [p.box[1], p.box[3], p.y])
@@ -55,7 +55,7 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
       {/* Map */}
       <div className="relative overflow-hidden rounded-2xl bg-cream shadow-2xl shadow-black/30 ring-1 ring-gold/40">
         <div className="absolute left-3 top-3 z-10 flex rounded-full bg-navy p-1 text-xs font-bold shadow-md">
-          {[['World', false], ['Southeast Asia', true]].map(([label, z]) => (
+          {[['World', false], ['Asia', true]].map(([label, z]) => (
             <button key={String(label)} type="button" onClick={() => setZoomed(z as boolean)}
               className={`rounded-full px-3 py-1.5 transition ${zoomed === z ? 'bg-gold text-navy' : 'text-white/80 hover:text-white'}`}>
               {label as string}
@@ -96,7 +96,7 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
       {/* Country list — also works with keyboard and on phones */}
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Where I’ve led</p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
+        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
           {data.places.map((p) => (
             <li key={p.key}>
               <button type="button" onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onClick={() => pick(p.key)}
