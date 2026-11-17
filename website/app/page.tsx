@@ -93,10 +93,14 @@ export default function Home() {
             </p>
 
             <div className="reveal-right mt-8 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex flex-col rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-5 w-5" aria-hidden /></span>
                 <h3 className="mt-4 text-lg font-bold text-navy">Business Scaling</h3>
-                <p className="mt-2 text-[15px] leading-relaxed">I have built and scaled businesses from the ground up, leading <strong>Pocari Sweat Vietnam to #1 market share within three years</strong> and delivering <strong>multiple 2–3× growth phases</strong>. I have also experienced <strong>startup failures</strong>, and those lessons inform my counsel as much as my successes.</p>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed">I have built businesses from the ground up, leading <strong>Pocari Sweat Vietnam to #1 market share within three years</strong>. I have also experienced <strong>startup failures</strong>, and those lessons shape my counsel as much as my successes.</p>
+                <Link href="/about#pocari" className="group/link mt-4 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy hover:text-gold-dark">
+                  Read the Pocari success story
+                  <ArrowRight className="h-4 w-4 transition group-hover/link:translate-x-1" aria-hidden />
+                </Link>
               </div>
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-5 w-5" aria-hidden /></span>
