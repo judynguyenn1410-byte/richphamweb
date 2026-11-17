@@ -50,7 +50,7 @@ export function TalkCTA() {
           <div className="relative">
             <div className="absolute -inset-3 rounded-full border border-gold/40 motion-safe:animate-[spin_30s_linear_infinite] [border-style:dashed]" aria-hidden />
             <div className="h-56 w-56 overflow-hidden rounded-full ring-4 ring-gold sm:h-64 sm:w-64">
-              <img src="/media/cta-portrait.jpg" alt="Rich Pham" className="h-full w-full object-cover object-center" />
+              <img src="/media/cta-portrait-navy.jpg" alt="Rich Pham" className="h-full w-full object-cover object-center" />
             </div>
           </div>
           <p className="mt-6 font-signature text-5xl leading-none text-gold">Rich Pham</p>
