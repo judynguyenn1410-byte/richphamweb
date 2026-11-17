@@ -83,16 +83,13 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About Rich Pham</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
-              An Operator First,{' '}
-              <span className="block text-gold-dark">Now Your Sounding Board</span>
-            </h2>
+            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+            <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
-              I am a business leader and advisor with <strong>30+ years of operating experience</strong>. I’ve been a <strong>General Manager at
-              Fortune 100 companies</strong> in multiple countries, and served as CEO, COO, Chairman, Chief of Staff, and Board-level leader across{' '}
-              <strong>16+ countries</strong> in Asia, Europe, and the Middle East. Today, I bring that experience to leaders as their sounding board.
+              I am a business leader, advisor, and <strong>sounding board for CEOs</strong>, with <strong>30+ years of operating experience</strong>.
+              I’ve been a <strong>General Manager at Fortune 100 companies</strong> in multiple countries, and served as CEO, COO, Chairman, Chief of
+              Staff, and Board-level leader across <strong>16+ countries</strong> in Asia, Europe, and the Middle East.
             </p>
 
             <div className="reveal-right mt-8 grid gap-5 sm:grid-cols-2">
