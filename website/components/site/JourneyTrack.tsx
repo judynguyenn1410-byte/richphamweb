@@ -1,61 +1,62 @@
-'use client'
-import { useEffect, useState } from 'react'
-import { Flag } from 'lucide-react'
-
-// Rich's path, taken from his own About text. Plays through on its own until the visitor clicks a stop.
-const steps = [
-  { short: 'Booth MBA', title: 'Chicago Booth MBA', text: 'Earned an MBA from the University of Chicago Booth School of Business, joining a global network of top-tier leaders.' },
-  { short: 'Entry level', title: 'Started at entry level', text: 'Learned the business from the ground up, hands-on.' },
-  { short: 'C-suite', title: 'Rose to the C-suite', text: 'Worked up from entry-level roles to leading at the top.' },
-  { short: 'Founder', title: 'Founded multiple companies', text: 'Built ventures across industries and countries, including Pocari Vietnam.' },
-  { short: 'Today', title: 'Advising CEOs', text: 'Helping C-level executives and owners get past the plateau and move forward with confidence.' },
+// Rich's path, shown all at once (no clicking needed): each stop has its logo and one short line.
+type Logo = { src?: string; text?: string; alt: string; h: number }
+const steps: { label: string; text: string; logos: Logo[]; flag?: boolean }[] = [
+  { label: 'Booth MBA', text: 'MBA, University of Chicago Booth School of Business.', logos: [{ src: '/media/logo-booth.png', alt: 'Chicago Booth', h: 34 }] },
+  // P&G logo file not supplied yet: shown as a wordmark until it is
+  { label: 'Entry level', text: 'Started at Procter & Gamble, learning the business hands-on.', logos: [{ text: 'P&G', alt: 'Procter & Gamble', h: 30 }] },
+  { label: 'C-suite', text: 'Senior leadership at Fortune 500 companies.', logos: [{ src: '/media/logo-cocacola.png', alt: 'Coca-Cola', h: 18 }, { src: '/media/logo-jnj.png', alt: 'Johnson & Johnson', h: 12 }] },
+  { label: 'Founder', text: 'Founded Pocari Sweat Vietnam and led it to #1.', logos: [{ src: '/media/logo-pocari.png', alt: 'Pocari Sweat', h: 30 }] },
+  { label: 'Today', text: 'With Gradion, and advising founders and CEOs.', logos: [{ src: '/media/logo-gradion.png', alt: 'Gradion', h: 20 }], flag: true },
 ]
 
+function Logos({ logos }: { logos: Logo[] }) {
+  return (
+    <div className="flex h-12 flex-col items-center justify-center gap-1.5 md:items-center">
+      {logos.map((l) => l.src
+        ? <img key={l.alt} src={l.src} alt={l.alt} style={{ height: l.h }} className="w-auto max-w-full object-contain" />
+        : <span key={l.alt} role="img" aria-label={l.alt} className="text-2xl font-black italic tracking-tight text-[#003da5]">{l.text}</span>)}
+    </div>
+  )
+}
+
 export function JourneyTrack() {
-  const [i, setI] = useState(0)
-  const [auto, setAuto] = useState(true)
-
-  useEffect(() => {
-    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setI((v) => (v + 1) % steps.length), 3200)
-    return () => clearInterval(t)
-  }, [auto])
-
-  const pick = (n: number) => { setAuto(false); setI(n) }
-  const pct = (i / (steps.length - 1)) * 80 // the track runs between the first and last stop (10% → 90%)
-
   return (
     <div className="rounded-lg bg-white/90 p-5 shadow-sm ring-1 ring-line backdrop-blur sm:p-6">
-      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.2em] text-gray">
-        <span>The journey</span>
-        <span className="tabular-nums text-gold-dark">{String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</span>
-      </div>
+      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray">The journey</p>
 
-      <div className="relative mt-5">
-        <div className="absolute left-[10%] right-[10%] top-[11px] h-[3px] rounded-full bg-line" aria-hidden />
-        <div className="absolute left-[10%] top-[11px] h-[3px] rounded-full bg-gradient-to-r from-gold-deep to-gold transition-[width] duration-700 ease-out"
-          style={{ width: `${pct}%` }} aria-hidden />
-        <ol className="relative grid grid-cols-5">
-          {steps.map((s, n) => (
-            <li key={s.short} className="flex justify-center">
-              <button type="button" onClick={() => pick(n)} aria-pressed={n === i}
-                className="group flex flex-col items-center gap-2 text-center focus-visible:outline-none">
-                <span className={`grid h-6 w-6 place-items-center rounded-full border-2 transition duration-300 group-focus-visible:ring-4 group-focus-visible:ring-navy/30
-                  ${n <= i ? 'border-gold bg-gold' : 'border-line bg-white group-hover:border-gold'}
-                  ${n === i ? 'scale-125 shadow-md ring-4 ring-gold/25' : ''}`}>
-                  {n === steps.length - 1 && <Flag className="h-3 w-3 text-navy" aria-hidden />}
-                </span>
-                <span className={`text-[11px] font-bold leading-tight transition sm:text-xs ${n === i ? 'text-navy' : 'text-gray group-hover:text-navy'}`}>{s.short}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {/* Phones: a vertical timeline */}
+      <ol className="relative mt-5 space-y-5 md:hidden">
+        <span className="absolute bottom-3 left-[11px] top-3 w-[2px] bg-gold/60" aria-hidden />
+        {steps.map((s) => (
+          <li key={s.label} className="relative flex gap-4">
+            <span className="relative z-10 mt-1 h-6 w-6 shrink-0 rounded-full border-4 border-white bg-gold shadow" aria-hidden />
+            <div className="flex-1">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-bold text-navy">{s.label}</p>
+                <div className="w-24 shrink-0"><Logos logos={s.logos} /></div>
+              </div>
+              <p className="mt-1 text-sm leading-snug text-ink/75">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
 
-      <div key={i} className="mt-5 min-h-[4.5rem] border-l-2 border-gold pl-4 motion-safe:animate-[hero-rise_.5s_cubic-bezier(.2,.7,.2,1)_both]" aria-live="polite">
-        <p className="font-bold text-navy">{steps[i].title}</p>
-        <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{steps[i].text}</p>
-      </div>
+      {/* Larger screens: five columns along a gold line */}
+      <ol className="relative mt-6 hidden grid-cols-5 gap-3 md:grid">
+        <span className="absolute left-[10%] right-[10%] top-[11px] h-[3px] rounded-full bg-line" aria-hidden />
+        <span className="draw-x absolute left-[10%] right-[10%] top-[11px] h-[3px] rounded-full bg-gradient-to-r from-gold-deep to-gold" style={{ '--d': '1.1s' } as React.CSSProperties} aria-hidden />
+        {steps.map((s, i) => (
+          <li key={s.label} className="group relative flex flex-col items-center text-center">
+            <span className="hero-rise relative z-10 grid h-6 w-6 place-items-center rounded-full border-4 border-white bg-gold shadow transition group-hover:scale-125"
+              style={{ '--d': `${1.2 + i * 0.12}s` } as React.CSSProperties} aria-hidden />
+            <div className="mt-4 w-full rounded-md px-1 py-2 transition group-hover:bg-cream">
+              <Logos logos={s.logos} />
+            </div>
+            <p className="mt-2 text-xs font-extrabold uppercase tracking-wider text-navy">{s.label}</p>
+            <p className="mt-1 text-[12.5px] leading-snug text-ink/70">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
