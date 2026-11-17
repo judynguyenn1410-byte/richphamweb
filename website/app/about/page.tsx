@@ -186,7 +186,6 @@ export default function AboutPage() {
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Entrepreneurial Success with Pocari Vietnam</h2>
             </div>
-            <p className="max-w-xs font-serif text-lg italic text-gold-dark md:text-right">From founding vision to a successful exit.</p>
           </div>
 
           {/* Banner + headline numbers */}
