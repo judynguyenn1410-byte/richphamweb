@@ -309,8 +309,8 @@ export default function AboutPage() {
 
       {/* Racing — dramatic, full-bleed black & white */}
       <section id="racing" className="relative isolate scroll-mt-20 overflow-hidden bg-black text-white">
-        <img src="/media/39abad_fc58ca1f23554d0fbcbf391fc3de20a6.jpg" alt="Rich Pham in his race car"
-          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[60%_30%] opacity-60 lg:w-[62%] lg:opacity-100" />
+        <img src="/media/racing-cockpit.jpg" alt="Rich Pham in his race car, giving a number-one sign"
+          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[55%_40%] opacity-60 lg:w-[62%] lg:opacity-100" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/30 lg:via-black/70 lg:via-40% lg:to-transparent lg:to-75%" aria-hidden />
         {/* checkered-flag strip */}
         <div className="absolute inset-x-0 top-0 h-3 opacity-80 [background:repeating-conic-gradient(#fff_0_25%,#000_0_50%)_0_0/12px_12px]" aria-hidden />
