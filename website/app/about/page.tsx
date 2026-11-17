@@ -93,11 +93,6 @@ export default function AboutPage() {
             <div className="hero-rise mt-7" style={{ '--d': '0.9s' } as React.CSSProperties}>
               <JourneyTrack />
             </div>
-            {/* Signature writes itself, then a gold stroke underlines it */}
-            <div className="mt-8 inline-block">
-              <p className="write-on pr-4 font-signature text-5xl leading-none text-navy sm:text-6xl" style={{ '--d': '1.4s' } as React.CSSProperties}>Rich Pham</p>
-              <div className="draw-x mt-1 h-[2px] w-3/4 rounded-full bg-gradient-to-r from-gold to-transparent" style={{ '--d': '3s' } as React.CSSProperties} aria-hidden />
-            </div>
           </div>
 
           {/* Portrait: clean rectangle, solid navy block behind, gold corner accent */}
@@ -112,11 +107,11 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Partnered with — part of the introduction, just under it */}
+        {/* Experienced with — part of the introduction, just under it */}
         <div className="hero-rise relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-16" style={{ '--d': '1.1s' } as React.CSSProperties}>
           <div className="flex flex-col gap-6 rounded-lg bg-white/90 px-6 py-6 shadow-sm ring-1 ring-line backdrop-blur md:flex-row md:items-center md:gap-10 md:px-8">
             <div className="shrink-0 md:w-36">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray">Partnered with</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray">Experienced with</p>
             </div>
             <ul className="grid flex-1 grid-cols-2 items-center gap-x-6 gap-y-6 [--logo-scale:0.7] sm:grid-cols-4 sm:[--logo-scale:0.85] md:border-l md:border-line md:pl-10">
               {partners.map((p) => (
