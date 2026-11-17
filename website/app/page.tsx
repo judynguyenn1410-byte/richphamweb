@@ -90,15 +90,16 @@ export default function Home() {
             </h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
-              I am a business leader and advisor with <strong>30+ years of operating experience</strong>, having served as CEO, COO, Chairman,
-              Chief of Staff, and Board-level leader across <strong>16+ countries</strong> in Asia, Europe, and the Middle East.
+              I am a business leader and advisor with <strong>30+ years of operating experience</strong>. I’ve been a <strong>General Manager at
+              Fortune 100 companies</strong> in multiple countries, and served as CEO, COO, Chairman, Chief of Staff, and Board-level leader across{' '}
+              <strong>16+ countries</strong> in Asia, Europe, and the Middle East. Today, I bring that experience to leaders as their sounding board.
             </p>
 
             <div className="reveal-right mt-8 grid gap-5 sm:grid-cols-2">
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-5 w-5" aria-hidden /></span>
                 <h3 className="mt-4 text-lg font-bold text-navy">Business Scaling</h3>
-                <p className="mt-2 text-[15px] leading-relaxed">I have built and scaled businesses from zero to market leadership, including growing <strong>Pocari Sweat Vietnam to #1 market share in 3 years</strong>, <strong>scaling to 250 employees</strong>, and delivering <strong>multiple 2–3× growth phases</strong>.</p>
+                <p className="mt-2 text-[15px] leading-relaxed">I have built and scaled businesses from zero to market leadership, including growing <strong>Pocari Sweat Vietnam to #1 market share in 3 years</strong>, <strong>scaling to 250 employees</strong>, and delivering <strong>multiple 2–3× growth phases</strong>. I’ve also <strong>had startups that failed</strong>, and those lessons shape my advice as much as the wins.</p>
               </div>
               <div className="rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-5 w-5" aria-hidden /></span>
