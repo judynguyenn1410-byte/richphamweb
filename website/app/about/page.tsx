@@ -7,6 +7,8 @@ import { getAllPosts } from '@/lib/content/posts'
 import { buildWorldMap } from '@/lib/map/world'
 import { GlobalMap } from '@/components/site/GlobalMap'
 import { CountUp } from '@/components/site/CountUp'
+import { PointerVars } from '@/components/site/PointerVars'
+import { JourneyTrack } from '@/components/site/JourneyTrack'
 
 export const metadata: Metadata = { title: 'About' }
 
@@ -63,8 +65,13 @@ export default function AboutPage() {
   return (
     <>
       {/* Opening */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_420px] md:gap-16 md:py-24">
+      <section className="group/hero relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
+        <PointerVars />
+        {/* soft gold light that follows the mouse */}
+        <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/hero:opacity-100"
+          style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.16), transparent 60%)' }} aria-hidden />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
           <div>
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />About Rich
@@ -74,28 +81,28 @@ export default function AboutPage() {
               <span className="hero-rise block font-serif font-semibold italic text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
             <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
-            <div className="draw-x mt-4 h-1 w-16 rounded-full bg-gold" style={{ '--d': '0.75s' } as React.CSSProperties} aria-hidden />
-            <p className="hero-rise mt-6 text-[17px] leading-relaxed text-ink/85" style={{ '--d': '0.85s' } as React.CSSProperties}>
-              My name is Rich Pham. I rose from <strong className="text-navy">entry-level roles to the C-suite</strong>, founded multiple companies, and earned
-              my MBA from the <strong className="text-navy">University of Chicago Booth School of Business</strong>, joining a global network of top-tier leaders.
+            <p className="hero-rise mt-4 max-w-xl text-[17px] leading-relaxed text-ink/85" style={{ '--d': '0.75s' } as React.CSSProperties}>
               I’ve experienced the full journey—failures, growth, and the hands-on work of building businesses across industries and countries.
+              Now I help C-level executives and owners get unstuck, lead more effectively, and build systems that free them to focus on the bigger picture.
             </p>
-            <p className="hero-rise mt-4 text-[17px] leading-relaxed text-ink/85" style={{ '--d': '1s' } as React.CSSProperties}>
-              Now, I help C-level executives and owners do the same. Every business hits a plateau, and that’s where real experience matters. Whether
-              you’re trying to get unstuck, lead more effectively, or build systems that free you to focus on the bigger picture, I bring the clarity and
-              perspective to help you move forward with confidence.
-            </p>
-            {/* Signature */}
-            <div className="mt-8">
-              <p className="write-on inline-block pr-4 font-signature text-5xl leading-none text-navy sm:text-6xl" style={{ '--d': '1.4s' } as React.CSSProperties}>Rich Pham</p>
+            <div className="hero-rise mt-7" style={{ '--d': '0.9s' } as React.CSSProperties}>
+              <JourneyTrack />
+            </div>
+            {/* Signature writes itself, then a gold stroke underlines it */}
+            <div className="mt-8 inline-block">
+              <p className="write-on pr-4 font-signature text-5xl leading-none text-navy sm:text-6xl" style={{ '--d': '1.4s' } as React.CSSProperties}>Rich Pham</p>
+              <div className="draw-x mt-1 h-[2px] w-3/4 rounded-full bg-gradient-to-r from-gold to-transparent" style={{ '--d': '3s' } as React.CSSProperties} aria-hidden />
             </div>
           </div>
 
-          {/* Portrait with navy offset block */}
+          {/* Portrait in an arch, with a faint monogram and a gold outline behind it */}
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-navy" style={{ '--d': '0.5s' } as React.CSSProperties} aria-hidden />
-            <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
-              className="wipe-up relative aspect-[4/5] w-full rounded-2xl object-cover object-[55%_top] shadow-2xl" />
+            <span className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 select-none font-serif text-[16rem] font-bold italic leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(156,122,18,0.22)] sm:text-[20rem]" aria-hidden>RP</span>
+            <div className="slide-in-bl absolute -right-4 -top-4 h-full w-full rounded-t-[12rem] rounded-b-3xl border-2 border-gold/70" style={{ '--d': '0.6s' } as React.CSSProperties} aria-hidden />
+            <div className="relative overflow-hidden rounded-t-[12rem] rounded-b-3xl bg-navy shadow-2xl ring-1 ring-black/5">
+              <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
+                className="wipe-up aspect-[4/5] w-full object-cover object-[55%_top]" />
+            </div>
           </div>
         </div>
 
