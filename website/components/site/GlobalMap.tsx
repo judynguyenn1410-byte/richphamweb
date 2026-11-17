@@ -96,15 +96,15 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
       {/* Country list — also works with keyboard and on phones */}
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Where I’ve led</p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+        <ul className="mt-4 flex flex-col gap-1.5">
           {data.places.map((p) => (
             <li key={p.key}>
               <button type="button" onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onClick={() => pick(p.key)}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left transition ${
+                className={`flex w-full items-center gap-3 rounded-lg px-4 py-2 text-left transition ${
                   active === p.key ? 'bg-gold text-navy' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]'}`}>
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden />
                 <span>
-                  <span className="block font-bold">{p.name}</span>
+                  <span className="block text-[15px] font-bold leading-tight">{p.name}</span>
                   {p.note && <span className={`block text-xs ${active === p.key ? 'text-navy/75' : 'text-white/60'}`}>{p.note}</span>}
                 </span>
               </button>
