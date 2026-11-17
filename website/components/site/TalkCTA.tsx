@@ -53,7 +53,6 @@ export function TalkCTA() {
               <img src="/media/cta-portrait-navy.jpg" alt="Rich Pham" className="h-full w-full object-cover object-center" />
             </div>
           </div>
-          <p className="mt-6 font-signature text-5xl leading-none text-gold">Rich Pham</p>
         </div>
       </div>
     </section>

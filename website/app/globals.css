@@ -14,7 +14,6 @@
   --color-line: #e5e5e5;
   --color-error: #df3131;
   --font-sans: var(--font-nunito-sans);
-  --font-signature: var(--font-great-vibes);
 }
 
 html { scroll-behavior: smooth; }
