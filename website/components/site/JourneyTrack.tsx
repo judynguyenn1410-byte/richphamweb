@@ -2,8 +2,7 @@
 type Logo = { src?: string; text?: string; alt: string; h: number }
 const steps: { label: string; text: string; logos: Logo[]; flag?: boolean }[] = [
   { label: 'Booth MBA', text: 'MBA, University of Chicago Booth School of Business.', logos: [{ src: '/media/logo-booth.png', alt: 'Chicago Booth', h: 34 }] },
-  // P&G logo file not supplied yet: shown as a wordmark until it is
-  { label: 'Entry level', text: 'Started at Procter & Gamble, learning the business hands-on.', logos: [{ text: 'P&G', alt: 'Procter & Gamble', h: 30 }] },
+  { label: 'Entry level', text: 'Started at Procter & Gamble, learning the business hands-on.', logos: [{ src: '/media/logo-pg.png', alt: 'Procter & Gamble', h: 36 }] },
   { label: 'C-suite', text: 'Senior leadership at Fortune 500 companies.', logos: [{ src: '/media/logo-cocacola.png', alt: 'Coca-Cola', h: 18 }, { src: '/media/logo-jnj.png', alt: 'Johnson & Johnson', h: 12 }] },
   { label: 'Founder', text: 'Founded Pocari Sweat Vietnam and led it to #1.', logos: [{ src: '/media/logo-pocari.png', alt: 'Pocari Sweat', h: 30 }] },
   { label: 'Today', text: 'With Gradion, and advising founders and CEOs.', logos: [{ src: '/media/logo-gradion.png', alt: 'Gradion', h: 20 }], flag: true },
