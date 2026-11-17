@@ -147,17 +147,11 @@ export default function Home() {
               <span className="h-px w-10 bg-gold" aria-hidden />
             </p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
-            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-ink/70">
-              Over the years, I’ve learned that businesses rarely stall because of strategy or effort.
-            </p>
-            <blockquote className="mx-auto mt-4 max-w-3xl border-y border-gold/60 py-3">
+            <blockquote className="mx-auto mt-4 max-w-2xl">
               <p className="font-serif text-lg italic leading-snug text-navy sm:text-xl">
-                “They stall because the leadership system that created early success no longer fits the scale of the company.”
+                “Businesses rarely stall because of strategy or effort. They stall when the leadership system no longer fits the company.”
               </p>
             </blockquote>
-            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-ink/70">
-              That tension shows up differently depending on who is at the top.
-            </p>
           </header>
 
           <div className="reveal mt-6 md:mt-8"><AudienceTabs /></div>

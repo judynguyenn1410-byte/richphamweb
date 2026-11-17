@@ -1,88 +1,52 @@
 'use client'
 import { useState } from 'react'
-import { Building2, CircleCheck, Eye, Handshake, TrendingUp, UserRound } from 'lucide-react'
+import { ArrowRight, Building2, Check, TrendingUp, UserRound } from 'lucide-react'
 
 type Tab = {
   key: string
   label: string
   title: string
   lesson: React.ReactNode
-  seeLabel: string
-  see: string[]
-  helpsLabel: string
-  helps: string[]
-  inviteLabel: string
-  invite: string[]
+  pattern: string[]
+  shift: string[]
+  invite: string
 }
 
+// Short versions of Rich's original wording: one lesson, three signs, three fixes, one line on when to call.
 const TABS: Tab[] = [
   {
-    key: 'founders', label: 'For Founders',
-    title: 'For Founders Who Still Carry Every Critical Decision',
-    lesson: <>I&apos;ve learned that founders don&apos;t hold on because they want control; they hold on because <strong>no one has shown them a safe way to let go</strong>.</>,
-    seeLabel: 'What I consistently see:',
-    see: ['Decisions quietly accumulating at the top', 'Capable leaders waiting for direction instead of acting', 'Growth slowing because ownership was never deliberately designed'],
-    helpsLabel: 'What actually changes things:',
-    helps: ['Clarifying which decisions must stay with the founder', 'Moving the rest down with clear ownership and accountability', 'Building leadership confidence so the business can operate without constant escalation'],
-    inviteLabel: 'This is usually when founders invite me in:',
-    invite: ['They know they need to step back', 'They don’t want to lose control of what they built'],
+    key: 'founders', label: 'Founders',
+    title: 'Founders carrying every decision',
+    lesson: <>Founders don&apos;t hold on for control. <strong>No one has shown them a safe way to let go.</strong></>,
+    pattern: ['Decisions pile up at the top', 'Capable leaders wait for direction', 'Growth slows'],
+    shift: ['Keep only the decisions that matter', 'Hand off the rest with clear ownership', 'Build leaders who act'],
+    invite: 'you need to step back without losing what you built.',
   },
   {
-    key: 'ceos', label: 'For CEOs and Boards',
-    title: 'For CEOs, Owners, and Boards Leading Systems They Didn’t Design',
-    lesson: <>I&apos;ve learned that <strong>authority without alignment creates silent resistance</strong>.</>,
-    seeLabel: 'What typically gets in the way:',
-    see: ['Inherited structures with unclear accountability', 'Legacy roles that no longer match the business', 'Decision ownership fragmented across executives, boards, or regions'],
-    helpsLabel: 'What restores momentum:',
-    helps: ['Aligning authority, responsibility, and expectations at the top', 'Making decision ownership explicit so leaders can act with confidence', 'Reducing politics by removing ambiguity, not forcing compliance'],
-    inviteLabel: 'This is when professional CEOs and boards invite me in:',
-    invite: ['Results are expected', 'The system is working against them'],
+    key: 'ceos', label: 'CEOs & Boards',
+    title: 'CEOs and boards leading inherited systems',
+    lesson: <><strong>Authority without alignment</strong> creates silent resistance.</>,
+    pattern: ['Unclear accountability', 'Roles that no longer fit', 'Decisions split across leaders'],
+    shift: ['Align authority and expectations', 'Make decision ownership explicit', 'Less ambiguity, less politics'],
+    invite: 'results are expected, but the system works against you.',
   },
   {
-    key: 'companies', label: 'For Companies',
-    title: 'For Companies That Have Hit a Scaling Wall',
-    lesson: <>I&apos;ve learned that when growth stalls, <strong>more effort is rarely the answer</strong>.</>,
-    seeLabel: 'What the wall usually looks like:',
-    see: ['Too many priorities and no clear focus', 'Leadership stretched thin across decisions that shouldn’t sit at the top', 'Execution slowing despite capable people'],
-    helpsLabel: 'What actually helps:',
-    helps: ['Fewer priorities, clearly owned', 'A leadership model that matches the company’s current size and complexity', 'Decision-making pushed to the right level so momentum returns'],
-    inviteLabel: 'This is when leadership teams bring me in:',
-    invite: ['Not to push harder', 'But to reset how the organization leads and decides'],
+    key: 'companies', label: 'Companies',
+    title: 'Companies at a scaling wall',
+    lesson: <>When growth stalls, <strong>more effort is rarely the answer.</strong></>,
+    pattern: ['Too many priorities', 'Leaders stretched thin', 'Execution slowing'],
+    shift: ['Fewer priorities, clearly owned', 'A leadership model that fits your size', 'Decisions made at the right level'],
+    invite: 'you need to reset how the company leads, not push harder.',
   },
 ]
 
 const ICONS = { founders: UserRound, ceos: Building2, companies: TrendingUp } as const
-
-function Column({ icon: Icon, label, items, tone }: {
-  icon: React.ComponentType<{ className?: string }>; label: string; items: string[]; tone: 'muted' | 'navy' | 'gold'
-}) {
-  const box = tone === 'navy' ? 'bg-navy text-white' : tone === 'gold' ? 'bg-gold/15 text-ink ring-1 ring-gold/50' : 'bg-cream text-ink'
-  const head = tone === 'navy' ? 'text-gold' : 'text-navy'
-  const dot = tone === 'navy' ? 'bg-gold' : 'bg-navy'
-  return (
-    <div className={`flex flex-col rounded-xl p-5 ${box}`}>
-      <div className="flex items-center gap-3">
-        <Icon className={`h-5 w-5 shrink-0 ${head}`} />
-        <p className={`text-sm font-extrabold uppercase tracking-wide ${head}`}>{label.replace(/:$/, '')}</p>
-      </div>
-      <ul className="mt-3 space-y-2">
-        {items.map((i) => (
-          <li key={i} className="flex gap-3 text-sm leading-relaxed">
-            <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden />
-            <span>{i}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
 
 export function AudienceTabs() {
   const [active, setActive] = useState(TABS[0].key)
   const tab = TABS.find((t) => t.key === active) ?? TABS[0]
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
-      {/* Tabs: a segmented bar attached to the panel */}
       <div role="tablist" aria-label="Who I work with" className="grid grid-cols-3 border-b border-line">
         {TABS.map((t) => {
           const Icon = ICONS[t.key as keyof typeof ICONS]
@@ -99,14 +63,42 @@ export function AudienceTabs() {
         })}
       </div>
 
-      <div role="tabpanel" className="p-5 md:p-7">
-        <h3 className="text-xl font-extrabold text-navy md:text-2xl">{tab.title}</h3>
-        <p className="mt-3 border-l-4 border-gold pl-4 text-base italic leading-relaxed md:text-lg">{tab.lesson}</p>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
-          <Column icon={Eye} label={tab.seeLabel} items={tab.see} tone="muted" />
-          <Column icon={CircleCheck} label={tab.helpsLabel} items={tab.helps} tone="gold" />
-          <Column icon={Handshake} label={tab.inviteLabel} items={tab.invite} tone="navy" />
+      {/* key restarts the fade each time a tab is picked */}
+      <div key={tab.key} role="tabpanel" className="p-5 motion-safe:animate-[hero-rise_.45s_cubic-bezier(.2,.7,.2,1)_both] md:p-8">
+        <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">{tab.title}</p>
+            <p className="mt-3 font-serif text-2xl italic leading-snug text-navy md:text-[28px] [&_strong]:font-semibold [&_strong]:text-gold-dark">{tab.lesson}</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:border-l md:border-line md:pl-10">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray">The pattern</p>
+              <ul className="mt-3 space-y-2.5">
+                {tab.pattern.map((x) => (
+                  <li key={x} className="flex gap-2.5 text-sm leading-snug text-ink/70">
+                    <span className="mt-[7px] h-[2px] w-3 shrink-0 bg-gray/60" aria-hidden />{x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-navy">The shift</p>
+              <ul className="mt-3 space-y-2.5">
+                {tab.shift.map((x) => (
+                  <li key={x} className="flex gap-2.5 text-sm font-semibold leading-snug text-navy">
+                    <Check className="mt-px h-4 w-4 shrink-0 text-gold-deep" aria-hidden />{x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
+
+        <p className="mt-6 flex items-start gap-3 rounded-xl bg-navy px-5 py-3.5 text-sm text-white md:items-center">
+          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-gold md:mt-0" aria-hidden />
+          <span><strong className="text-gold">Bring me in when</strong> {tab.invite}</span>
+        </p>
       </div>
     </div>
   )
