@@ -99,10 +99,6 @@ export default function Home() {
               <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
                 className="relative aspect-[2/3] w-full rounded-2xl object-cover shadow-xl" />
             </TiltCard>
-            <div className="absolute -bottom-6 left-6 rounded-xl bg-navy px-5 py-4 text-white shadow-lg">
-              <p className="text-3xl font-extrabold leading-none text-gold">30+</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">years operating</p>
-            </div>
           </div>
 
           <div>

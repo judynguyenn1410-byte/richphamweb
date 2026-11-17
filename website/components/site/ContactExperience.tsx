@@ -44,14 +44,21 @@ export function ContactExperience() {
             const on = topic === t
             return (
               <button key={t} type="button" onClick={() => choose(t)} aria-pressed={on}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl p-7 text-left transition duration-300 hover:-translate-y-1.5 ${
+                className={`group relative flex flex-col overflow-hidden rounded-2xl p-7 text-left md:min-h-[27rem] transition duration-300 hover:-translate-y-1.5 ${
                   on ? 'bg-navy text-white shadow-2xl ring-2 ring-gold' : 'bg-white shadow-md ring-1 ring-line hover:shadow-xl'}`}>
                 <span className={`absolute inset-x-0 top-0 h-1 bg-gold transition-transform duration-300 ${on ? 'scale-x-100' : 'origin-left scale-x-0 group-hover:scale-x-100'}`} aria-hidden />
                 <span className={`flex h-14 w-14 items-center justify-center rounded-2xl transition ${on ? 'bg-gold text-navy' : 'bg-cream text-navy group-hover:bg-gold'}`}>
                   <Icon className="h-7 w-7" aria-hidden />
                 </span>
-                <h3 className={`mt-6 text-xl font-extrabold ${on ? 'text-white' : 'text-navy'}`}>{title}</h3>
-                <p className={`mt-3 flex-1 text-[15px] leading-relaxed ${on ? 'text-white/85' : 'text-ink/80'}`}>{text}</p>
+                {/* Title sits at the bottom; on hover (or when chosen) the description slides open above the link.
+                    Touch screens have no hover, so there the text is always shown. */}
+                <h3 className={`mt-auto pt-6 text-xl font-extrabold ${on ? 'text-white' : 'text-navy'}`}>{title}</h3>
+                <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${on
+                  ? 'grid-rows-[1fr] opacity-100'
+                  : 'grid-rows-[1fr] opacity-100 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100'}`}>
+                  <p className={`overflow-hidden text-[15px] leading-relaxed ${on ? 'text-white/85' : 'text-ink/80'}`}><span className="block pt-3">{text}</span></p>
+                </div>
+                {!on && <span className="mt-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-gray transition-opacity duration-300 group-hover:opacity-0 [@media(hover:hover)]:block">Hover to read more</span>}
                 <span className={`mt-6 inline-flex items-center gap-2 text-sm font-bold ${on ? 'text-gold' : 'text-navy'}`}>
                   {on ? 'Selected ✓' : cta}
                   {!on && <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />}
