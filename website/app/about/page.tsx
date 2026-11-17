@@ -43,7 +43,7 @@ const eo = [
 const racing = [
   ['Racing Achievements', <>Secured more than <strong>45 podium finishes</strong>.</>],
   ['Global Competitions', <>Competed on <strong>three continents</strong>, showcasing adaptability.</>],
-  ['Entrepreneurial Spirit', <>Owner of <strong>Black Arts Racing</strong>, promoting innovation in motorsport.</>],
+  ['Entrepreneurial Spirit', <>Owner of <strong>BlackArts Racing</strong>, promoting innovation in motorsport.</>],
   ['Passion for Excellence', <>Committed to continuous improvement and team success.</>],
 ] as const
 
