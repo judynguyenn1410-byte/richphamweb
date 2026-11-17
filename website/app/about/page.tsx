@@ -10,7 +10,7 @@ import { CountUp } from '@/components/site/CountUp'
 import { PointerVars } from '@/components/site/PointerVars'
 import { JourneyTrack } from '@/components/site/JourneyTrack'
 import { PocariBanner } from '@/components/site/PocariBanner'
-import { TestimonialShowcase } from '@/components/site/TestimonialShowcase'
+import { TestimonialSpotlight } from '@/components/site/TestimonialSpotlight'
 import { testimonials } from '@/lib/content/testimonials'
 
 export const metadata: Metadata = { title: 'About' }
@@ -164,7 +164,7 @@ export default function AboutPage() {
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
           </div>
-          <div className="reveal mt-10"><TestimonialShowcase items={testimonials} /></div>
+          <div className="reveal mt-10"><TestimonialSpotlight items={testimonials} /></div>
         </div>
       </section>
 
