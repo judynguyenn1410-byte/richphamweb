@@ -66,11 +66,13 @@ export default function AboutPage() {
   return (
     <>
       {/* Opening */}
-      <section className="group/hero relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
+      <section className="group/hero relative overflow-hidden bg-white">
+        {/* fine architectural grid, fading out toward the bottom */}
+        <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(17,47,91,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,47,91,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden />
         <PointerVars />
         {/* soft gold light that follows the mouse */}
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/hero:opacity-100"
-          style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.16), transparent 60%)' }} aria-hidden />
+          style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.12), transparent 60%)' }} aria-hidden />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
           <div>
@@ -79,7 +81,7 @@ export default function AboutPage() {
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-navy sm:text-6xl">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Leadership</span>
-              <span className="hero-rise block font-serif font-semibold italic text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
+              <span className="hero-rise block text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
             <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
             <p className="hero-rise mt-4 max-w-xl text-[17px] leading-relaxed text-ink/85" style={{ '--d': '0.75s' } as React.CSSProperties}>
@@ -96,20 +98,21 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Portrait in an arch, with a faint monogram and a gold outline behind it */}
+          {/* Portrait: clean rectangle, solid navy block behind, gold corner accent */}
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <span className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 select-none font-serif text-[16rem] font-bold italic leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(156,122,18,0.22)] sm:text-[20rem]" aria-hidden>RP</span>
-            <div className="slide-in-bl absolute -right-4 -top-4 h-full w-full rounded-t-[12rem] rounded-b-3xl border-2 border-gold/70" style={{ '--d': '0.6s' } as React.CSSProperties} aria-hidden />
-            <div className="relative overflow-hidden rounded-t-[12rem] rounded-b-3xl bg-navy shadow-2xl ring-1 ring-black/5">
-              <img src="/media/rich-about-portrait.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
-                className="wipe-up aspect-[4/5] w-full object-cover object-[55%_top]" />
+            <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-md bg-navy" style={{ '--d': '0.5s' } as React.CSSProperties} aria-hidden />
+            <div className="draw-x absolute -right-3 -top-3 h-1.5 w-28 bg-gold" style={{ '--d': '1s' } as React.CSSProperties} aria-hidden />
+            <div className="absolute -right-3 -top-3 h-28 w-1.5 bg-gold" aria-hidden />
+            <div className="relative overflow-hidden rounded-md bg-navy shadow-2xl">
+              <img src="/media/rich-about-slate.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
+                className="wipe-up aspect-[4/5] w-full object-cover object-[55%_20%]" />
             </div>
           </div>
         </div>
 
         {/* Partnered with — part of the introduction, just under it */}
         <div className="hero-rise relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-16" style={{ '--d': '1.1s' } as React.CSSProperties}>
-          <div className="flex flex-col gap-6 rounded-2xl bg-white/80 px-6 py-6 shadow-sm ring-1 ring-line backdrop-blur md:flex-row md:items-center md:gap-10 md:px-8">
+          <div className="flex flex-col gap-6 rounded-lg bg-white/90 px-6 py-6 shadow-sm ring-1 ring-line backdrop-blur md:flex-row md:items-center md:gap-10 md:px-8">
             <div className="shrink-0 md:w-36">
               <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray">Partnered with</p>
             </div>

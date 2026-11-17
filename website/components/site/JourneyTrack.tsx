@@ -25,7 +25,7 @@ export function JourneyTrack() {
   const pct = (i / (steps.length - 1)) * 80 // the track runs between the first and last stop (10% → 90%)
 
   return (
-    <div className="rounded-2xl bg-white/80 p-5 shadow-sm ring-1 ring-line backdrop-blur sm:p-6">
+    <div className="rounded-lg bg-white/90 p-5 shadow-sm ring-1 ring-line backdrop-blur sm:p-6">
       <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.2em] text-gray">
         <span>The journey</span>
         <span className="tabular-nums text-gold-dark">{String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</span>
