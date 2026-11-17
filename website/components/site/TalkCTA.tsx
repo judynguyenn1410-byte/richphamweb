@@ -23,7 +23,7 @@ export function TalkCTA() {
             <span className="h-px w-10 bg-gold" aria-hidden />Let’s talk
           </p>
           <h2 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">
-            Let’s Talk It <span className="font-serif font-semibold italic text-gold">Through</span>
+            Let’s Talk It <span className="text-gold">Through</span>
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
             If you’re navigating a stage where leadership decisions carry more weight than effort, a short conversation can help clarify whether

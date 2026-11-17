@@ -68,7 +68,7 @@ export function AudienceTabs() {
         <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">{tab.title}</p>
-            <p className="mt-3 font-serif text-2xl italic leading-snug text-navy md:text-[28px] [&_strong]:font-semibold [&_strong]:text-gold-dark">{tab.lesson}</p>
+            <p className="mt-3 text-2xl font-bold leading-snug text-navy md:text-[26px] [&_strong]:font-extrabold [&_strong]:text-gold-dark">{tab.lesson}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 md:border-l md:border-line md:pl-10">

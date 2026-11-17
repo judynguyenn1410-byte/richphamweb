@@ -16,7 +16,7 @@ export default function ContactPage() {
               <span className="h-px w-10 bg-gold" aria-hidden />Contact
             </p>
             <h1 className="hero-rise mt-4 text-4xl font-extrabold leading-tight sm:text-6xl" style={{ '--d': '0.25s' } as React.CSSProperties}>
-              Let&apos;s Work <span className="font-serif font-semibold italic text-gold">Together</span>
+              Let&apos;s Work <span className="text-gold">Together</span>
             </h1>
             <p className="hero-rise mt-6 max-w-xl text-lg leading-relaxed text-white/85" style={{ '--d': '0.4s' } as React.CSSProperties}>
               Want me to speak, mentor, or help you think through your next move? Whether it&apos;s a one-on-one conversation, a company workshop,

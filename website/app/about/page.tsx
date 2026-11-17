@@ -170,7 +170,7 @@ export default function AboutPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-navy">
                     <Icon className="h-6 w-6" aria-hidden />
                   </span>
-                  <span className="font-serif text-3xl italic text-white/20">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-3xl font-black text-white/15">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <p className="mt-8 text-lg font-bold leading-snug">{label}</p>
               </li>
@@ -240,7 +240,7 @@ export default function AboutPage() {
               className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl" />
             <blockquote className="relative -mt-16 ml-4 mr-4 rounded-2xl bg-navy p-6 text-white shadow-2xl sm:ml-8 sm:mr-12 md:p-7">
               <Quote className="h-6 w-6 text-gold" aria-hidden />
-              <p className="mt-3 font-serif text-xl italic leading-snug md:text-2xl">
+              <p className="mt-3 text-xl font-bold leading-snug md:text-2xl">
                 “Leadership is about service. Community is built one contribution at a time.”
               </p>
               <footer className="mt-3 text-sm font-semibold text-gold">— Rich Pham</footer>
@@ -326,7 +326,7 @@ export default function AboutPage() {
               <span className="h-px w-10 bg-gold" aria-hidden />Beyond the boardroom
             </p>
             <h2 className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
-              World-Class <span className="font-serif font-semibold italic text-gold">Racing Driver</span>
+              World-Class <span className="text-gold">Racing Driver</span>
             </h2>
 
             <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-white/15 py-6">

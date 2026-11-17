@@ -44,20 +44,21 @@ export default function Home() {
           <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
             className="hero-photo h-full w-full object-cover object-[78%_30%]" />
           {/* blend into the navy: from below on phones, from the left on large screens */}
-          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/40 lg:via-20% lg:to-transparent lg:to-55%" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/70 lg:via-30% lg:to-transparent lg:to-62%" aria-hidden />
         </div>
         {/* subtle gold glow behind the text */}
         <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-24">
-          <div className="-mt-10 max-w-xl lg:mt-0 lg:max-w-[44%]">
+          <div className="-mt-10 max-w-xl lg:mt-0 lg:max-w-[50%]">
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="hero-rise mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.4rem]" style={{ '--d': '0.25s' } as React.CSSProperties}>
-              Work on Your Business,{' '}
-              <span className="block font-serif font-semibold italic text-gold">Not in Your Business</span>
+            <h1 className="hero-rise mt-5 text-[2.6rem] font-black leading-[1.02] tracking-tight [text-shadow:0_4px_24px_rgba(0,23,64,0.55)] sm:text-6xl lg:text-[4.1rem]" style={{ '--d': '0.25s' } as React.CSSProperties}>
+              <span className="block">Work on Your Business,</span>
+              <span className="mt-2 block text-gold">Not in Your Business</span>
             </h1>
+            <div className="draw-x mt-6 h-1.5 w-28 rounded-full bg-gold" style={{ '--d': '0.7s' } as React.CSSProperties} aria-hidden />
             <p className="hero-rise mt-6 text-lg leading-relaxed text-white/85" style={{ '--d': '0.4s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
@@ -105,7 +106,7 @@ export default function Home() {
             <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About Rich Pham</p>
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
               An Operator First,{' '}
-              <span className="block font-serif font-semibold italic text-gold-dark">Now Your Sounding Board</span>
+              <span className="block text-gold-dark">Now Your Sounding Board</span>
             </h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
@@ -126,7 +127,7 @@ export default function Home() {
               </div>
             </div>
 
-            <p className="mt-8 border-l-4 border-gold pl-5 text-lg italic text-ink/90">
+            <p className="mt-8 border-l-4 border-gold pl-5 text-lg font-semibold text-ink/90">
               Today, I work with founders, CEOs, and owners at the post-traction stage—helping them remove leadership bottlenecks, sharpen focus,
               and scale with confidence.
             </p>
@@ -148,7 +149,7 @@ export default function Home() {
             </p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">What I’ve Learned</h2>
             <blockquote className="mx-auto mt-4 max-w-2xl">
-              <p className="font-serif text-lg italic leading-snug text-navy sm:text-xl">
+              <p className="text-lg font-bold leading-snug text-navy sm:text-xl">
                 “Businesses rarely stall because of strategy or effort. They stall when the leadership system no longer fits the company.”
               </p>
             </blockquote>

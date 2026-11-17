@@ -73,7 +73,7 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       {current && (
         <div className="mt-10">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">{current.name}</p>
-          <h2 className="mt-1 font-serif text-3xl italic text-navy">{current.tagline}</h2>
+          <h2 className="mt-1 text-3xl font-extrabold text-navy">{current.tagline}</h2>
         </div>
       )}
 
