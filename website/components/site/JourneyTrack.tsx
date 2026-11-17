@@ -4,8 +4,8 @@ import { Flag } from 'lucide-react'
 
 // Rich's path, taken from his own About text. Plays through on its own until the visitor clicks a stop.
 const steps = [
-  { short: 'Entry level', title: 'Started at entry level', text: 'Learned the business from the ground up, hands-on.' },
   { short: 'Booth MBA', title: 'Chicago Booth MBA', text: 'Earned an MBA from the University of Chicago Booth School of Business, joining a global network of top-tier leaders.' },
+  { short: 'Entry level', title: 'Started at entry level', text: 'Learned the business from the ground up, hands-on.' },
   { short: 'C-suite', title: 'Rose to the C-suite', text: 'Worked up from entry-level roles to leading at the top.' },
   { short: 'Founder', title: 'Founded multiple companies', text: 'Built ventures across industries and countries, including Pocari Vietnam.' },
   { short: 'Today', title: 'Advising CEOs', text: 'Helping C-level executives and owners get past the plateau and move forward with confidence.' },
