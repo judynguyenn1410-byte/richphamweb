@@ -110,15 +110,14 @@ export default function AboutPage() {
         {/* Partnered with — part of the introduction, just under it */}
         <div className="hero-rise relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-16" style={{ '--d': '1.1s' } as React.CSSProperties}>
           <div className="flex flex-col gap-6 rounded-2xl bg-white/80 px-6 py-6 shadow-sm ring-1 ring-line backdrop-blur md:flex-row md:items-center md:gap-10 md:px-8">
-            <div className="shrink-0 md:w-44">
+            <div className="shrink-0 md:w-36">
               <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray">Partnered with</p>
-              <p className="mt-1 font-serif text-lg italic leading-snug text-navy">Global brands, local growth.</p>
             </div>
             <ul className="grid flex-1 grid-cols-2 items-center gap-x-6 gap-y-6 [--logo-scale:0.7] sm:grid-cols-4 sm:[--logo-scale:0.85] md:border-l md:border-line md:pl-10">
               {partners.map((p) => (
-                <li key={p.alt} className="group flex h-16 items-center justify-center">
+                <li key={p.alt} className="flex h-16 items-center justify-center">
                   <img src={p.src} alt={p.alt} style={{ height: `calc(${p.h}px * var(--logo-scale))` }}
-                    className="w-auto max-w-full object-contain opacity-80 grayscale-[35%] transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0" />
+                    className="w-auto max-w-full object-contain" />
                 </li>
               ))}
             </ul>
