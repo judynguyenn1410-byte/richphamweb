@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Calendar, Compass, Download, ExternalLink, Flag, Headphones, Landmark, Languages, MessagesSquare, Mic, Trophy } from 'lucide-react'
+import { ArrowRight, Calendar, Compass, Download, ExternalLink, Flag, Headphones, Landmark, Languages, MessagesSquare, Mic, Play, Trophy } from 'lucide-react'
 import { CopyButton } from '@/components/site/CopyButton'
 import { VideoCard } from '@/components/site/VideoCard'
 import { PostCard } from '@/components/site/PostCard'
@@ -34,22 +34,24 @@ const ROLES = [
 type Feature = {
   kind: string; source: string; title: string; byline?: string; date?: string; language?: string
   summary: string; topics?: string[]; wins?: string[]; image: string; imageAlt: string; url: string; cta: string; podcast?: boolean
+  alt?: { label: string; url: string } // optional second button
 }
 const FEATURES: Feature[] = [
   {
-    kind: 'Podcast',
-    source: 'digital kompakt',
-    byline: 'Hosted by Joël Kaczmarek',
+    // One conversation, two releases: the full live session on YouTube (May 2025) and an edited episode on digital kompakt (July 2025)
+    kind: 'Live podcast',
+    source: 'NFQ Summit × digital kompakt',
+    byline: 'With Joël Kaczmarek, founder of digital kompakt',
     podcast: true,
-    title: 'Emerging Markets Trailblazer Rich Pham: Always say yes',
-    date: '4 July 2025',
-    language: 'In German',
-    summary: 'Rich talks with host Joël Kaczmarek about his path from Vietnam to the United States and across Asia, his years at Procter & Gamble and Johnson & Johnson, building and exiting Pocari Sweat Vietnam, and five lessons he would give his younger self.',
+    title: 'Always Say Yes: 5 Things I Wish I Knew When I Was 20',
+    date: 'May 2025',
+    summary: 'Recorded live at the NFQ Summit, Rich talks about his path from Vietnam to the United States and across Asia, his years at Procter & Gamble and Johnson & Johnson, building and exiting Pocari Sweat Vietnam, and the lessons he would give his younger self.',
     topics: ['Career path', 'Saying yes', 'Dependability & execution', 'Pivoting'],
-    image: 'https://digitalkompakt.de/covers/recR0udu5CCEaKIRT.webp',
-    imageAlt: 'digital kompakt podcast cover',
-    url: 'https://digitalkompakt.de/en/podcast/rich-pham-nfq-pocari-sweat-vietnam',
-    cta: 'Listen to the episode',
+    image: '/media/cta-portrait-navy.jpg',
+    imageAlt: 'Rich Pham',
+    url: 'https://www.youtube.com/watch?v=Zm69UsSpfqI',
+    cta: 'Watch the full session',
+    alt: { label: 'Listen to the podcast episode', url: 'https://digitalkompakt.de/en/podcast/rich-pham-nfq-pocari-sweat-vietnam' },
   },
   {
     kind: 'Racing team',
@@ -67,7 +69,6 @@ const FEATURES: Feature[] = [
 
 // Videos (YouTube ids). Add new ones to the list.
 const VIDEOS = [
-  { id: 'Zm69UsSpfqI', title: '5 Things I Wish I Knew When I Was 20', source: 'With Joël Kaczmarek · Gradion' },
   { id: 'vLwKHDBd1YM', title: 'Boss & a Friend: Two in One', source: 'NFQ Podcast · Episode 4' },
 ]
 
@@ -128,7 +129,7 @@ export default function MediaPage() {
                     <img src={f.image} alt={f.imageAlt} loading="lazy" className="aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <span className="absolute inset-0 flex items-center justify-center bg-navy/50 opacity-0 transition group-hover:opacity-100">
                       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-navy shadow-lg">
-                        {f.podcast ? <Headphones className="h-7 w-7" aria-hidden /> : <ExternalLink className="h-7 w-7" aria-hidden />}
+                        {f.podcast ? <Play className="ml-1 h-7 w-7 fill-navy" aria-hidden /> : <ExternalLink className="h-7 w-7" aria-hidden />}
                       </span>
                     </span>
                   </a>
@@ -157,11 +158,19 @@ export default function MediaPage() {
                         ))}
                       </ul>
                     )}
-                    <a href={f.url} target="_blank" rel="noopener noreferrer"
-                      className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
-                      {f.podcast ? <Headphones className="h-4 w-4" aria-hidden /> : <ExternalLink className="h-4 w-4" aria-hidden />}{f.cta}
-                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
-                    </a>
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <a href={f.url} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
+                        {f.podcast ? <Play className="h-4 w-4 fill-navy" aria-hidden /> : <ExternalLink className="h-4 w-4" aria-hidden />}{f.cta}
+                        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+                      </a>
+                      {f.alt && (
+                        <a href={f.alt.url} target="_blank" rel="noopener noreferrer"
+                          className="inline-flex w-fit items-center gap-2 rounded-full px-6 py-3 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/10">
+                          <Headphones className="h-4 w-4 text-gold" aria-hidden />{f.alt.label}
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               </li>
@@ -177,7 +186,7 @@ export default function MediaPage() {
             <span className="h-px w-10 bg-gold" aria-hidden />Watch
           </p>
           <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Rich on video</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className={`mt-10 grid gap-6 ${VIDEOS.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
             {VIDEOS.map((v) => <VideoCard key={v.id} {...v} />)}
           </div>
         </div>
