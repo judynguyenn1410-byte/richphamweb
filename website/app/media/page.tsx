@@ -22,11 +22,11 @@ const PHOTOS = [
 
 // The ways Rich can be booked
 const ROLES = [
-  { icon: Mic, title: 'Conference speaker', text: 'Keynotes and panels on leadership and scaling.' },
-  { icon: Headphones, title: 'Podcast guest', text: 'Candid conversations on building and leading.' },
+  { icon: Mic, title: 'Conference Speaker', text: 'Keynotes and panels on leadership and scaling.' },
+  { icon: Headphones, title: 'Podcast Guest', text: 'Candid conversations on building and leading.' },
   { icon: Compass, title: 'Coach for CEOs', text: 'One-to-one coaching for founders and CEOs.' },
-  { icon: Landmark, title: 'Non-executive director', text: 'Board roles backed by operating experience.' },
-  { icon: MessagesSquare, title: 'Sounding board', text: 'A trusted outside view on big decisions.' },
+  { icon: Landmark, title: 'Non-Executive Director', text: 'Board roles backed by operating experience.' },
+  { icon: MessagesSquare, title: 'Sounding Board', text: 'A trusted outside view on big decisions.' },
 ]
 
 // Appearances and ventures. Add new ones to the list; fields marked ? are optional.
@@ -79,7 +79,7 @@ export default function MediaPage() {
             Talking leadership, <span className="text-gold">from the boardroom to the race track.</span>
           </h1>
           <p className="hero-rise mt-5 max-w-2xl text-lg text-white/80" style={{ '--d': '0.35s' } as React.CSSProperties}>
-            Rich is available as a conference speaker, podcast guest, coach for CEOs, non-executive director and sounding board.
+            Rich is available as a Conference Speaker, Podcast Guest, Coach for CEOs, Non-Executive Director and Sounding Board.
             For journalists, event organizers and podcast hosts, everything you need is on this page.
           </p>
           <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ '--d': '0.5s' } as React.CSSProperties}>
