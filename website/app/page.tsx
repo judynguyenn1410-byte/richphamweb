@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, RefreshCw, TrendingUp } from 'lucide-react'
+import { ArrowRight, Globe2, RefreshCw, Settings2, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { CountUp } from '@/components/site/CountUp'
 import { TiltCard } from '@/components/site/TiltCard'
@@ -7,8 +7,11 @@ import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
+import { buildWorldMap } from '@/lib/map/world'
+import { GlobalMap } from '@/components/site/GlobalMap'
 
 export default function Home() {
+  const worldMap = buildWorldMap()
   const latest = getAllPosts().slice(0, 3)
   return (
     <>
@@ -169,6 +172,46 @@ export default function Home() {
               <Link href="/contact" className="shrink-0 self-start rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-deep lg:self-auto">
                 Start the Conversation
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Global experience — interactive map */}
+      <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
+                <span className="h-px w-10 bg-gold" aria-hidden />Global footprint
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Extensive Global Experience</h2>
+            </div>
+            <dl className="grid grid-cols-2 gap-8 lg:gap-12">
+              <div>
+                <dt className="sr-only">Countries</dt>
+                <dd className="text-5xl font-extrabold text-gold"><CountUp to={11} suffix="+" /></dd>
+                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
+              </div>
+              <div>
+                <dt className="sr-only">Fortune 500 roles</dt>
+                <dd className="text-5xl font-extrabold text-gold">4/10</dd>
+                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Senior leadership roles in four of the top ten Fortune 500 companies — Coca-Cola, J&amp;J, P&amp;G, and Danone.</p>
+              </div>
+            </dl>
+          </div>
+
+          <div className="mt-10"><GlobalMap data={worldMap} /></div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+              <Globe2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
+              <div><h3 className="font-bold text-gold">Cultural Adaptability</h3><p className="mt-1 text-white/85">Leveraged diverse cultural insights to drive global strategies.</p></div>
+            </div>
+            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+              <Settings2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
+              <div><h3 className="font-bold text-gold">Operational Excellence</h3><p className="mt-1 text-white/85">Enhanced performance through effective management practices.</p></div>
             </div>
           </div>
         </div>
