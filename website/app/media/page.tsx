@@ -35,6 +35,7 @@ type Feature = {
   kind: string; source: string; title: string; byline?: string; date?: string; language?: string
   summary: string; topics?: string[]; wins?: string[]; image: string; imageAlt: string; url: string; cta: string; podcast?: boolean
   alt?: { label: string; url: string } // optional second button
+  speaking?: boolean
 }
 const FEATURES: Feature[] = [
   {
@@ -52,6 +53,20 @@ const FEATURES: Feature[] = [
     url: 'https://www.youtube.com/watch?v=Zm69UsSpfqI',
     cta: 'Watch the full session',
     alt: { label: 'Listen to the podcast episode', url: 'https://digitalkompakt.de/en/podcast/rich-pham-nfq-pocari-sweat-vietnam' },
+  },
+  {
+    kind: 'Speaking',
+    source: 'Overseas Vietnamese × WisePass',
+    byline: 'Guest speaker · fireside chat moderated by Lam Tran',
+    speaking: true,
+    title: 'The Challenges of Coming Back',
+    date: '27 June 2025 · Saigon',
+    summary: 'Part of a meet-up series featuring Overseas Vietnamese who returned home and made a lasting impact, Rich spoke about his journey from P&G in the United States and Johnson & Johnson in Tokyo to launching Coca-Cola’s operations in Vietnam, Danone, and building Pocari Sweat Vietnam, followed by audience Q&A.',
+    topics: ['Returning to Vietnam', 'Career journey', 'Building in Vietnam', 'Q&A'],
+    image: '/media/rich-about-slate.jpg',
+    imageAlt: 'Rich Pham',
+    url: 'https://www.wisepass.co/brands/overseas-vietnamese-saigon-meet-up-rich-pham',
+    cta: 'View the event',
   },
   {
     kind: 'Racing team',
@@ -147,7 +162,7 @@ export default function MediaPage() {
                   <div className="flex flex-col p-6 md:p-8">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
                       <span className="inline-flex items-center gap-1.5">
-                        {f.podcast ? <Mic className="h-3.5 w-3.5" aria-hidden /> : <Flag className="h-3.5 w-3.5" aria-hidden />}{f.kind} · {f.source}
+                        {f.podcast || f.speaking ? <Mic className="h-3.5 w-3.5" aria-hidden /> : <Flag className="h-3.5 w-3.5" aria-hidden />}{f.kind} · {f.source}
                       </span>
                       {f.date && <span className="inline-flex items-center gap-1.5 text-white/70"><Calendar className="h-3.5 w-3.5" aria-hidden />{f.date}</span>}
                       {f.language && <span className="inline-flex items-center gap-1.5 text-white/70"><Languages className="h-3.5 w-3.5" aria-hidden />{f.language}</span>}
