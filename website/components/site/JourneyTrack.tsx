@@ -8,11 +8,11 @@ const steps: { label: string; text: string; logos: Logo[]; flag?: boolean }[] = 
   { label: 'Today', text: 'With Gradion, and advising founders and CEOs.', logos: [{ src: '/media/logo-gradion.png', alt: 'Gradion', h: 28 }], flag: true },
 ]
 
-function Logos({ logos }: { logos: Logo[] }) {
+function Logos({ logos, scale = 1, box = 'h-16' }: { logos: Logo[]; scale?: number; box?: string }) {
   return (
-    <div className="flex h-16 flex-col items-center justify-center gap-2">
+    <div className={`flex ${box} flex-col items-center justify-center gap-1.5`}>
       {logos.map((l) => l.src
-        ? <img key={l.alt} src={l.src} alt={l.alt} style={{ height: l.h }} className="w-auto max-w-full object-contain" />
+        ? <img key={l.alt} src={l.src} alt={l.alt} style={{ height: Math.round(l.h * scale) }} className="w-auto max-w-full object-contain" />
         : <span key={l.alt} role="img" aria-label={l.alt} className="text-2xl font-black italic tracking-tight text-[#003da5]">{l.text}</span>)}
     </div>
   )
@@ -23,18 +23,18 @@ export function JourneyTrack() {
     <div className="rounded-lg bg-white/90 p-5 shadow-sm ring-1 ring-line backdrop-blur sm:p-6">
       <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray">The journey</p>
 
-      {/* Phones: a vertical timeline */}
-      <ol className="relative mt-5 space-y-5 md:hidden">
-        <span className="absolute bottom-3 left-[11px] top-3 w-[2px] bg-gold/60" aria-hidden />
+      {/* Phones: a compact vertical timeline, logo in a small box beside each stop */}
+      <ol className="relative mt-4 space-y-3 md:hidden">
+        <span className="absolute bottom-6 left-[9px] top-6 w-[2px] bg-gold/50" aria-hidden />
         {steps.map((s) => (
-          <li key={s.label} className="relative flex gap-4">
-            <span className="relative z-10 mt-1 h-6 w-6 shrink-0 rounded-full border-4 border-white bg-gold shadow" aria-hidden />
-            <div className="flex-1">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-bold text-navy">{s.label}</p>
-                <div className="w-28 shrink-0"><Logos logos={s.logos} /></div>
-              </div>
-              <p className="mt-1 text-sm leading-snug text-ink/75">{s.text}</p>
+          <li key={s.label} className="relative flex items-center gap-3">
+            <span className="relative z-10 h-5 w-5 shrink-0 rounded-full border-[3px] border-white bg-gold shadow" aria-hidden />
+            <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-md bg-cream/70 px-2 ring-1 ring-line">
+              <Logos logos={s.logos} scale={0.62} box="h-12" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[15px] font-bold leading-tight text-navy">{s.label}</p>
+              <p className="mt-0.5 text-[13px] leading-snug text-ink/70">{s.text}</p>
             </div>
           </li>
         ))}

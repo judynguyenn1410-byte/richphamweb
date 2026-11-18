@@ -65,7 +65,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/hero:opacity-100"
           style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.12), transparent 60%)' }} aria-hidden />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
           <div>
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />About Rich
@@ -75,7 +75,7 @@ export default function AboutPage() {
               <span className="hero-rise block text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
             <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
-            <p className="hero-rise mt-4 max-w-xl text-[17px] leading-relaxed text-ink/85" style={{ '--d': '0.75s' } as React.CSSProperties}>
+            <p className="hero-rise mt-4 max-w-xl text-base leading-relaxed text-ink/85 sm:text-[17px]" style={{ '--d': '0.75s' } as React.CSSProperties}>
               I’ve experienced the full journey—failures, growth, and the hands-on work of building businesses across industries and countries.
               Now I help C-level executives and owners get unstuck, lead more effectively, and build systems that free them to focus on the bigger picture.
             </p>
@@ -84,14 +84,15 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Portrait: clean rectangle, solid navy block behind, gold corner accent */}
-          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-md bg-navy" style={{ '--d': '0.5s' } as React.CSSProperties} aria-hidden />
-            <div className="draw-x absolute -right-3 -top-3 h-1.5 w-28 bg-gold" style={{ '--d': '1s' } as React.CSSProperties} aria-hidden />
-            <div className="absolute -right-3 -top-3 h-28 w-1.5 bg-gold" aria-hidden />
+          {/* Portrait: clean rectangle, solid navy block behind, gold corner accent.
+              On phones it moves to the top, shorter and without the offset block. */}
+          <div className="relative order-first w-full md:order-none">
+            <div className="slide-in-bl absolute -bottom-5 -left-5 hidden h-full w-full rounded-md bg-navy md:block" style={{ '--d': '0.5s' } as React.CSSProperties} aria-hidden />
+            <div className="draw-x absolute -right-3 -top-3 hidden h-1.5 w-28 bg-gold md:block" style={{ '--d': '1s' } as React.CSSProperties} aria-hidden />
+            <div className="absolute -right-3 -top-3 hidden h-28 w-1.5 bg-gold md:block" aria-hidden />
             <div className="relative overflow-hidden rounded-md bg-navy shadow-2xl">
               <img src="/media/rich-about-slate.jpg" alt="Portrait of Rich Pham" style={{ '--d': '0.2s' } as React.CSSProperties}
-                className="wipe-up aspect-[4/5] w-full object-cover object-[55%_20%]" />
+                className="wipe-up aspect-[4/3] w-full object-cover object-[55%_22%] md:aspect-[4/5] md:object-[55%_20%]" />
             </div>
           </div>
         </div>
