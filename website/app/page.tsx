@@ -191,7 +191,7 @@ export default function Home() {
             <dl className="grid grid-cols-2 gap-8 lg:gap-12">
               <div>
                 <dt className="sr-only">Countries</dt>
-                <dd className="text-5xl font-extrabold text-gold"><CountUp to={11} suffix="+" /></dd>
+                <dd className="text-5xl font-extrabold text-gold"><CountUp to={16} suffix="+" /></dd>
                 <p className="mt-1 max-w-[14rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
               </div>
               <div>
