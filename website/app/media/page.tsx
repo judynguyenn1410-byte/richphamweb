@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Calendar, Compass, Download, ExternalLink, Flag, Headphones, Landmark, Languages, MessagesSquare, Mic, Trophy } from 'lucide-react'
 import { CopyButton } from '@/components/site/CopyButton'
+import { VideoCard } from '@/components/site/VideoCard'
 import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
 import { CATEGORIES } from '@/lib/content/categories'
@@ -62,6 +63,12 @@ const FEATURES: Feature[] = [
     url: 'https://blackartsracing.com/',
     cta: 'Visit BlackArts Racing',
   },
+]
+
+// Videos (YouTube ids). Add new ones to the list.
+const VIDEOS = [
+  { id: 'Zm69UsSpfqI', title: '5 Things I Wish I Knew When I Was 20', source: 'With Joël Kaczmarek · Gradion' },
+  { id: 'vLwKHDBd1YM', title: 'Boss & a Friend: Two in One', source: 'NFQ Podcast · Episode 4' },
 ]
 
 export default function MediaPage() {
@@ -160,6 +167,19 @@ export default function MediaPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Videos */}
+      <section id="watch" className="scroll-mt-20 bg-white">
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+            <span className="h-px w-10 bg-gold" aria-hidden />Watch
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Rich on video</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {VIDEOS.map((v) => <VideoCard key={v.id} {...v} />)}
+          </div>
         </div>
       </section>
 
