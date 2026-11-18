@@ -202,17 +202,20 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="mt-10"><GlobalMap data={worldMap} /></div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <Globe2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
-              <div><h3 className="font-bold text-gold">Cultural Adaptability</h3><p className="mt-1 text-white/85">Leveraged diverse cultural insights to drive global strategies.</p></div>
-            </div>
-            <div className="flex gap-4 rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <Settings2 className="h-6 w-6 shrink-0 text-gold" aria-hidden />
-              <div><h3 className="font-bold text-gold">Operational Excellence</h3><p className="mt-1 text-white/85">Enhanced performance through effective management practices.</p></div>
-            </div>
+          <div className="mt-10">
+            <GlobalMap data={worldMap} aside={<>
+              <div className="rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+                <Globe2 className="h-7 w-7 text-gold" aria-hidden />
+                <h3 className="mt-3 text-lg font-bold text-gold">Cultural Adaptability</h3>
+                <p className="mt-1 text-white/85">Leveraged diverse cultural insights to drive global strategies.</p>
+              </div>
+              <div className="rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+                <Settings2 className="h-7 w-7 text-gold" aria-hidden />
+                <h3 className="mt-3 text-lg font-bold text-gold">Operational Excellence</h3>
+                <p className="mt-1 text-white/85">Enhanced performance through effective management practices.</p>
+              </div>
+              <p className="text-xs text-white/50">Hover or tap a country on the map to see more.</p>
+            </>} />
           </div>
         </div>
       </section>

@@ -17,7 +17,7 @@ function regionBox(all: WorldMapData['places']): Box {
   return [x0, y0, w, h]
 }
 
-export function GlobalMap({ data }: { data: WorldMapData }) {
+export function GlobalMap({ data, aside }: { data: WorldMapData; aside?: React.ReactNode }) {
   const world: Box = [0, 0, W, H]
   const region = regionBox(data.places)
   const [zoomed, setZoomed] = useState(false)
@@ -51,7 +51,8 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
   const pick = (key: string) => { setActive(key); setZoomed(!!data.places.find((p) => p.key === key)?.sea) }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
+    <div className={`grid gap-6 lg:items-start ${aside ? 'lg:grid-cols-[1fr_280px]' : ''}`}>
+      <div>
       {/* Map */}
       <div className="relative overflow-hidden rounded-2xl bg-cream shadow-2xl shadow-black/30 ring-1 ring-gold/40">
         <div className="absolute left-3 top-3 z-10 flex rounded-full bg-navy p-1 text-xs font-bold shadow-md">
@@ -93,26 +94,21 @@ export function GlobalMap({ data }: { data: WorldMapData }) {
         )}
       </div>
 
-      {/* Country list — also works with keyboard and on phones */}
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Where I’ve led</p>
-        <ul className="mt-4 flex flex-col gap-1.5">
-          {data.places.map((p) => (
-            <li key={p.key}>
-              <button type="button" onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onClick={() => pick(p.key)}
-                className={`flex w-full items-center gap-3 rounded-lg px-4 py-2 text-left transition ${
-                  active === p.key ? 'bg-gold text-navy' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]'}`}>
-                <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-                <span>
-                  <span className="block text-[15px] font-bold leading-tight">{p.name}</span>
-                  {p.note && <span className={`block text-xs ${active === p.key ? 'text-navy/75' : 'text-white/60'}`}>{p.note}</span>}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-xs text-white/50">Hover or tap a country to see more.</p>
+      {/* Countries as compact chips under the map — also work with keyboard and on phones */}
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Where I've led">
+        {data.places.map((p) => (
+          <li key={p.key}>
+            <button type="button" onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onClick={() => pick(p.key)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                active === p.key ? 'bg-gold text-navy' : 'bg-white/[0.08] text-white/85 hover:bg-white/[0.16] hover:text-white'}`}>
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />{p.name}
+            </button>
+          </li>
+        ))}
+      </ul>
       </div>
+
+      {aside && <div className="flex flex-col gap-4">{aside}</div>}
     </div>
   )
 }
