@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Calendar, Download, ExternalLink, Flag, Headphones, Languages, Mic, Newspaper, Radio, Trophy } from 'lucide-react'
+import { ArrowRight, Calendar, Compass, Download, ExternalLink, Flag, Headphones, Landmark, Languages, MessagesSquare, Mic, Trophy } from 'lucide-react'
 import { CopyButton } from '@/components/site/CopyButton'
 import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
@@ -20,10 +20,13 @@ const PHOTOS = [
   { src: '/media/racing-cockpit.jpg', label: 'On the track', aspect: 'aspect-square' },
 ]
 
-const FORMATS = [
-  { icon: Mic, title: 'Interviews', text: 'Print and online features on leadership and scaling.' },
-  { icon: Radio, title: 'Podcasts', text: 'Long-form conversations for founders and executives.' },
-  { icon: Newspaper, title: 'Expert comment', text: 'Perspective on growth, turnarounds and leadership in Asia.' },
+// The ways Rich can be booked
+const ROLES = [
+  { icon: Mic, title: 'Conference speaker', text: 'Keynotes and panels on leadership and scaling.' },
+  { icon: Headphones, title: 'Podcast guest', text: 'Candid conversations on building and leading.' },
+  { icon: Compass, title: 'Coach for CEOs', text: 'One-to-one coaching for founders and CEOs.' },
+  { icon: Landmark, title: 'Non-executive director', text: 'Board roles backed by operating experience.' },
+  { icon: MessagesSquare, title: 'Sounding board', text: 'A trusted outside view on big decisions.' },
 ]
 
 // Appearances and ventures. Add new ones to the list; fields marked ? are optional.
@@ -76,7 +79,8 @@ export default function MediaPage() {
             Talking leadership, <span className="text-gold">from the boardroom to the race track.</span>
           </h1>
           <p className="hero-rise mt-5 max-w-2xl text-lg text-white/80" style={{ '--d': '0.35s' } as React.CSSProperties}>
-            For journalists, podcast hosts and editors: everything you need to feature Rich, in one place.
+            Rich is available as a conference speaker, podcast guest, coach for CEOs, non-executive director and sounding board.
+            For journalists, event organizers and podcast hosts, everything you need is on this page.
           </p>
           <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ '--d': '0.5s' } as React.CSSProperties}>
             <Link href="/contact?topic=media#form" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
@@ -87,9 +91,10 @@ export default function MediaPage() {
             </a>
           </div>
 
-          <ul className="mt-12 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
-            {FORMATS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
+          <p className="mt-12 border-t border-white/15 pt-8 text-xs font-bold uppercase tracking-[0.25em] text-gold">Book Rich as</p>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+            {ROLES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 rounded-lg bg-white/[0.05] p-4 ring-1 ring-white/10 lg:flex-col lg:gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-gold text-navy"><Icon className="h-5 w-5" aria-hidden /></span>
                 <div>
                   <p className="font-bold">{title}</p>
