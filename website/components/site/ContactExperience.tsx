@@ -82,14 +82,6 @@ export function ContactExperience() {
               meaningful conversations.
             </p>
             <p className="mt-4 text-lg font-semibold text-navy">Reach out and let’s see how we can make it happen.</p>
-            <ol className="mt-8 space-y-4">
-              {['Pick what you’d like to talk about', 'Share a little about your situation', 'Rich gets back to you'].map((x, i) => (
-                <li key={x} className="flex items-center gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-extrabold text-gold">{i + 1}</span>
-                  <span className="font-semibold text-navy">{x}</span>
-                </li>
-              ))}
-            </ol>
           </div>
           <ContactForm topic={topic} onTopicChange={setTopic} />
         </div>
