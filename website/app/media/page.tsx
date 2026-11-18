@@ -70,6 +70,8 @@ const FEATURES: Feature[] = [
 // Videos (YouTube ids). Add new ones to the list.
 const VIDEOS = [
   { id: 'vLwKHDBd1YM', title: 'Boss & a Friend: Two in One', source: 'NFQ Podcast · Episode 4' },
+  // YouTube title: "Phỏng vấn Rich Pham | Pitch Pitch" (2020)
+  { id: 'IVOaqcj8dAg', title: 'Interview with Rich Pham', source: 'Pitch Pitch · OpenTechStack' },
 ]
 
 export default function MediaPage() {
@@ -185,7 +187,7 @@ export default function MediaPage() {
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />Watch
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Rich on video</h2>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Rich On Video</h2>
           <div className={`mt-10 grid gap-6 ${VIDEOS.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
             {VIDEOS.map((v) => <VideoCard key={v.id} {...v} />)}
           </div>
