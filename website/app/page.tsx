@@ -20,7 +20,15 @@ export default function Home() {
 
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-14 lg:py-24">
           <div>
-            <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+            {/* Phones: a compact profile line instead of the big photo (so photos don't stack down the page) */}
+            <div className="hero-rise flex items-center gap-3 lg:hidden" style={{ '--d': '0.1s' } as React.CSSProperties}>
+              <img src="/media/hero-rich.jpg" alt="Rich Pham" className="h-14 w-14 shrink-0 rounded-full object-cover object-[74%_25%] ring-2 ring-gold ring-offset-2" />
+              <div>
+                <p className="font-extrabold text-navy">Rich Pham</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">Executive Advisor for Scaling CEOs</p>
+              </div>
+            </div>
+            <p className="hero-rise hidden items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-gold-dark lg:flex" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />Executive Advisor for Scaling CEOs
             </p>
             <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-tight text-navy sm:text-7xl lg:text-[5rem]">
@@ -59,8 +67,8 @@ export default function Home() {
             </dl>
           </div>
 
-          {/* Portrait: framed, navy block behind, gold corner (matches the About page) */}
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+          {/* Portrait: framed, navy block behind, gold corner (matches the About page). Large screens only. */}
+          <div className="relative mx-auto hidden w-full lg:block">
             <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-md bg-navy" style={{ '--d': '0.4s' } as React.CSSProperties} aria-hidden />
             <div className="draw-x absolute -right-3 -top-3 h-1.5 w-28 bg-gold" style={{ '--d': '1s' } as React.CSSProperties} aria-hidden />
             <div className="absolute -right-3 -top-3 h-28 w-1.5 bg-gold" aria-hidden />
@@ -80,7 +88,7 @@ export default function Home() {
             <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
             <TiltCard>
               <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
-                className="relative aspect-[2/3] w-full rounded-2xl object-cover shadow-xl" />
+                className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
             </TiltCard>
           </div>
 
