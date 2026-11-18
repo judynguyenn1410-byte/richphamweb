@@ -75,7 +75,16 @@ const VIDEOS = [
 ]
 
 export default function MediaPage() {
-  const latest = getAllPosts().slice(0, 3)
+  // Articles not already shown elsewhere: skip the home page's 3 newest and the posts the About page features.
+  const all = getAllPosts()
+  const shownElsewhere = new Set([
+    ...all.slice(0, 3).map((p) => p.slug),
+    'how-to-find-your-competitive-edge-on-and-off-the-race-track',
+    'why-every-ceo-needs-a-leadership-coach-lessons-from-the-race-track',
+    'leadership-coach-insight-what-i-ve-learned-from-racing-s-biggest-challenges',
+    'the-role-of-a-leadership-coach-in-turning-failure-into-a-comeback-story',
+  ])
+  const latest = all.filter((p) => !shownElsewhere.has(p.slug)).slice(0, 3)
   return (
     <>
       {/* Opening */}
@@ -266,9 +275,9 @@ export default function MediaPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
-                <span className="h-px w-10 bg-gold" aria-hidden />By Rich
+                <span className="h-px w-10 bg-gold" aria-hidden />From the blog
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Latest articles</h2>
+              <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Leadership Insights</h2>
             </div>
             <Link href="/blog" className="group inline-flex items-center gap-2 font-bold text-navy hover:text-gold-dark">
               All articles <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
