@@ -74,7 +74,7 @@ export default function AboutPage() {
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Leadership</span>
               <span className="hero-rise block text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
-            <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is logical. People aren’t.</p>
+            <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
             <p className="hero-rise mt-4 max-w-xl text-base leading-relaxed text-ink/85 sm:text-[17px]" style={{ '--d': '0.75s' } as React.CSSProperties}>
               Anyone can write a strategy. Getting people to deliver it is the hard part, and it’s what I do best. Leading people well is what
               turns a plan into results, and that is how I help C-level executives and owners move their businesses forward.
