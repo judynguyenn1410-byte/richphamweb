@@ -15,70 +15,56 @@ export default function Home() {
   const latest = getAllPosts().slice(0, 3)
   return (
     <>
-      {/* Hero — light background so it stands apart from the navy header; the headline is the first thing you see */}
-      <section className="relative isolate overflow-hidden bg-white">
-        {/* fine architectural grid, fading out toward the bottom (same as the About opening) */}
-        <div className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(rgba(17,47,91,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,47,91,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
-        <div className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-gold/15 blur-3xl" aria-hidden />
+      {/* Hero — plain white, big headline on the left; on large screens the photo fills the right side edge to edge */}
+      <section className="relative overflow-hidden bg-white">
+        {/* Photo: fills the right side from top to bottom (large screens only; phones get the small profile line) */}
+        <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+          <img src="/media/hero-rich.jpg" alt="Rich Pham at work" className="h-full w-full object-cover object-[74%_30%]" />
+        </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-14 lg:py-24">
-          <div>
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:min-h-[640px] lg:py-24">
+          <div className="lg:max-w-[54%]">
             {/* Phones: a compact profile line instead of the big photo (so photos don't stack down the page) */}
-            <div className="hero-rise flex items-center gap-3 lg:hidden" style={{ '--d': '0.1s' } as React.CSSProperties}>
-              <img src="/media/hero-rich.jpg" alt="Rich Pham" className="h-14 w-14 shrink-0 rounded-full object-cover object-[74%_25%] ring-2 ring-gold ring-offset-2" />
+            <div className="flex items-center gap-3 lg:hidden">
+              <img src="/media/hero-rich.jpg" alt="Rich Pham" className="h-14 w-14 shrink-0 rounded-full object-cover object-[74%_25%]" />
               <div>
                 <p className="font-extrabold text-navy">Rich Pham</p>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">Executive Advisor for Scaling CEOs</p>
               </div>
             </div>
-            <p className="hero-rise hidden items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-gold-dark lg:flex" style={{ '--d': '0.1s' } as React.CSSProperties}>
-              <span className="h-px w-10 bg-gold" aria-hidden />Executive Advisor for Scaling CEOs
-            </p>
-            <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-tight text-navy sm:text-7xl lg:text-[5rem]">
-              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>
+            <p className="hidden text-sm font-bold uppercase tracking-[0.25em] text-gold-dark lg:block">Executive Advisor for Scaling CEOs</p>
+            <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-tight text-navy sm:text-7xl lg:text-[4.6rem]">
+              <span className="block">
                 Work{' '}
                 <span className="relative inline-block isolate">
-                  <span className="draw-x absolute -inset-x-[0.08em] bottom-[0.06em] -z-10 h-[0.45em] rounded-sm bg-gold" style={{ '--d': '0.9s' } as React.CSSProperties} aria-hidden />
+                  <span className="absolute -inset-x-[0.08em] bottom-[0.06em] -z-10 h-[0.45em] bg-gold" aria-hidden />
                   on
                 </span>{' '}
                 Your Business,
               </span>
-              <span className="hero-rise mt-2 block text-gold-dark" style={{ '--d': '0.45s' } as React.CSSProperties}>Not in Your Business</span>
+              <span className="mt-2 block text-gold-dark">Not in Your Business</span>
             </h1>
-            <p className="hero-rise mt-7 max-w-xl text-lg leading-relaxed text-ink/80" style={{ '--d': '0.6s' } as React.CSSProperties}>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
               With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
-            <div className="hero-rise mt-8 flex flex-wrap items-center gap-4" style={{ '--d': '0.75s' } as React.CSSProperties}>
-              <Link href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white shadow-lg shadow-navy/20 transition hover:-translate-y-0.5 hover:bg-navy-deep">
-                Start the Conversation
-                <ArrowRight className="h-4 w-4 text-gold transition group-hover:translate-x-1" aria-hidden />
-              </Link>
-            </div>
-            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-line pt-7" style={{ '--d': '0.9s' } as React.CSSProperties}>
+            <Link href="/contact"
+              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white transition hover:bg-navy-deep">
+              Start the Conversation
+              <ArrowRight className="h-4 w-4 text-gold transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-line pt-7">
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
-                <dd className="text-4xl font-black text-navy sm:text-5xl"><CountUp to={30} suffix="+" /></dd>
+                <dd className="text-4xl font-black text-navy sm:text-5xl">30+</dd>
                 <p className="mt-1 text-sm text-gray">years of operating experience</p>
               </div>
               <div>
                 <dt className="sr-only">Countries served as C-level leader</dt>
-                <dd className="text-4xl font-black text-navy sm:text-5xl"><CountUp to={16} suffix="+" /></dd>
+                <dd className="text-4xl font-black text-navy sm:text-5xl">16+</dd>
                 <p className="mt-1 text-sm text-gray">countries served as C-level leaders</p>
               </div>
             </dl>
-          </div>
-
-          {/* Portrait: framed, navy block behind, gold corner (matches the About page). Large screens only. */}
-          <div className="relative mx-auto hidden w-full lg:block">
-            <div className="slide-in-bl absolute -bottom-5 -left-5 h-full w-full rounded-md bg-navy" style={{ '--d': '0.4s' } as React.CSSProperties} aria-hidden />
-            <div className="draw-x absolute -right-3 -top-3 h-1.5 w-28 bg-gold" style={{ '--d': '1s' } as React.CSSProperties} aria-hidden />
-            <div className="absolute -right-3 -top-3 h-28 w-1.5 bg-gold" aria-hidden />
-            <div className="relative overflow-hidden rounded-md bg-navy shadow-2xl">
-              <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-                className="hero-photo aspect-[4/5] w-full object-cover object-[74%_30%]" />
-            </div>
           </div>
         </div>
       </section>
