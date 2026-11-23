@@ -2,15 +2,9 @@
 import { useState } from 'react'
 import { CheckCircle2, Send } from 'lucide-react'
 import { useFormSubmit } from './useFormSubmit'
-import type { ContactTopic } from '@/lib/forms/validate'
+import { TOPIC_LABELS, type ContactTopic } from '@/lib/forms/validate'
 
-export const TOPIC_LABELS: Record<ContactTopic, string> = {
-  speaking: 'Speaking',
-  coaching: 'Coaching',
-  board: 'Board position',
-  media: 'Media / press',
-  other: 'Something else',
-}
+export { TOPIC_LABELS }
 
 const field =
   'peer h-14 w-full rounded-xl border border-line bg-white px-4 pt-5 text-ink outline-none transition focus:border-navy focus:ring-4 focus:ring-gold/25'

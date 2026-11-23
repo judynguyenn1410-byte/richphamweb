@@ -1,6 +1,7 @@
-// app/api/contact/route.ts — saves a contact-form enquiry to public.richpham_contacts
+// app/api/contact/route.ts — saves a contact-form enquiry to public.richpham_contacts and notifies via Resend
 import { validateContact } from '@/lib/forms/validate'
 import { createPublicClient } from '@/lib/supabase/public'
+import { sendContactNotification } from '@/lib/email/contact'
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null)
@@ -18,5 +19,12 @@ export async function POST(req: Request) {
     console.error('contact: insert failed', error.code, error.message)
     return Response.json({ error: 'Sorry, we could not send your message. Please try again.' }, { status: 500 })
   }
-  return Response.json({ ok: true }, { status: 201 })
+
+  // Send email notification via Resend
+  const emailResult = await sendContactNotification(result.value)
+  if (!emailResult.ok) {
+    console.warn('contact: Resend notification was not sent:', emailResult.error)
+  }
+
+  return Response.json({ ok: true, emailSent: emailResult.ok }, { status: 201 })
 }
