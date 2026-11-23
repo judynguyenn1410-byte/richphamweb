@@ -133,10 +133,11 @@ describe('every saved field in the email', () => {
   it('shows the received time in Vietnam time', () => {
     expect(formatReceived(rec.created_at)).toContain('14:05')
   })
-  it('includes name, company, email, topic, message, time and reference', async () => {
+  it('includes name, company, email, topic, message and time', async () => {
     const { buildContactEmailHtml, buildContactEmailText } = await import('./contact')
     for (const out of [buildContactEmailHtml(rec), buildContactEmailText(rec)]) {
-      for (const v of ['Ann Lee', 'Acme', 'ann@acme.com', 'Speaking', 'Hello', '14:05', rec.id]) expect(out).toContain(v)
+      for (const v of ['Ann Lee', 'Acme', 'ann@acme.com', 'Speaking', 'Hello', '14:05']) expect(out).toContain(v)
+      expect(out).not.toContain('Reference')
     }
   })
 })

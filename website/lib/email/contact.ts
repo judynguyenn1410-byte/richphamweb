@@ -87,11 +87,7 @@ export function buildContactEmailHtml(data: ContactRecord): string {
         <tr>
           <td style="padding: 10px 12px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">Received</td>
           <td style="padding: 10px 12px; font-size: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${escapeHtml(formatReceived(data.created_at))}</td>
-        </tr>${data.id ? `
-        <tr>
-          <td style="padding: 10px 12px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">Reference</td>
-          <td style="padding: 10px 12px; font-size: 12px; color: #64748b; border-bottom: 1px solid #e2e8f0; font-family: monospace;">${escapeHtml(data.id)}</td>
-        </tr>` : ''}
+        </tr>
       </table>
 
       <div style="margin-bottom: 28px;">
@@ -125,7 +121,7 @@ Name: ${data.full_name}
 Company: ${data.company}
 Email: ${data.email}
 Topic: ${topicLabel}
-Received: ${formatReceived(data.created_at)}${data.id ? `\nReference: ${data.id}` : ''}
+Received: ${formatReceived(data.created_at)}
 
 Message:
 ${data.message}`
