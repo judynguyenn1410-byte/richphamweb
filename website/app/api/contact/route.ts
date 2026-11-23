@@ -13,15 +13,17 @@ export async function POST(req: Request) {
     console.error('contact: Supabase environment variables are missing')
     return Response.json({ error: 'The form is not set up yet. Please try again later.' }, { status: 503 })
   }
-  // No .select(): the public key may insert but not read rows back.
-  const { error } = await supabase.from('richpham_contacts').insert(result.value)
+  // No .select(): the public key may insert but not read rows back, so the id and time are set here
+  // and the email shows exactly the row that was saved.
+  const record = { ...result.value, id: crypto.randomUUID(), created_at: new Date().toISOString() }
+  const { error } = await supabase.from('richpham_contacts').insert(record)
   if (error) {
     console.error('contact: insert failed', error.code, error.message)
     return Response.json({ error: 'Sorry, we could not send your message. Please try again.' }, { status: 500 })
   }
 
   // Send email notification via Resend
-  const emailResult = await sendContactNotification(result.value)
+  const emailResult = await sendContactNotification(record)
   if (!emailResult.ok) {
     console.warn('contact: Resend notification was not sent:', emailResult.error)
   }

@@ -2,6 +2,21 @@
 import { Resend } from 'resend'
 import { TOPIC_LABELS, type ContactInput } from '@/lib/forms/validate'
 
+/** The saved row: the form fields plus the id and time stored in Supabase. */
+export type ContactRecord = ContactInput & { id?: string; created_at?: string }
+
+/** Time in Vietnam, e.g. "Mon, 24 Nov 2026, 14:05 (Vietnam time)". */
+export function formatReceived(iso?: string): string {
+  const d = iso ? new Date(iso) : new Date()
+  return d.toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' (Vietnam time)'
+}
+
+/** One-line summary shown at the top of the email. */
+export function summaryLine(data: ContactInput): string {
+  const topicLabel = data.topic ? (TOPIC_LABELS[data.topic] || data.topic) : 'a general enquiry'
+  return `${data.full_name} from ${data.company} wrote about ${topicLabel}.`
+}
+
 export type SendEmailResult =
   | { ok: true; id?: string }
   | { ok: false; error: string }
@@ -15,7 +30,7 @@ export function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;')
 }
 
-export function buildContactEmailHtml(data: ContactInput): string {
+export function buildContactEmailHtml(data: ContactRecord): string {
   const topicLabel = data.topic ? (TOPIC_LABELS[data.topic] || data.topic) : 'General enquiry'
   const safeName = escapeHtml(data.full_name)
   const safeCompany = escapeHtml(data.company)
@@ -43,7 +58,7 @@ export function buildContactEmailHtml(data: ContactInput): string {
 
     <div style="padding: 32px 28px;">
       <p style="margin: 0 0 20px 0; font-size: 15px; line-height: 1.5; color: #334155;">
-        You received a new message from the contact form at <strong>/contact</strong>:
+        <strong>${escapeHtml(summaryLine(data))}</strong>
       </p>
 
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
@@ -69,6 +84,14 @@ export function buildContactEmailHtml(data: ContactInput): string {
             </span>
           </td>
         </tr>
+        <tr>
+          <td style="padding: 10px 12px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">Received</td>
+          <td style="padding: 10px 12px; font-size: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${escapeHtml(formatReceived(data.created_at))}</td>
+        </tr>${data.id ? `
+        <tr>
+          <td style="padding: 10px 12px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">Reference</td>
+          <td style="padding: 10px 12px; font-size: 12px; color: #64748b; border-bottom: 1px solid #e2e8f0; font-family: monospace;">${escapeHtml(data.id)}</td>
+        </tr>` : ''}
       </table>
 
       <div style="margin-bottom: 28px;">
@@ -85,27 +108,30 @@ export function buildContactEmailHtml(data: ContactInput): string {
     </div>
 
     <div style="background-color: #f1f5f9; padding: 16px 32px; font-size: 12px; color: #64748b; text-align: center; border-top: 1px solid #e2e8f0;">
-      Notification sent via Resend from richpham-copy
+      Sent automatically when someone submits the contact form. Saved in the website database (richpham_contacts).
     </div>
   </div>
 </body>
 </html>`
 }
 
-export function buildContactEmailText(data: ContactInput): string {
+export function buildContactEmailText(data: ContactRecord): string {
   const topicLabel = data.topic ? (TOPIC_LABELS[data.topic] || data.topic) : 'General enquiry'
   return `New Contact Inquiry from richpham.com
+
+${summaryLine(data)}
 
 Name: ${data.full_name}
 Company: ${data.company}
 Email: ${data.email}
 Topic: ${topicLabel}
+Received: ${formatReceived(data.created_at)}${data.id ? `\nReference: ${data.id}` : ''}
 
 Message:
 ${data.message}`
 }
 
-export async function sendContactNotification(data: ContactInput): Promise<SendEmailResult> {
+export async function sendContactNotification(data: ContactRecord): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.warn('[Resend] RESEND_API_KEY is not configured in environment variables.')

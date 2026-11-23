@@ -121,3 +121,22 @@ describe('sendContactNotification', () => {
     }
   })
 })
+
+import { summaryLine, formatReceived } from './contact'
+
+describe('every saved field in the email', () => {
+  const rec = { full_name: 'Ann Lee', company: 'Acme', email: 'ann@acme.com', message: 'Hello', topic: 'speaking' as const,
+    id: '11111111-2222-3333-4444-555555555555', created_at: '2026-11-24T07:05:00.000Z' }
+  it('opens with a one-line summary', () => {
+    expect(summaryLine(rec)).toBe('Ann Lee from Acme wrote about Speaking.')
+  })
+  it('shows the received time in Vietnam time', () => {
+    expect(formatReceived(rec.created_at)).toContain('14:05')
+  })
+  it('includes name, company, email, topic, message, time and reference', async () => {
+    const { buildContactEmailHtml, buildContactEmailText } = await import('./contact')
+    for (const out of [buildContactEmailHtml(rec), buildContactEmailText(rec)]) {
+      for (const v of ['Ann Lee', 'Acme', 'ann@acme.com', 'Speaking', 'Hello', '14:05', rec.id]) expect(out).toContain(v)
+    }
+  })
+})
