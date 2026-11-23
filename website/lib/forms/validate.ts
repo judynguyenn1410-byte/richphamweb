@@ -7,6 +7,14 @@ export type Result<T> = { ok: true; value: T } | { ok: false; error: string }
 export const CONTACT_TOPICS = ['speaking', 'coaching', 'board', 'media', 'other'] as const
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]
 
+export const TOPIC_LABELS: Record<ContactTopic, string> = {
+  speaking: 'Speaking',
+  coaching: 'Coaching',
+  board: 'Board position',
+  media: 'Media / press',
+  other: 'Something else',
+}
+
 export type ContactInput = { full_name: string; company: string; email: string; message: string; topic: ContactTopic | null }
 
 export function validateContact(body: unknown): Result<ContactInput> {
