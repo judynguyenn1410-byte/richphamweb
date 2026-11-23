@@ -11,8 +11,6 @@ const nunito = Nunito_Sans({ variable: "--font-nunito-sans", subsets: ["latin"] 
 
 export const metadata = {
   ...baseMetadata,
-  // This is a copy of richpham.com — keep it out of search results so it never competes with the real site.
-  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
