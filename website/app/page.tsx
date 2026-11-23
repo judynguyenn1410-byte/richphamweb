@@ -18,23 +18,26 @@ export default function Home() {
       {/* Hero — plain white, big headline on the left; on large screens the photo fills the right side edge to edge */}
       <section className="relative overflow-hidden bg-white">
         {/* Photo: fills the right side from top to bottom (large screens only; phones get the small profile line) */}
-        <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
-          <img src="/media/hero-rich.jpg" alt="Rich Pham at work" className="h-full w-full object-cover object-[74%_30%]" />
+        <div className="absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden lg:block">
+          <img src="/media/hero-rich.jpg" alt="Rich Pham at work" className="hero-photo h-full w-full object-cover object-[74%_30%]" />
+          {/* soft fade into the white on the left, so the photo melts into the background instead of ending in a hard edge */}
+          <div className="absolute inset-y-0 left-0 w-3/5 bg-gradient-to-r from-white via-white/70 to-transparent" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/60 to-transparent" aria-hidden />
         </div>
 
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:min-h-[640px] lg:py-24">
           <div className="lg:max-w-[54%]">
             {/* Phones: a compact profile line instead of the big photo (so photos don't stack down the page) */}
-            <div className="flex items-center gap-3 lg:hidden">
+            <div className="hero-rise flex items-center gap-3 lg:hidden" style={{ '--d': '0.05s' } as React.CSSProperties}>
               <img src="/media/hero-rich.jpg" alt="Rich Pham" className="h-14 w-14 shrink-0 rounded-full object-cover object-[74%_25%]" />
               <div>
                 <p className="font-extrabold text-navy">Rich Pham</p>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">Executive Advisor for Scaling CEOs</p>
               </div>
             </div>
-            <p className="hidden text-sm font-bold uppercase tracking-[0.25em] text-gold-dark lg:block">Executive Advisor for Scaling CEOs</p>
+            <p className="hero-rise hidden text-sm font-bold uppercase tracking-[0.25em] text-gold-dark lg:block" style={{ '--d': '0.1s' } as React.CSSProperties}>Executive Advisor for Scaling CEOs</p>
             <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-tight text-navy sm:text-7xl lg:text-[4.6rem]">
-              <span className="block">
+              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>
                 Work{' '}
                 <span className="relative inline-block isolate">
                   <span className="absolute -inset-x-[0.08em] bottom-[0.06em] -z-10 h-[0.45em] bg-gold" aria-hidden />
@@ -42,18 +45,18 @@ export default function Home() {
                 </span>{' '}
                 Your Business,
               </span>
-              <span className="mt-2 block text-gold-dark">Not in Your Business</span>
+              <span className="hero-rise mt-2 block text-gold-dark" style={{ '--d': '0.35s' } as React.CSSProperties}>Not in Your Business</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
+            <p className="hero-rise mt-7 max-w-xl text-lg leading-relaxed text-ink/80" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white transition hover:bg-navy-deep">
+              className="hero-rise group mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white transition hover:bg-navy-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 text-gold transition group-hover:translate-x-1" aria-hidden />
             </Link>
-            <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-line pt-7">
+            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-line pt-7" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
                 <dd className="text-4xl font-black text-navy sm:text-5xl">30+</dd>
