@@ -45,14 +45,10 @@ export function TalkCTA() {
           </div>
         </div>
 
-        {/* Portrait with signature */}
-        <div className="reveal-right mx-auto flex flex-col items-center lg:mx-0">
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-full border border-gold/40 motion-safe:animate-[spin_30s_linear_infinite] [border-style:dashed]" aria-hidden />
-            <div className="h-56 w-56 overflow-hidden rounded-full ring-4 ring-gold sm:h-64 sm:w-64">
-              <img src="/media/cta-portrait-navy.jpg" alt="Rich Pham" className="h-full w-full object-cover object-center" />
-            </div>
-          </div>
+        {/* Portrait: a clean rectangle, no ring */}
+        <div className="reveal-right mx-auto w-48 sm:w-60 lg:mx-0 lg:w-72">
+          <img src="/media/cta-portrait-navy.jpg" alt="Rich Pham"
+            className="aspect-[4/5] w-full rounded-lg object-cover object-[50%_20%] shadow-2xl ring-1 ring-white/10" />
         </div>
       </div>
     </section>
