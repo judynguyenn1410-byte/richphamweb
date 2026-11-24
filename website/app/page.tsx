@@ -137,8 +137,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What I've learned */}
-      <section className="bg-cream">
+      {/* What I've learned — warm sand (a shade deeper than the cream) so it stands apart from About above */}
+      <section className="bg-sand">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
