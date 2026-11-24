@@ -25,7 +25,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy via-navy/85 via-35% to-transparent to-65% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-40 pt-16 sm:px-6 md:pb-44 md:pt-24 lg:min-h-[760px]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-52 pt-14 sm:px-6 md:pb-40 md:pt-24 lg:min-h-[760px]">
           <div className="max-w-xl lg:max-w-[50%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
@@ -39,15 +39,7 @@ export default function Home() {
                 </span>{' '}
                 Your Business,
               </span>
-              <span className="hero-rise mt-2 block text-gold" style={{ '--d': '0.35s' } as React.CSSProperties}>
-                Not{' '}
-                <span className="relative inline-block">
-                  in
-                  {/* the thing to stop doing: a gold line strikes through "in" */}
-                  <span className="draw-x absolute -inset-x-[0.08em] top-[54%] h-[0.09em] rounded-full bg-white" style={{ '--d': '1.1s' } as React.CSSProperties} aria-hidden />
-                </span>{' '}
-                Your Business.
-              </span>
+              <span className="hero-rise mt-2 block text-gold" style={{ '--d': '0.35s' } as React.CSSProperties}>Not in Your Business.</span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
@@ -76,8 +68,8 @@ export default function Home() {
         {/* Credibility strip: where Rich learned and led */}
         <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-navy/55 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:gap-10">
-            <p className="shrink-0 text-[11px] font-bold uppercase tracking-[0.25em] text-white/60">Shaped at</p>
-            <ul className="grid flex-1 grid-cols-3 items-center gap-x-6 gap-y-4 sm:grid-cols-5">
+            <p className="shrink-0 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white/60 md:text-left">Shaped at</p>
+            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 34],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 34],
@@ -85,8 +77,8 @@ export default function Home() {
                 ['/media/logo-cocacola-white.png', 'Coca-Cola', 26],
                 ['/media/logo-pocari-white.png', 'Pocari Sweat', 32],
               ].map(([src, alt, h]) => (
-                <li key={alt as string} className="flex justify-center">
-                  <img src={src as string} alt={alt as string} style={{ height: h as number }} className="w-auto max-w-full object-contain opacity-85" />
+                <li key={alt as string} className="flex items-center justify-center">
+                  <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-85" />
                 </li>
               ))}
             </ul>
