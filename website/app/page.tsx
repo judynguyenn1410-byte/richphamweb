@@ -18,14 +18,14 @@ export default function Home() {
       {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-          className="hero-photo absolute inset-0 -z-20 h-full w-full object-cover object-[72%_30%] lg:left-auto lg:w-[86%]" />
-        {/* phones: an even wash so the text stays readable over the photo */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/75 to-navy/40 lg:hidden" aria-hidden />
+          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[86%] lg:object-[72%_30%]" />
+        {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
+        <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-navy md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy via-navy/85 via-35% to-transparent to-65% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-52 pt-14 sm:px-6 md:pb-40 md:pt-24 lg:min-h-[760px]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-52 pt-[290px] sm:px-6 md:pb-40 md:pt-[390px] lg:min-h-[760px] lg:pt-24">
           <div className="max-w-xl lg:max-w-[50%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
