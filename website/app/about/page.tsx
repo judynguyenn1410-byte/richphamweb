@@ -138,25 +138,25 @@ export default function AboutPage() {
 
       {/* My Approach */}
       <section id="approach" className="scroll-mt-20 bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <div className="text-center">
             <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />How I work<span className="h-px w-10 bg-gold" aria-hidden />
             </p>
             <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">My Approach</h2>
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-4 lg:grid-cols-4">
             {approach.map(({ label, icon: Icon }, i) => (
               <li key={label}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.08]">
+                className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.08] md:rounded-2xl md:p-6">
                 <span className="absolute inset-x-0 top-0 h-1 bg-gold opacity-0 transition group-hover:opacity-100" aria-hidden />
                 <div className="flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-navy">
-                    <Icon className="h-6 w-6" aria-hidden />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-navy md:h-12 md:w-12">
+                    <Icon className="h-4 w-4 md:h-6 md:w-6" aria-hidden />
                   </span>
-                  <span className="text-3xl font-black text-white/15">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-xl font-black text-white/15 md:text-3xl">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <p className="mt-8 text-lg font-bold leading-snug">{label}</p>
+                <p className="mt-4 text-[15px] font-bold leading-snug md:mt-8 md:text-lg">{label}</p>
               </li>
             ))}
           </ul>
