@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* What I've learned */}
-      <section className="border-t border-line bg-mist">
+      <section className="bg-mist">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
