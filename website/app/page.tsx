@@ -65,16 +65,17 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Credibility strip: where Rich learned and led */}
+        {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-navy/55 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:gap-10">
-            <p className="shrink-0 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white/60 md:text-left">Shaped at</p>
+            <p className="shrink-0 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white/60 md:text-left">Experienced at</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 34],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 34],
                 ['/media/logo-jnj-white.png', 'Johnson & Johnson', 16],
                 ['/media/logo-cocacola-white.png', 'Coca-Cola', 26],
+                ['/media/logo-danone-white.png', 'Danone', 28],
                 ['/media/logo-pocari-white.png', 'Pocari Sweat', 32],
               ].map(([src, alt, h]) => (
                 <li key={alt as string} className="flex items-center justify-center">
