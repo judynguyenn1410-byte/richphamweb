@@ -137,9 +137,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What I've learned — warm sand (a shade deeper than the cream) so it stands apart from About above */}
-      <section className="bg-sand">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+      {/* What I've learned — white with the faint navy grid from the top of the About page, so it stands apart from the cream About above */}
+      <section className="relative bg-white">
+        <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(17,47,91,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,47,91,0.05)_1px,transparent_1px)] [background-size:56px_56px]" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />
