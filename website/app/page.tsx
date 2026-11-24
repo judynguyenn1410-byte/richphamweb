@@ -21,11 +21,11 @@ export default function Home() {
           className="hero-photo absolute inset-0 -z-20 h-full w-full object-cover object-[72%_30%] lg:left-auto lg:w-[86%]" />
         {/* phones: an even wash so the text stays readable over the photo */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/75 to-navy/40 lg:hidden" aria-hidden />
-        {/* larger screens: the diagonal panel, like the original */}
-        <div className="absolute inset-0 -z-10 hidden bg-navy/75 [clip-path:polygon(0_0,53%_0,39%_100%,0_100%)] lg:block" aria-hidden />
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/25 to-transparent lg:block" aria-hidden />
+        {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy via-navy/85 via-35% to-transparent to-65% lg:block" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 py-16 sm:px-6 md:py-24 lg:min-h-[680px]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-40 pt-16 sm:px-6 md:pb-44 md:pt-24 lg:min-h-[760px]">
           <div className="max-w-xl lg:max-w-[50%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
@@ -39,7 +39,15 @@ export default function Home() {
                 </span>{' '}
                 Your Business,
               </span>
-              <span className="hero-rise mt-2 block text-gold" style={{ '--d': '0.35s' } as React.CSSProperties}>Not in Your Business.</span>
+              <span className="hero-rise mt-2 block text-gold" style={{ '--d': '0.35s' } as React.CSSProperties}>
+                Not{' '}
+                <span className="relative inline-block">
+                  in
+                  {/* the thing to stop doing: a gold line strikes through "in" */}
+                  <span className="draw-x absolute -inset-x-[0.08em] top-[54%] h-[0.09em] rounded-full bg-white" style={{ '--d': '1.1s' } as React.CSSProperties} aria-hidden />
+                </span>{' '}
+                Your Business.
+              </span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
@@ -62,6 +70,26 @@ export default function Home() {
                 <p className="mt-1 text-sm text-white/80">countries served as C-level leaders</p>
               </div>
             </dl>
+          </div>
+        </div>
+
+        {/* Credibility strip: where Rich learned and led */}
+        <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-navy/55 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:gap-10">
+            <p className="shrink-0 text-[11px] font-bold uppercase tracking-[0.25em] text-white/60">Shaped at</p>
+            <ul className="grid flex-1 grid-cols-3 items-center gap-x-6 gap-y-4 sm:grid-cols-5">
+              {[
+                ['/media/logo-booth-white.png', 'Chicago Booth', 34],
+                ['/media/logo-pg-white.png', 'Procter & Gamble', 34],
+                ['/media/logo-jnj-white.png', 'Johnson & Johnson', 16],
+                ['/media/logo-cocacola-white.png', 'Coca-Cola', 26],
+                ['/media/logo-pocari-white.png', 'Pocari Sweat', 32],
+              ].map(([src, alt, h]) => (
+                <li key={alt as string} className="flex justify-center">
+                  <img src={src as string} alt={alt as string} style={{ height: h as number }} className="w-auto max-w-full object-contain opacity-85" />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
