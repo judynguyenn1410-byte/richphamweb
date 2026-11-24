@@ -18,11 +18,11 @@ export default function Home() {
       {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-          className="hero-photo absolute inset-0 -z-20 h-full w-full object-cover object-[72%_30%]" />
+          className="hero-photo absolute inset-0 -z-20 h-full w-full object-cover object-[72%_30%] lg:left-auto lg:w-[86%]" />
         {/* phones: an even wash so the text stays readable over the photo */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/75 to-navy/40 lg:hidden" aria-hidden />
         {/* larger screens: the diagonal panel, like the original */}
-        <div className="absolute inset-0 -z-10 hidden bg-navy/75 [clip-path:polygon(0_0,62%_0,46%_100%,0_100%)] lg:block" aria-hidden />
+        <div className="absolute inset-0 -z-10 hidden bg-navy/75 [clip-path:polygon(0_0,53%_0,39%_100%,0_100%)] lg:block" aria-hidden />
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/25 to-transparent lg:block" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 py-16 sm:px-6 md:py-24 lg:min-h-[680px]">
