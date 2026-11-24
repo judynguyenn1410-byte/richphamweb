@@ -54,7 +54,7 @@ export function AudienceTabs() {
           return (
             <button key={t.key} role="tab" type="button" aria-selected={on} onClick={() => setActive(t.key)}
               className={`relative flex flex-col items-center justify-center gap-2 px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:text-sm ${
-                on ? 'bg-white text-navy' : 'bg-cream/60 text-gray hover:bg-cream hover:text-navy'}`}>
+                on ? 'bg-white text-navy' : 'bg-mist text-gray hover:bg-white hover:text-navy'}`}>
               <Icon className={`h-5 w-5 ${on ? 'text-gold-deep' : ''}`} />
               {t.label}
               <span className={`absolute inset-x-0 bottom-0 h-1 ${on ? 'bg-gold' : 'bg-transparent'}`} aria-hidden />

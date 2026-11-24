@@ -88,7 +88,7 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section id="about" className="relative scroll-mt-20 overflow-hidden bg-cream">
+      <section id="about" className="relative scroll-mt-20 overflow-hidden bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
           {/* Portrait with gold offset frame */}
           <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
@@ -110,7 +110,7 @@ export default function Home() {
             </p>
 
             <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex flex-col rounded-xl border border-line bg-mist p-5 transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-4 w-4" aria-hidden /></span>
                   Business Scaling
@@ -121,7 +121,7 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4 transition group-hover/link:translate-x-1" aria-hidden />
                 </Link>
               </div>
-              <div className="rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="rounded-xl border border-line bg-mist p-5 transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-4 w-4" aria-hidden /></span>
                   Turnaround Leadership
@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* What I've learned */}
-      <section className="bg-cream">
+      <section className="border-t border-line bg-mist">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
