@@ -28,12 +28,12 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy from-15% via-navy/85 via-40% to-transparent to-62% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
-          <div className="max-w-xl lg:max-w-[55%]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-72 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[640px] lg:max-h-[960px] lg:pb-44 lg:pt-6">
+          <div className="max-w-2xl lg:max-w-[62%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[clamp(3.25rem,7.2svh,5rem)] xl:text-[clamp(3.5rem,7.6svh,5.4rem)]">
+            <h1 className="mt-5 text-[3.1rem] font-black leading-[0.95] tracking-tight [text-shadow:0_4px_28px_rgba(0,0,0,0.5)] sm:text-[4.25rem] lg:text-[clamp(3.75rem,8.6svh,6rem)] xl:text-[clamp(4rem,9.2svh,6.6rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
               <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
             </h1>
@@ -63,9 +63,9 @@ export default function Home() {
 
         {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
-            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:whitespace-nowrap md:text-left">GM Experienced With</p>
-            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:gap-6 md:py-8">
+            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:text-left">GM Experienced With</p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.8] sm:[--logo-scale:0.95] md:justify-between md:gap-x-12 md:[--logo-scale:1.05]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
