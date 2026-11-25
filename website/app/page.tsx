@@ -30,14 +30,7 @@ export default function Home() {
               Executive Advisor for Scaling CEOs
             </p>
             <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[5rem] xl:text-[5.4rem]">
-              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>
-                Work{' '}
-                <span className="relative inline-block isolate text-navy [text-shadow:none]">
-                  <span className="bg-metal absolute -inset-x-[0.1em] bottom-[0.04em] top-[0.12em] -z-10" aria-hidden />
-                  on
-                </span>{' '}
-                Your Business,
-              </span>
+              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
               <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
