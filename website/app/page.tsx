@@ -28,7 +28,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy from-15% via-navy/85 via-40% to-transparent to-62% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-[1440px] items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
           <div className="max-w-xl lg:max-w-[55%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
@@ -63,7 +63,7 @@ export default function Home() {
 
         {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
             <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:whitespace-nowrap md:text-left">GM Experienced With</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
               {[
