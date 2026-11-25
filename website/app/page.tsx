@@ -103,6 +103,13 @@ export default function Home() {
               companies</strong> to CEO and Chairman, across <strong>16+ countries</strong>. Today, I am a <strong>sounding board</strong> for founders
               and CEOs at the post-traction stage.
             </p>
+            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+              I have lived and worked in the <strong>United States, Japan and Vietnam</strong>, with a career that spans <strong>FMCG to technology</strong>:
+              from Procter &amp; Gamble, Johnson &amp; Johnson, Coca-Cola and Danone, to founding Pocari Sweat Vietnam and working with Gradion today.
+            </p>
+            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+              Outside the boardroom, I own <strong>BlackArts Racing</strong>, a championship-winning team with <strong>50+ podium finishes</strong>.
+            </p>
 
             <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
