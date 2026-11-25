@@ -8,8 +8,6 @@ import { CountUp } from '@/components/site/CountUp'
 import { PointerVars } from '@/components/site/PointerVars'
 import { JourneyTrack } from '@/components/site/JourneyTrack'
 import { PocariBanner } from '@/components/site/PocariBanner'
-import { TestimonialSpotlight } from '@/components/site/TestimonialSpotlight'
-import { testimonials } from '@/lib/content/testimonials'
 
 export const metadata: Metadata = { title: 'About' }
 
@@ -102,7 +100,6 @@ export default function AboutPage() {
           <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-4 sm:px-6">
             <span className="mr-2 shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gray">Explore</span>
             {[
-              ['testimonials', 'Testimonials', Quote],
               ['approach', 'My Approach', Target],
               ['pocari', 'Pocari Vietnam', TrendingUp],
               ['eo', 'EO Vietnam', HeartHandshake],
@@ -121,19 +118,6 @@ export default function AboutPage() {
             })}
           </div>
         </nav>
-      </section>
-
-      {/* Testimonials */}
-      <section id="testimonials" className="scroll-mt-20 bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-          <div className="reveal max-w-3xl">
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
-              <span className="h-px w-10 bg-gold" aria-hidden />In their words
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
-          </div>
-          <div className="reveal mt-10"><TestimonialSpotlight items={testimonials} /></div>
-        </div>
       </section>
 
       {/* My Approach */}

@@ -6,8 +6,12 @@ import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
+import { TestimonialSpotlight } from '@/components/site/TestimonialSpotlight'
+import { testimonials } from '@/lib/content/testimonials'
 import { buildWorldMap } from '@/lib/map/world'
 import { GlobalMap } from '@/components/site/GlobalMap'
+
+const SHOW_WHAT_IVE_LEARNED = false
 
 export default function Home() {
   const worldMap = buildWorldMap()
@@ -128,6 +132,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <section id="testimonials" className="scroll-mt-20 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <div className="reveal max-w-3xl">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />In their words
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
+          </div>
+          <div className="reveal mt-10"><TestimonialSpotlight items={testimonials} /></div>
+        </div>
+      </section>
+
+      {/* What I've learned is hidden for now (set SHOW_WHAT_IVE_LEARNED to true to bring it back) */}
+      {SHOW_WHAT_IVE_LEARNED && (<>
       {/* What I've learned — white with the faint navy grid from the top of the About page, so it stands apart from the cream About above */}
       <section className="relative bg-white">
         <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(17,47,91,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,47,91,0.05)_1px,transparent_1px)] [background-size:56px_56px]" aria-hidden />
@@ -172,6 +191,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      </>)}
 
       {/* Global experience — interactive map */}
       <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
