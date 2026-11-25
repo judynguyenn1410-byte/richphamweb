@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowRight, Globe2, RefreshCw, Settings2, TrendingUp } from 'lucide-react'
 import { AudienceTabs } from '@/components/site/AudienceTabs'
 import { CountUp } from '@/components/site/CountUp'
-import { TiltCard } from '@/components/site/TiltCard'
 import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
@@ -25,40 +24,40 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy via-navy/85 via-35% to-transparent to-65% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-52 pt-[290px] sm:px-6 md:pb-40 md:pt-[390px] lg:min-h-[760px] lg:pt-24">
-          <div className="max-w-xl lg:max-w-[50%]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:min-h-[760px] lg:pt-24">
+          <div className="max-w-xl lg:ml-12 lg:max-w-[56%] xl:ml-20">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[4.4rem]">
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[5rem] xl:text-[5.4rem]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>
                 Work{' '}
                 <span className="relative inline-block isolate text-navy [text-shadow:none]">
-                  <span className="absolute -inset-x-[0.1em] bottom-[0.04em] top-[0.12em] -z-10 bg-gold" aria-hidden />
+                  <span className="bg-metal absolute -inset-x-[0.1em] bottom-[0.04em] top-[0.12em] -z-10" aria-hidden />
                   on
                 </span>{' '}
                 Your Business,
               </span>
-              <span className="hero-rise mt-2 block text-gold" style={{ '--d': '0.35s' } as React.CSSProperties}>Not in Your Business.</span>
+              <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-navy shadow-lg transition hover:bg-gold-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 inline-flex items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
             <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
-                <dd className="text-4xl font-black text-gold sm:text-5xl">30+</dd>
+                <dd className="text-4xl font-black sm:text-5xl"><span className="text-metal">30+</span></dd>
                 <p className="mt-1 text-sm text-white/80">years of operating experience</p>
               </div>
               <div>
                 <dt className="sr-only">Countries served as C-level leader</dt>
-                <dd className="text-4xl font-black text-gold sm:text-5xl">16+</dd>
+                <dd className="text-4xl font-black sm:text-5xl"><span className="text-metal">16+</span></dd>
                 <p className="mt-1 text-sm text-white/80">countries served as C-level leaders</p>
               </div>
             </dl>
@@ -67,16 +66,16 @@ export default function Home() {
 
         {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:gap-10">
-            <p className="shrink-0 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white/60 md:text-left">Experienced at</p>
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
+            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:max-w-[9rem] md:text-left">GM Experienced With</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
               {[
-                ['/media/logo-booth-white.png', 'Chicago Booth', 34],
-                ['/media/logo-pg-white.png', 'Procter & Gamble', 34],
-                ['/media/logo-jnj-white.png', 'Johnson & Johnson', 16],
-                ['/media/logo-cocacola-white.png', 'Coca-Cola', 26],
-                ['/media/logo-danone-white.png', 'Danone', 28],
-                ['/media/logo-pocari-white.png', 'Pocari Sweat', 32],
+                ['/media/logo-booth-white.png', 'Chicago Booth', 46],
+                ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
+                ['/media/logo-jnj-white.png', 'Johnson & Johnson', 22],
+                ['/media/logo-cocacola-white.png', 'Coca-Cola', 36],
+                ['/media/logo-danone-white.png', 'Danone', 38],
+                ['/media/logo-pocari-white.png', 'Pocari Sweat', 44],
               ].map(([src, alt, h]) => (
                 <li key={alt as string} className="flex items-center justify-center">
                   <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-85" />
@@ -93,10 +92,8 @@ export default function Home() {
           {/* Portrait with gold offset frame */}
           <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
             <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
-            <TiltCard>
-              <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
-                className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
-            </TiltCard>
+            <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
+              className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
           <div>

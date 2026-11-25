@@ -4,8 +4,8 @@
 @theme inline {
   --color-navy: #112f5b;
   --color-navy-deep: #001740;
-  --color-gold: #f4d462;
-  --color-gold-deep: #f4c400;
+  --color-gold: #d4af37; /* metallic gold (was a pale yellow #f4d462) */
+  --color-gold-deep: #b8922e;
   --color-gold-dark: #9c7a12; /* gold that reads on light backgrounds */
   --color-sand: #f3e9df;
   --color-cream: #fffdf0;
@@ -102,3 +102,10 @@ body {
   }
 }
 @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Metallic gold: a brushed gradient instead of flat yellow */
+.text-metal {
+  background-image: linear-gradient(100deg, #b8892d 0%, #f3d98b 32%, #c9a24a 52%, #f0d58a 74%, #a8792a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bg-metal { background-image: linear-gradient(100deg, #b8892d 0%, #f1d27f 38%, #c9a24a 60%, #e9cc7c 82%, #a8792a 100%); }
