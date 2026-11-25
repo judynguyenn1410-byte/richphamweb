@@ -32,7 +32,7 @@ export function ContactExperience() {
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
         <div className="text-center">
           <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />Ways to work with me<span className="h-px w-10 bg-gold" aria-hidden />
@@ -71,7 +71,7 @@ export function ContactExperience() {
       </section>
 
       <section id="form" className="scroll-mt-24 bg-cream">
-        <div ref={formRef} className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <div ref={formRef} className="mx-auto grid max-w-[1440px] scroll-mt-24 gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div>
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />Anything else?

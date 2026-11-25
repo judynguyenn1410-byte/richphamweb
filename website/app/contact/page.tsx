@@ -10,7 +10,7 @@ export default function ContactPage() {
       {/* Opening: text on navy, photo on the right */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -left-40 top-1/4 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_360px] md:py-24">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_360px] md:py-24">
           <div>
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />Contact

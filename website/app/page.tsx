@@ -24,7 +24,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy from-15% via-navy/85 via-40% to-transparent to-62% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
+        <div className="mx-auto flex max-w-[1440px] items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
           <div className="max-w-xl lg:max-w-[55%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
@@ -59,8 +59,8 @@ export default function Home() {
 
         {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
-            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:max-w-[9rem] md:text-left">GM Experienced With</p>
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
+            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:whitespace-nowrap md:text-left">GM Experienced With</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
@@ -82,7 +82,7 @@ export default function Home() {
 
       {/* About */}
       <section id="about" className="relative scroll-mt-20 overflow-hidden bg-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
           {/* Portrait with gold offset frame */}
           <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
             <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
@@ -131,7 +131,7 @@ export default function Home() {
       {/* What I've learned — white with the faint navy grid from the top of the About page, so it stands apart from the cream About above */}
       <section className="relative bg-white">
         <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(17,47,91,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,47,91,0.05)_1px,transparent_1px)] [background-size:56px_56px]" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+        <div className="relative mx-auto max-w-[1440px] px-4 py-10 sm:px-6 md:py-14">
           <header className="reveal mx-auto max-w-3xl text-center">
             <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />
@@ -176,7 +176,7 @@ export default function Home() {
       {/* Global experience — interactive map */}
       <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
@@ -219,7 +219,7 @@ export default function Home() {
       {/* Photo band — the picture slides up as you scroll down */}
       <ParallaxBand src="/media/working-session.jpg" alt="Rich Pham in a working session with a client">
         <div className="absolute inset-x-0 bottom-0">
-          <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6 md:pb-8">
+          <div className="mx-auto max-w-[1440px] px-4 pb-4 sm:px-6 md:pb-8">
             <div className="inline-block rounded-lg border-l-4 border-gold bg-navy/90 px-4 py-3 text-white shadow-lg md:px-5 md:py-4">
               <p className="text-base font-extrabold leading-tight sm:text-xl">Working sessions, not slide decks.</p>
               <p className="mt-1 text-xs text-white/85 sm:text-sm">Hands-on time on the real decisions in front of you.</p>
@@ -230,7 +230,7 @@ export default function Home() {
 
       {/* Latest from the blog */}
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
           <div className="reveal flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-dark">Insights</p>
