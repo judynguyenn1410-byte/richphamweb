@@ -65,7 +65,7 @@ export default function Home() {
         <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
             <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:whitespace-nowrap md:text-left">GM Experienced With</p>
-            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:justify-between md:gap-x-6 md:[--logo-scale:1]">
+            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:grid md:grid-cols-7 md:gap-x-6 md:[--logo-scale:0.9] lg:gap-x-10">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
@@ -75,7 +75,7 @@ export default function Home() {
                 ['/media/logo-pocari-white.png', 'Pocari Sweat', 44],
                 ['/media/logo-gradion-white.png', 'Gradion', 30],
               ].map(([src, alt, h]) => (
-                <li key={alt as string} className="flex items-center justify-center">
+                <li key={alt as string} className="flex w-full items-center justify-center">
                   <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-85" />
                 </li>
               ))}
