@@ -24,25 +24,25 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy from-15% via-navy/85 via-40% to-transparent to-62% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:min-h-[760px] lg:pt-24">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[900px] lg:pb-36 lg:pt-8">
           <div className="max-w-xl lg:max-w-[55%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[5rem] xl:text-[5.4rem]">
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[clamp(3.25rem,7.2svh,5rem)] xl:text-[clamp(3.5rem,7.6svh,5.4rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
               <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
             </h1>
-            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
+            <p className="hero-rise mt-7 max-w-lg text-lg lg:mt-5 leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 inline-flex items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 inline-flex lg:mt-6 items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
-            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7" style={{ '--d': '0.7s' } as React.CSSProperties}>
+            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7 lg:mt-7 lg:pt-5" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
                 <dd className="text-4xl font-black sm:text-5xl"><span className="text-metal">30+</span></dd>
