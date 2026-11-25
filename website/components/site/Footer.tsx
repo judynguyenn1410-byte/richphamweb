@@ -5,7 +5,7 @@ import { NewsletterForm } from './NewsletterForm'
 export function Footer() {
   return (
     <footer className="bg-navy-deep text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2">
         <div>
           <h2 className="text-lg font-bold">Join the Leadership &amp; Growth Newsletter</h2>
           <div className="mt-4 max-w-sm"><NewsletterForm /></div>

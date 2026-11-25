@@ -65,7 +65,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[pointer=on]/hero:opacity-100"
           style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(244,212,98,0.12), transparent 60%)' }} aria-hidden />
 
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1fr_400px] md:gap-16 md:py-20">
           <div>
             <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               <span className="h-px w-10 bg-gold" aria-hidden />About Rich
@@ -99,7 +99,7 @@ export default function AboutPage() {
 
         {/* Quick-jump bar */}
         <nav aria-label="On this page" className="hero-rise border-t border-gold/30 bg-white/60 backdrop-blur" style={{ '--d': '1.2s' } as React.CSSProperties}>
-          <div className="mx-auto flex max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-4 sm:px-6">
+          <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-4 sm:px-6">
             <span className="mr-2 shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gray">Explore</span>
             {[
               ['testimonials', 'Testimonials', Quote],
@@ -125,7 +125,7 @@ export default function AboutPage() {
 
       {/* Testimonials */}
       <section id="testimonials" className="scroll-mt-20 bg-cream">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <div className="reveal max-w-3xl">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />In their words
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
       {/* My Approach */}
       <section id="approach" className="scroll-mt-20 bg-navy text-white">
-        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <div className="text-center">
             <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />How I work<span className="h-px w-10 bg-gold" aria-hidden />
@@ -165,7 +165,7 @@ export default function AboutPage() {
 
       {/* Pocari Vietnam */}
       <section id="pocari" className="scroll-mt-20 bg-cream">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
@@ -217,7 +217,7 @@ export default function AboutPage() {
 
       {/* EO Vietnam */}
       <section id="eo" className="scroll-mt-20 bg-white">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           {/* Photo with the quote laid over it */}
           <figure className="relative">
             <img src="/media/8bf47d_e0439eefa4c64f72b61608450958afab.jpg" alt="Members of Entrepreneurs' Organization Vietnam"
@@ -264,7 +264,7 @@ export default function AboutPage() {
         {/* checkered-flag strip */}
         <div className="absolute inset-x-0 top-0 h-3 opacity-80 [background:repeating-conic-gradient(#fff_0_25%,#000_0_50%)_0_0/12px_12px]" aria-hidden />
 
-        <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
           <div className="max-w-xl">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />Beyond the boardroom
@@ -305,7 +305,7 @@ export default function AboutPage() {
       </section>
 
       <section id="stories" className="scroll-mt-20 bg-cream">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-extrabold text-navy">Follow My Stories</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>
         </div>

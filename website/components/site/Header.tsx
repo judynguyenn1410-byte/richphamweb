@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-white">
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="text-lg font-extrabold tracking-[0.2em]">RICH PHAM</Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {NAV.map((n) => (

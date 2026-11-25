@@ -105,7 +105,7 @@ export default function MediaPage() {
       {/* Opening */}
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20">
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
             <span className="h-px w-10 bg-gold" aria-hidden />Media &amp; Press
           </p>
@@ -142,7 +142,7 @@ export default function MediaPage() {
 
       {/* Featured appearances */}
       <section id="featured" className="scroll-mt-20 bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 md:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />Featured
           </p>
@@ -207,7 +207,7 @@ export default function MediaPage() {
 
       {/* Videos */}
       <section id="watch" className="scroll-mt-20 bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 md:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />Watch
           </p>
@@ -220,7 +220,7 @@ export default function MediaPage() {
 
       {/* Talking points */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />What Rich talks about
           </p>
@@ -241,7 +241,7 @@ export default function MediaPage() {
 
       {/* Media kit */}
       <section id="kit" className="scroll-mt-20 bg-cream">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />Media kit
           </p>
@@ -286,7 +286,7 @@ export default function MediaPage() {
 
       {/* Latest writing */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
@@ -306,7 +306,7 @@ export default function MediaPage() {
 
       {/* Inquiry */}
       <section className="bg-navy text-white">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">Working on a story?</h2>
             <p className="mt-2 text-white/75">Tell us your outlet, topic and deadline, and Rich will get back to you.</p>

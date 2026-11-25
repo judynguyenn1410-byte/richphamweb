@@ -12,7 +12,7 @@ export default function BlogPage() {
     <>
       {/* Editorial header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-cream via-white to-sand">
-        <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-14 sm:px-6 md:pb-12 md:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-12 md:pt-20">
           <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
             <span className="h-px w-10 bg-gold" aria-hidden />The Blog
           </p>
@@ -26,7 +26,7 @@ export default function BlogPage() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <BlogExplorer posts={posts} />
         </div>
       </section>
