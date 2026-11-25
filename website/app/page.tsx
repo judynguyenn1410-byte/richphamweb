@@ -63,9 +63,9 @@ export default function Home() {
 
         {/* Credibility strip: where Rich has worked and studied */}
         <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-12 md:py-8">
-            <p className="shrink-0 text-center text-xs font-bold uppercase tracking-[0.25em] text-white/75 sm:text-sm md:whitespace-nowrap md:text-left">GM Experienced With</p>
-            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.78] sm:[--logo-scale:0.9] md:grid md:grid-cols-7 md:gap-x-6 md:[--logo-scale:0.9] lg:gap-x-10">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-8 md:py-8">
+            <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
+            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.85] sm:[--logo-scale:1] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.2]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
