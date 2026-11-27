@@ -99,9 +99,9 @@ export default function Home() {
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
-              I’ve spent <strong>30+ years running businesses</strong>, not advising from the sidelines. From <strong>General Manager at Fortune 100
-              companies</strong> to <strong>CEO and Chairman</strong>, I’ve led teams across <strong>16+ countries</strong>, and today I’m the
-              <strong> sounding board</strong> founders and CEOs call when the stakes are high.
+              I am a business leader and advisor with <strong>30+ years of operating experience</strong>, from <strong>General Manager at Fortune 100
+              companies</strong> to CEO and Chairman, across <strong>16+ countries</strong>. Today, I am a <strong>sounding board</strong> for founders
+              and CEOs at the post-traction stage.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               My career took me from <strong>Procter &amp; Gamble</strong> in the United States to <strong>Johnson &amp; Johnson</strong> in Tokyo,
