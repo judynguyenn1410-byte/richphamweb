@@ -104,14 +104,13 @@ export default function Home() {
               and CEOs at the post-traction stage.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
-              Built a career across <strong>FMCG and technology</strong>: started at <strong>Procter &amp; Gamble</strong> in the US, managed brands
+              <strong>MBA from the University of Chicago Booth School of Business</strong>. Built a career across <strong>FMCG and technology</strong>: started at <strong>Procter &amp; Gamble</strong> in the US, managed brands
               at <strong>Johnson &amp; Johnson</strong> in Tokyo, then moved to Vietnam to launch <strong>Coca-Cola</strong>’s operations and later
               led at <strong>Danone</strong>. Founded and exited <strong>Pocari Sweat Vietnam</strong>; today working in technology with
               <strong> Gradion</strong>.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
-              Founding member and former President of <strong>EO Vietnam</strong>. MBA from the <strong>University of Chicago Booth School of
-              Business</strong>. Owner of <strong>BlackArts Racing</strong>, a championship-winning team, with <strong>50+ trophies</strong> won
+              Founding member and former President of <strong>EO Vietnam</strong>. Owner of <strong>BlackArts Racing</strong>, a championship-winning team, with <strong>50+ trophies</strong> won
               personally on the track.
             </p>
 
