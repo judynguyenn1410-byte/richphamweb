@@ -223,7 +223,7 @@ export default function MediaPage() {
       </section>
 
       {/* Talking points */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
             <span className="h-px w-10 bg-gold" aria-hidden />What Rich talks about
