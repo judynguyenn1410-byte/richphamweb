@@ -66,7 +66,7 @@ export default function Home() {
           <span className="bg-metal absolute inset-x-0 top-0 h-[2px]" aria-hidden />
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 lg:max-w-none lg:px-[5vw] md:flex-row md:items-center md:gap-8 md:py-8 lg:py-[2.5vh]">
             <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
-            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.85] sm:[--logo-scale:1] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.1]">
+            <ul className="flex flex-1 flex-wrap items-center justify-center gap-y-5 [--logo-scale:0.72] sm:[--logo-scale:0.9] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
@@ -76,7 +76,7 @@ export default function Home() {
                 ['/media/logo-pocari-white.png', 'Pocari Sweat', 44],
                 ['/media/logo-gradion-white.png', 'Gradion', 30],
               ].map(([src, alt, h]) => (
-                <li key={alt as string} className="flex w-full items-center justify-center">
+                <li key={alt as string} className="flex basis-1/4 items-center justify-center px-2 md:w-full md:basis-auto md:px-0">
                   <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-85" />
                 </li>
               ))}
