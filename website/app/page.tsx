@@ -21,7 +21,7 @@ export default function Home() {
       {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
       <section className="relative isolate overflow-hidden bg-navy text-white lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-full lg:object-[68%_30%]" />
+          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[108%] lg:max-w-none lg:translate-x-[7%] lg:object-[68%_30%]" />
         {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-navy md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
