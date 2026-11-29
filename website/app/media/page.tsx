@@ -147,19 +147,19 @@ export default function MediaPage() {
             <span className="h-px w-10 bg-gold" aria-hidden />Featured
           </p>
           <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Listen &amp; read</h2>
-          <ul className="mt-10 space-y-6">
+          <ul className="mt-8 space-y-5 md:mt-10 md:space-y-6">
             {FEATURES.map((f) => (
               <li key={f.url}>
                 <article className="group grid overflow-hidden rounded-lg bg-navy text-white shadow-xl md:grid-cols-[300px_1fr]">
                   <a href={f.url} target="_blank" rel="noopener noreferrer" className="relative block overflow-hidden bg-navy-deep" aria-label={`${f.cta}: ${f.title}`}>
-                    <img src={f.image} alt={f.imageAlt} loading="lazy" className="aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <img src={f.image} alt={f.imageAlt} loading="lazy" className="aspect-[16/9] h-full w-full object-cover object-[50%_30%] transition duration-500 group-hover:scale-105 md:aspect-square" />
                     <span className="absolute inset-0 flex items-center justify-center bg-navy/50 opacity-0 transition group-hover:opacity-100">
                       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-navy shadow-lg">
                         {f.podcast ? <Play className="ml-1 h-7 w-7 fill-navy" aria-hidden /> : <ExternalLink className="h-7 w-7" aria-hidden />}
                       </span>
                     </span>
                   </a>
-                  <div className="flex flex-col p-6 md:p-8">
+                  <div className="flex flex-col p-5 md:p-8">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
                       <span className="inline-flex items-center gap-1.5">
                         {f.podcast || f.speaking ? <Mic className="h-3.5 w-3.5" aria-hidden /> : <Flag className="h-3.5 w-3.5" aria-hidden />}{f.kind} · {f.source}
@@ -167,9 +167,9 @@ export default function MediaPage() {
                       {f.date && <span className="inline-flex items-center gap-1.5 text-white/70"><Calendar className="h-3.5 w-3.5" aria-hidden />{f.date}</span>}
                       {f.language && <span className="inline-flex items-center gap-1.5 text-white/70"><Languages className="h-3.5 w-3.5" aria-hidden />{f.language}</span>}
                     </div>
-                    <h3 className="mt-4 text-2xl font-extrabold leading-tight md:text-3xl">{f.title}</h3>
+                    <h3 className="mt-3 text-xl font-extrabold leading-tight sm:text-2xl md:mt-4 md:text-3xl">{f.title}</h3>
                     {f.byline && <p className="mt-1 text-sm text-white/60">{f.byline}</p>}
-                    <p className="mt-4 leading-relaxed text-white/85">{f.summary}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-white/85 md:mt-4 md:text-base">{f.summary}</p>
                     {f.topics && (
                       <ul className="mt-5 flex flex-wrap gap-2">
                         {f.topics.map((x) => <li key={x} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">{x}</li>)}
@@ -186,7 +186,7 @@ export default function MediaPage() {
                     )}
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <a href={f.url} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
+                        className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-deep md:px-6 md:py-3 md:text-base">
                         {f.podcast ? <Play className="h-4 w-4 fill-navy" aria-hidden /> : <ExternalLink className="h-4 w-4" aria-hidden />}{f.cta}
                         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
                       </a>
