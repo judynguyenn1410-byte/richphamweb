@@ -21,7 +21,7 @@ export default function Home() {
       {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
       <section className="relative isolate overflow-hidden bg-navy text-white lg:bg-[#24426f] lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]" />
+          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:translate-x-[6%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]" />
         {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-navy md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
@@ -29,7 +29,7 @@ export default function Home() {
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
-          <div className="max-w-xl lg:max-w-[62%]">
+          <div className="max-w-xl lg:-ml-12 lg:max-w-[62%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
