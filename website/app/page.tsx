@@ -107,8 +107,7 @@ export default function Home() {
               After an <strong>MBA at Chicago Booth</strong>, my career took me from <strong>Procter &amp; Gamble</strong> in the United States to{' '}
               <strong>Johnson &amp; Johnson</strong> in Tokyo, then to Vietnam in 1995 to launch <strong>Coca-Cola</strong>’s operations. After five
               years at <strong>Danone</strong>, I founded <strong>Pocari Sweat Vietnam</strong>, built it to <strong>#1 market share</strong> and a{' '}
-              <strong>$200M+ valuation</strong>, and exited. Today I work in technology with <strong>Gradion</strong>, and I was a founding member and
-              former President of <strong>EO Vietnam</strong>.
+              <strong>$200M+ valuation</strong>, and exited. Today I work in technology with <strong>Gradion</strong>.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
