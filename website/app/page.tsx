@@ -113,8 +113,7 @@ export default function Home() {
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
-              personally won <strong>50+ trophies</strong> behind the wheel. Racing taught me what business keeps confirming: strategy is the plan, but
-              execution wins the race.
+              personally won <strong>50+ trophies</strong> behind the wheel.
             </p>
 
             <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
