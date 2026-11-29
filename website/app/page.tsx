@@ -25,7 +25,7 @@ export default function Home() {
         {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-navy md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#24426f]/70 from-10% via-[#24426f]/40 via-40% to-transparent to-65% lg:block" aria-hidden />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#24426f]/95 from-25% via-[#24426f]/75 via-50% to-transparent to-72% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
