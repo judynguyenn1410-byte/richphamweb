@@ -17,7 +17,6 @@ export const PLACES: Place[] = [
   { key: 'jp', id: '392', name: 'Japan', pin: [139.69, 35.69], sea: true },
   // From the pins on the original richpham.com map (exact countries for Europe / Middle East not stated there)
   { key: 'us', id: '840', name: 'United States', pin: [-98.5, 39.5] },
-  { key: 'br', id: '076', name: 'Brazil', pin: [-51.9, -14.2] },
   { key: 'eu', name: 'Europe', pin: [10, 50] },
   { key: 'me', name: 'Middle East', pin: [54.4, 24.5] },
 ]

@@ -231,20 +231,30 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="mt-10">
-            <GlobalMap data={worldMap} aside={<>
-              <div className="rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
-                <Globe2 className="h-7 w-7 text-gold" aria-hidden />
-                <h3 className="mt-3 text-lg font-bold text-gold">Cultural Adaptability</h3>
-                <p className="mt-1 text-white/85">Leveraged diverse cultural insights to drive global strategies.</p>
+          {/* What he does worldwide comes first; the map supports it at a smaller size */}
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-12">
+            <div className="flex flex-col gap-5">
+              <div className="rounded-2xl border-l-4 border-gold bg-white/[0.06] p-6 ring-1 ring-white/10 md:p-8">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15"><Globe2 className="h-6 w-6 text-gold" aria-hidden /></span>
+                  <h3 className="text-2xl font-extrabold leading-tight text-gold sm:text-3xl">Cultural Adaptability</h3>
+                </div>
+                <p className="mt-4 text-lg leading-relaxed text-white/90">Leveraged diverse cultural insights to drive global strategies.</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/70">Led teams and brands in the US, Japan and across Southeast Asia, adapting strategy to each market rather than copying one playbook.</p>
               </div>
-              <div className="rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
-                <Settings2 className="h-7 w-7 text-gold" aria-hidden />
-                <h3 className="mt-3 text-lg font-bold text-gold">Operational Excellence</h3>
-                <p className="mt-1 text-white/85">Enhanced performance through effective management practices.</p>
+              <div className="rounded-2xl border-l-4 border-gold bg-white/[0.06] p-6 ring-1 ring-white/10 md:p-8">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15"><Settings2 className="h-6 w-6 text-gold" aria-hidden /></span>
+                  <h3 className="text-2xl font-extrabold leading-tight text-gold sm:text-3xl">Operational Excellence</h3>
+                </div>
+                <p className="mt-4 text-lg leading-relaxed text-white/90">Enhanced performance through effective management practices.</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/70">Built operations from launch to market leadership, from setting up Coca-Cola in Vietnam to taking Pocari Sweat to #1.</p>
               </div>
-              <p className="text-xs text-white/50">Hover or tap a country on the map to see more.</p>
-            </>} />
+            </div>
+            <div>
+              <GlobalMap data={worldMap} />
+              <p className="mt-3 text-xs text-white/50">Hover or tap a country on the map to see more.</p>
+            </div>
           </div>
         </div>
       </section>
