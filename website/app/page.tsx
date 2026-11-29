@@ -104,10 +104,11 @@ export default function Home() {
               and CEOs at the post-traction stage.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
-              After an <strong>MBA at Chicago Booth</strong>, my career took me from <strong>Procter &amp; Gamble</strong> in the United States to{' '}
-              <strong>Johnson &amp; Johnson</strong> in Tokyo, then to Vietnam in 1995 to launch <strong>Coca-Cola</strong>’s operations. After five
-              years at <strong>Danone</strong>, I founded <strong>Pocari Sweat Vietnam</strong>, built it to <strong>#1 market share</strong> and a{' '}
-              <strong>$200M+ valuation</strong>, and exited. Today I work in technology with <strong>Gradion</strong>.
+              After an <strong>MBA at Chicago Booth</strong>, I held senior leadership roles at <strong>Procter &amp; Gamble</strong>,{' '}
+              <strong>Johnson &amp; Johnson</strong>, <strong>Coca-Cola</strong> and <strong>Danone</strong>, across the US, Tokyo and Vietnam. I have
+              founded two companies, including <strong>Pocari Sweat Vietnam</strong>, which I built to <strong>#1 market share</strong> and a{' '}
+              <strong>$200M+ valuation</strong>. Today I am an <strong>Advisor at Gradion</strong>, where I focus on strategy, people and global
+              leadership.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
