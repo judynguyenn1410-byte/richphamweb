@@ -104,14 +104,16 @@ export default function Home() {
               and CEOs at the post-traction stage.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
-              <strong>MBA from the University of Chicago Booth School of Business</strong>. Built a career across <strong>FMCG and technology</strong>: started at <strong>Procter &amp; Gamble</strong> in the US, managed brands
-              at <strong>Johnson &amp; Johnson</strong> in Tokyo, then moved to Vietnam to launch <strong>Coca-Cola</strong>’s operations and later
-              led at <strong>Danone</strong>. Founded and exited <strong>Pocari Sweat Vietnam</strong>; today working in technology with
-              <strong> Gradion</strong>.
+              After an <strong>MBA at Chicago Booth</strong>, my career took me from <strong>Procter &amp; Gamble</strong> in the United States to{' '}
+              <strong>Johnson &amp; Johnson</strong> in Tokyo, then to Vietnam in 1995 to launch <strong>Coca-Cola</strong>’s operations. After five
+              years at <strong>Danone</strong>, I founded <strong>Pocari Sweat Vietnam</strong>, built it to <strong>#1 market share</strong> and a{' '}
+              <strong>$200M+ valuation</strong>, and exited. Today I work in technology with <strong>Gradion</strong>, and I was a founding member and
+              former President of <strong>EO Vietnam</strong>.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
-              Founding member and former President of <strong>EO Vietnam</strong>. Owner of <strong>BlackArts Racing</strong>, a championship-winning team, with <strong>50+ trophies</strong> won
-              personally on the track.
+              Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
+              personally won <strong>50+ trophies</strong> behind the wheel. Racing taught me what business keeps confirming: strategy is the plan, but
+              execution wins the race.
             </p>
 
             <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
@@ -120,7 +122,7 @@ export default function Home() {
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-4 w-4" aria-hidden /></span>
                   Business Scaling
                 </h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed">Led <strong>Pocari Sweat Vietnam to #1 market share</strong> within three years, and learned as much from startup failures as from successes.</p>
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed">I know what breaks between traction and scale: <strong>priorities, people and operating rhythm</strong>, and how to fix them before growth stalls.</p>
                 <Link href="/about#pocari" className="group/link mt-3 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy hover:text-gold-dark">
                   Read the Pocari success story
                   <ArrowRight className="h-4 w-4 transition group-hover/link:translate-x-1" aria-hidden />
@@ -131,7 +133,7 @@ export default function Home() {
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-4 w-4" aria-hidden /></span>
                   Turnaround Leadership
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed">Led turnarounds and category-leading growth at <strong>Danone and Coca-Cola</strong>, and advised technology firms across global markets.</p>
+                <p className="mt-3 text-[15px] leading-relaxed">I have stepped into businesses that were stalling and reset them with <strong>clearer ownership and fewer, sharper priorities</strong>.</p>
               </div>
             </div>
 
