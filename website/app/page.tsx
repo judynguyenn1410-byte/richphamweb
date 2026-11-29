@@ -62,7 +62,8 @@ export default function Home() {
         </div>
 
         {/* Credibility strip: where Rich has worked and studied */}
-        <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm lg:relative lg:shrink-0">
+        <div className="absolute inset-x-0 bottom-0 bg-[#121417]/90 backdrop-blur-sm lg:relative lg:shrink-0">
+          <span className="bg-metal absolute inset-x-0 top-0 h-[2px]" aria-hidden />
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 lg:max-w-none lg:px-[5vw] md:flex-row md:items-center md:gap-8 md:py-8 lg:py-[2.5vh]">
             <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.85] sm:[--logo-scale:1] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.1]">
