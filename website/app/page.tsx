@@ -144,26 +144,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Rich's motto: a full-width quote band between the bio and the testimonials */}
-      <section className="relative overflow-hidden bg-navy text-white">
-        <span className="bg-metal absolute inset-x-0 top-0 h-[2px]" aria-hidden />
-        <span className="pointer-events-none absolute -left-6 -top-16 select-none font-serif text-[16rem] leading-none text-gold/10 sm:text-[22rem]" aria-hidden>“</span>
-        <figure className="reveal relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24">
-          <blockquote>
-            <p className="text-5xl font-black tracking-tight sm:text-6xl md:text-7xl">
-              <span className="text-metal">Follow The Money.</span>
-            </p>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
-              In any business, the cash tells the truth. Where it comes from and where it goes shows what really matters.
-            </p>
-          </blockquote>
-          <figcaption className="mt-8 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-gold">
-            <span className="h-px w-10 bg-gold" aria-hidden />Rich Pham<span className="h-px w-10 bg-gold" aria-hidden />
-          </figcaption>
-        </figure>
-        <span className="bg-metal absolute inset-x-0 bottom-0 h-[2px]" aria-hidden />
-      </section>
-
       {/* Testimonials */}
       <section id="testimonials" className="scroll-mt-20 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
