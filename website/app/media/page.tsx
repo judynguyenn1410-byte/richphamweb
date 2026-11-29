@@ -89,6 +89,8 @@ const VIDEOS = [
   { id: 'IVOaqcj8dAg', title: 'Interview with Rich Pham', source: 'Pitch Pitch · OpenTechStack' },
 ]
 
+const SHOW_MEDIA_KIT = false
+
 export default function MediaPage() {
   // Articles not already shown elsewhere: skip the home page's 3 newest and the posts the About page features.
   const all = getAllPosts()
@@ -120,9 +122,11 @@ export default function MediaPage() {
             <Link href="/contact?topic=media#form" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-navy transition hover:bg-gold-deep">
               Media inquiry <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a href="#kit" className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/10">
-              Get the media kit
-            </a>
+            {SHOW_MEDIA_KIT && (
+              <a href="#kit" className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-white ring-1 ring-white/30 transition hover:bg-white/10">
+                Get the media kit
+              </a>
+            )}
           </div>
 
           <p className="mt-12 border-t border-white/15 pt-8 text-xs font-bold uppercase tracking-[0.25em] text-gold">Book Rich as</p>
@@ -239,7 +243,8 @@ export default function MediaPage() {
         </div>
       </section>
 
-      {/* Media kit */}
+      {/* Media kit (hidden for now: set SHOW_MEDIA_KIT to true to bring it back) */}
+      {SHOW_MEDIA_KIT && (
       <section id="kit" className="scroll-mt-20 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
@@ -283,6 +288,7 @@ export default function MediaPage() {
           </ul>
         </div>
       </section>
+      )}
 
       {/* Latest writing */}
       <section className="bg-white">
