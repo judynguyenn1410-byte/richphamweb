@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
+      <section className="relative isolate overflow-hidden bg-navy text-white lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
           className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[92%] lg:translate-x-[6%] lg:object-[72%_30%]" />
         {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
@@ -28,33 +28,33 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy from-15% via-navy/85 via-40% to-transparent to-62% lg:block" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:min-h-[760px] lg:pt-24">
-          <div className="max-w-xl lg:max-w-[55%]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-64 pt-[290px] sm:px-6 md:pb-52 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
+          <div className="max-w-xl lg:max-w-[62%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[5rem] xl:text-[5.4rem]">
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:mt-[2vh] lg:whitespace-nowrap lg:text-[clamp(2.5rem,min(8.5vh,4.4vw),5.4rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
               <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
             </h1>
-            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90" style={{ '--d': '0.5s' } as React.CSSProperties}>
+            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90 lg:mt-[2.5vh] lg:max-w-xl lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 inline-flex items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
-            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7" style={{ '--d': '0.7s' } as React.CSSProperties}>
+            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7 lg:mt-[3.5vh] lg:pt-[2.5vh]" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
-                <dd className="text-4xl font-black sm:text-5xl"><span className="text-metal">30+</span></dd>
+                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-metal">30+</span></dd>
                 <p className="mt-1 text-sm text-white/80">years of operating experience</p>
               </div>
               <div>
                 <dt className="sr-only">Countries served as C-level leader</dt>
-                <dd className="text-4xl font-black sm:text-5xl"><span className="text-metal">16+</span></dd>
+                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-metal">16+</span></dd>
                 <p className="mt-1 text-sm text-white/80">countries served as C-level leaders</p>
               </div>
             </dl>
@@ -62,10 +62,10 @@ export default function Home() {
         </div>
 
         {/* Credibility strip: where Rich has worked and studied */}
-        <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-8 md:py-8">
+        <div className="absolute inset-x-0 bottom-0 bg-navy/55 backdrop-blur-sm lg:relative lg:shrink-0">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:gap-8 md:py-8 lg:py-[2.5vh]">
             <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
-            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.85] sm:[--logo-scale:1] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.2]">
+            <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-6 [--logo-scale:0.85] sm:[--logo-scale:1] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
                 ['/media/logo-pg-white.png', 'Procter & Gamble', 46],
