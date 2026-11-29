@@ -210,51 +210,43 @@ export default function Home() {
       <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
-                <span className="h-px w-10 bg-gold" aria-hidden />Global footprint
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Extensive Global Experience</h2>
+          {/* 1. Heading: centred, one clear starting point */}
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">Global footprint</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl md:text-5xl">Extensive Global Experience</h2>
+            <p className="mt-4 text-lg text-white/75">What I bring to every market I work in.</p>
+          </div>
+
+          {/* 2. The two things he does worldwide: the focus of the section */}
+          <div className="mx-auto mt-12 grid max-w-5xl gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/15">
+            <div className="text-center md:px-10">
+              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Globe2 className="h-7 w-7 text-gold" aria-hidden /></span>
+              <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl"><span className="text-metal">Cultural Adaptability</span></h3>
+              <p className="mx-auto mt-3 max-w-sm text-lg leading-relaxed text-white/85">Leveraged diverse cultural insights to drive global strategies.</p>
             </div>
-            <dl className="grid grid-cols-2 gap-8 lg:gap-12">
+            <div className="text-center md:px-10">
+              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Settings2 className="h-7 w-7 text-gold" aria-hidden /></span>
+              <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl"><span className="text-metal">Operational Excellence</span></h3>
+              <p className="mx-auto mt-3 max-w-sm text-lg leading-relaxed text-white/85">Enhanced performance through effective management practices.</p>
+            </div>
+          </div>
+
+          {/* 3. Proof: the map, smaller and centred, with the two numbers beneath it */}
+          <div className="mx-auto mt-16 max-w-4xl">
+            <GlobalMap data={worldMap} />
+            <p className="mt-3 text-center text-xs text-white/50">Hover or tap a country on the map to see more.</p>
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 text-center">
               <div>
                 <dt className="sr-only">Countries</dt>
-                <dd className="text-5xl font-extrabold text-gold"><CountUp to={16} suffix="+" /></dd>
-                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
+                <dd className="text-4xl font-extrabold sm:text-5xl"><span className="text-metal"><CountUp to={16} suffix="+" /></span></dd>
+                <p className="mx-auto mt-2 max-w-[16rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
               </div>
               <div>
                 <dt className="sr-only">Fortune 500 roles</dt>
-                <dd className="text-5xl font-extrabold text-gold">4/10</dd>
-                <p className="mt-1 max-w-[14rem] text-sm text-white/75">Senior leadership roles in four of the top ten Fortune 500 companies — Coca-Cola, J&amp;J, P&amp;G, and Danone.</p>
+                <dd className="text-4xl font-extrabold sm:text-5xl"><span className="text-metal">4/10</span></dd>
+                <p className="mx-auto mt-2 max-w-[16rem] text-sm text-white/75">Senior leadership roles in four of the top ten Fortune 500 companies: Coca-Cola, J&amp;J, P&amp;G and Danone.</p>
               </div>
             </dl>
-          </div>
-
-          {/* What he does worldwide comes first; the map supports it at a smaller size */}
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-12">
-            <div className="flex flex-col gap-5">
-              <div className="rounded-2xl border-l-4 border-gold bg-white/[0.06] p-6 ring-1 ring-white/10 md:p-8">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15"><Globe2 className="h-6 w-6 text-gold" aria-hidden /></span>
-                  <h3 className="text-2xl font-extrabold leading-tight text-gold sm:text-3xl">Cultural Adaptability</h3>
-                </div>
-                <p className="mt-4 text-lg leading-relaxed text-white/90">Leveraged diverse cultural insights to drive global strategies.</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/70">Led teams and brands in the US, Japan and across Southeast Asia, adapting strategy to each market rather than copying one playbook.</p>
-              </div>
-              <div className="rounded-2xl border-l-4 border-gold bg-white/[0.06] p-6 ring-1 ring-white/10 md:p-8">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15"><Settings2 className="h-6 w-6 text-gold" aria-hidden /></span>
-                  <h3 className="text-2xl font-extrabold leading-tight text-gold sm:text-3xl">Operational Excellence</h3>
-                </div>
-                <p className="mt-4 text-lg leading-relaxed text-white/90">Enhanced performance through effective management practices.</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/70">Built operations from launch to market leadership, from setting up Coca-Cola in Vietnam to taking Pocari Sweat to #1.</p>
-              </div>
-            </div>
-            <div>
-              <GlobalMap data={worldMap} />
-              <p className="mt-3 text-xs text-white/50">Hover or tap a country on the map to see more.</p>
-            </div>
           </div>
         </div>
       </section>
