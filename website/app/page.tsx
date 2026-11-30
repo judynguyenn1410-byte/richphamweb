@@ -148,7 +148,7 @@ export default function Home() {
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />In their words
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Hear from Top Executives</h2>
+            <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Testimonials</h2>
           </div>
           <div className="reveal mt-10"><TestimonialSpotlight items={testimonials} /></div>
         </div>
