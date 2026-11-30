@@ -38,7 +38,7 @@ export default function Home() {
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-navy-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-navy shadow-lg transition hover:bg-gold-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
