@@ -16,13 +16,13 @@ export default function Home() {
   return (
     <>
       {/* Hero — light and calm: soft stone background, dark headline with one gold accent, Rich's photo fading in on the right */}
-      <section className="relative isolate overflow-hidden bg-[#f3f0ea] text-ink lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
+      <section className="relative isolate overflow-hidden bg-[#eceff3] text-ink lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
           className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:translate-x-[6%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]" />
         {/* phones & tablets: the photo sits at the top and fades into the light background, so the text starts below his face */}
-        <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-[#f3f0ea] md:h-[440px] lg:hidden" aria-hidden />
+        <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-[#eceff3] md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft light fade on the left, clearing towards Rich on the right */}
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-30% via-[#f3f0ea]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#eceff3] from-30% via-[#eceff3]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
           <div className="max-w-xl lg:max-w-[46%]">
@@ -38,7 +38,7 @@ export default function Home() {
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-[#a8792a] px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-[#946a24]" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-navy-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
