@@ -90,28 +90,28 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
           {/* Portrait with gold offset frame */}
           <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
-            <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
+            <div className="reveal-frame absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
             <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
               className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
           <div>
             <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
-            <p className="mt-6 text-lg leading-relaxed">
+            <h2 className="reveal mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
+            <div className="reveal-bar mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <p className="reveal mt-6 text-lg leading-relaxed">
               I am a business leader and advisor with <strong>30+ years of operating experience</strong>, from <strong>General Manager at Fortune 100
               companies</strong> to CEO and Chairman, across <strong>16+ countries</strong>. Today, I am a <strong>sounding board</strong> for founders
               and CEOs at the post-traction stage.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p className="reveal mt-4 text-[17px] leading-relaxed text-ink/85">
               After an <strong>MBA at Chicago Booth</strong>, I held senior leadership roles at <strong>Procter &amp; Gamble</strong>,{' '}
               <strong>Johnson &amp; Johnson</strong>, <strong>Coca-Cola</strong> and <strong>Danone</strong>, across the US, Tokyo and Vietnam. I have
               founded two companies, including <strong>Pocari Sweat Vietnam</strong>, which I built to <strong>#1 market share</strong> and a{' '}
               <strong>$200M+ valuation</strong>. Today I am an <strong>Advisor at Gradion</strong>, where I focus on strategy, people and global
               leadership.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p className="reveal mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
               personally won <strong>50+ trophies</strong> behind the wheel.
             </p>
