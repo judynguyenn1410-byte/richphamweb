@@ -25,15 +25,15 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-30% via-[#f3f0ea]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
-          <div className="max-w-xl lg:-ml-12 lg:max-w-[62%]">
+          <div className="max-w-xl lg:-ml-12 lg:max-w-[46%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-navy/55 sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:mt-[2vh] lg:whitespace-nowrap lg:text-[clamp(2.5rem,min(8.5vh,4.4vw),5.4rem)]">
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:mt-[2vh] lg:text-[clamp(2.4rem,min(7.6vh,4.8vw),5.4rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
-              <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
+              <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
             </h1>
-            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-xl lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
+            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-md lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
