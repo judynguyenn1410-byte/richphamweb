@@ -1,24 +1,29 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
-/** Plays the "iv-*" entrance animations inside it (see globals.css) once, the first time it scrolls into view.
+const PIECES = '.iv-rise, .iv-wipe, .iv-slide, .iv-bar'
+
+/** Plays the "iv-*" entrance animations inside it (see globals.css). Each piece starts on its own,
+ *  once it is properly on screen, so nothing finishes before you can see it.
  *  Without JavaScript, or for reduce-motion users, everything simply shows normally. */
 export function InView({ className, children }: { className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [state, setState] = useState<'idle' | 'wait' | 'in'>('idle')
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    setState('wait')
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      io.disconnect()
-      setState('in')
-    }, { threshold: 0.2 })
-    io.observe(el)
+    const root = ref.current
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setReady(true)
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        ;(e.target as HTMLElement).dataset.ivShown = '1'
+        io.unobserve(e.target)
+      }
+    }, { rootMargin: '0px 0px -15% 0px' })
+    root.querySelectorAll(PIECES).forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [])
 
-  return <div ref={ref} data-iv={state} className={className}>{children}</div>
+  return <div ref={ref} data-iv={ready ? 'wait' : undefined} className={className}>{children}</div>
 }

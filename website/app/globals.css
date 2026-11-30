@@ -70,13 +70,12 @@ body {
 /* Gentle bounce for the scroll cue */
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-/* ---------- Entrance played once when a section scrolls into view (wrapped in <InView>) ---------- */
-[data-iv="wait"] :is(.iv-rise, .iv-wipe, .iv-slide, .iv-bar) { animation-play-state: paused; }
-[data-iv="wait"] .iv-rise, [data-iv="in"] .iv-rise { animation: hero-rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
-[data-iv="wait"] .iv-wipe, [data-iv="in"] .iv-wipe { animation: wipe-up 1.1s cubic-bezier(.7,0,.2,1) both; animation-delay: var(--d, 0s); }
-[data-iv="wait"] .iv-slide, [data-iv="in"] .iv-slide { animation: slide-in-bl .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
-[data-iv="wait"] .iv-bar, [data-iv="in"] .iv-bar { animation: grow-x .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); transform-origin: left; }
-[data-iv="wait"] :is(.iv-rise, .iv-wipe, .iv-slide, .iv-bar) { animation-play-state: paused; }
+/* ---------- Entrance played as each piece scrolls into view (wrapped in <InView>) ---------- */
+[data-iv="wait"] .iv-rise { animation: hero-rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+[data-iv="wait"] .iv-wipe { animation: wipe-up 1.1s cubic-bezier(.7,0,.2,1) both; animation-delay: var(--d, 0s); }
+[data-iv="wait"] .iv-slide { animation: slide-in-bl .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+[data-iv="wait"] .iv-bar { animation: grow-x .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); transform-origin: left; }
+[data-iv="wait"] :is(.iv-rise, .iv-wipe, .iv-slide, .iv-bar):not([data-iv-shown]) { animation-play-state: paused; }
 
 /* ---------- About page entrance ---------- */
 @media (prefers-reduced-motion: no-preference) {

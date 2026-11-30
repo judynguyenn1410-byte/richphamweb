@@ -91,33 +91,33 @@ export default function Home() {
         <InView className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
           {/* Portrait with gold offset frame: photo is uncovered bottom to top, then the frame slides in (as on the About page) */}
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <div style={{ '--d': '0.5s' } as React.CSSProperties} className="iv-slide absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
+            <div style={{ '--d': '0.6s' } as React.CSSProperties} className="iv-slide absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
             <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
               className="iv-wipe relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
           <div>
-            <p style={{ '--d': '0.15s' } as React.CSSProperties} className="iv-rise text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
-            <h2 style={{ '--d': '0.25s' } as React.CSSProperties} className="iv-rise mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
-            <div style={{ '--d': '0.45s' } as React.CSSProperties} className="iv-bar mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
-            <p style={{ '--d': '0.4s' } as React.CSSProperties} className="iv-rise mt-6 text-lg leading-relaxed">
+            <p style={{ '--d': '0s' } as React.CSSProperties} className="iv-rise text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+            <h2 style={{ '--d': '0.1s' } as React.CSSProperties} className="iv-rise mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
+            <div style={{ '--d': '0.3s' } as React.CSSProperties} className="iv-bar mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <p style={{ '--d': '0.2s' } as React.CSSProperties} className="iv-rise mt-6 text-lg leading-relaxed">
               I am a business leader and advisor with <strong>30+ years of operating experience</strong>, from <strong>General Manager at Fortune 100
               companies</strong> to CEO and Chairman, across <strong>16+ countries</strong>. Today, I am a <strong>sounding board</strong> for founders
               and CEOs at the post-traction stage.
             </p>
-            <p style={{ '--d': '0.55s' } as React.CSSProperties} className="iv-rise mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p style={{ '--d': '0.1s' } as React.CSSProperties} className="iv-rise mt-4 text-[17px] leading-relaxed text-ink/85">
               After an <strong>MBA at Chicago Booth</strong>, I held senior leadership roles at <strong>Procter &amp; Gamble</strong>,{' '}
               <strong>Johnson &amp; Johnson</strong>, <strong>Coca-Cola</strong> and <strong>Danone</strong>, across the US, Tokyo and Vietnam. I have
               founded two companies, including <strong>Pocari Sweat Vietnam</strong>, which I built to <strong>#1 market share</strong> and a{' '}
               <strong>$200M+ valuation</strong>. Today I am an <strong>Advisor at Gradion</strong>, where I focus on strategy, people and global
               leadership.
             </p>
-            <p style={{ '--d': '0.7s' } as React.CSSProperties} className="iv-rise mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p style={{ '--d': '0.1s' } as React.CSSProperties} className="iv-rise mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
               personally won <strong>50+ trophies</strong> behind the wheel.
             </p>
 
-            <div style={{ '--d': '0.85s' } as React.CSSProperties} className="iv-rise mt-7 grid gap-4 sm:grid-cols-2">
+            <div style={{ '--d': '0.1s' } as React.CSSProperties} className="iv-rise mt-7 grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-4 w-4" aria-hidden /></span>
