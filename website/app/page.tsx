@@ -15,54 +15,52 @@ export default function Home() {
   const latest = getAllPosts().slice(0, 3)
   return (
     <>
-      {/* Hero — Rich's photo fills the background; a see-through navy diagonal panel on the left carries the headline */}
-      <section className="relative isolate overflow-hidden bg-navy text-white lg:bg-[#24426f] lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
+      {/* Hero — light and calm: soft stone background, dark headline with one gold accent, Rich's photo fading in on the right */}
+      <section className="relative isolate overflow-hidden bg-[#f3f0ea] text-ink lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
           className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:translate-x-[6%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]" />
-        {/* phones & tablets: the photo sits at the top and fades into navy, so the text starts below his face */}
-        <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-navy md:h-[440px] lg:hidden" aria-hidden />
-        {/* larger screens: a soft cinematic fade from navy on the left into the photo */}
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#24426f]/95 from-25% via-[#24426f]/75 via-50% to-transparent to-72% lg:block" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden />
+        {/* phones & tablets: the photo sits at the top and fades into the light background, so the text starts below his face */}
+        <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-[#f3f0ea] md:h-[440px] lg:hidden" aria-hidden />
+        {/* larger screens: a soft light fade on the left, clearing towards Rich on the right */}
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-30% via-[#f3f0ea]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
           <div className="max-w-xl lg:-ml-12 lg:max-w-[62%]">
-            <p className="hero-rise text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+            <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-navy/55 sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:mt-[2vh] lg:whitespace-nowrap lg:text-[clamp(2.5rem,min(8.5vh,4.4vw),5.4rem)]">
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:mt-[2vh] lg:whitespace-nowrap lg:text-[clamp(2.5rem,min(8.5vh,4.4vw),5.4rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
-              <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-metal [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">Not in Your Business.</span></span>
+              <span className="hero-rise mt-2 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
             </h1>
-            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-white/90 lg:mt-[2.5vh] lg:max-w-xl lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
-              With over <strong className="text-white">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
+            <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-xl lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
+              With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
               strengthen leadership, and make better decisions.
             </p>
             <Link href="/contact"
-              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-metal px-7 py-3.5 font-bold text-navy shadow-lg transition hover:brightness-110" style={{ '--d': '0.6s' } as React.CSSProperties}>
+              className="hero-rise group mt-8 lg:mt-[3vh] inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-navy-deep" style={{ '--d': '0.6s' } as React.CSSProperties}>
               Start the Conversation
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
-            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/20 pt-7 lg:mt-[3.5vh] lg:pt-[2.5vh]" style={{ '--d': '0.7s' } as React.CSSProperties}>
+            <dl className="hero-rise mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-navy/20 pt-7 lg:mt-[3.5vh] lg:pt-[2.5vh]" style={{ '--d': '0.7s' } as React.CSSProperties}>
               <div>
                 <dt className="sr-only">Years of operating experience</dt>
-                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-metal">30+</span></dd>
-                <p className="mt-1 text-sm text-white/80">years of operating experience</p>
+                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-navy">30+</span></dd>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60">years of operating experience</p>
               </div>
               <div>
                 <dt className="sr-only">Countries served as C-level leader</dt>
-                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-metal">16+</span></dd>
-                <p className="mt-1 text-sm text-white/80">countries served as C-level leaders</p>
+                <dd className="text-4xl font-black sm:text-5xl lg:text-[clamp(2rem,6vh,3rem)]"><span className="text-navy">16+</span></dd>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60">countries served as C-level leaders</p>
               </div>
             </dl>
           </div>
         </div>
 
         {/* Credibility strip: where Rich has worked and studied */}
-        <div className="relative bg-navy/55 backdrop-blur-sm lg:shrink-0">
-          <span className="bg-metal absolute inset-x-0 top-0 h-[2px]" aria-hidden />
+        <div className="relative border-t border-navy/10 bg-white/80 backdrop-blur-sm lg:shrink-0">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:px-6 lg:max-w-none lg:px-[5vw] md:flex-row md:items-center md:gap-8 md:py-8 lg:py-[2.5vh]">
-            <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
+            <p className="shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-navy/55 sm:text-[11px] md:whitespace-nowrap md:text-left">GM Experienced With</p>
             <ul className="flex flex-1 flex-wrap items-center justify-center gap-y-5 [--logo-scale:0.72] sm:[--logo-scale:0.9] md:grid md:grid-cols-7 md:gap-x-5 md:[--logo-scale:1.05] lg:gap-x-8 lg:[--logo-scale:1.1]">
               {[
                 ['/media/logo-booth-white.png', 'Chicago Booth', 46],
@@ -74,7 +72,7 @@ export default function Home() {
                 ['/media/logo-gradion-white.png', 'Gradion', 30],
               ].map(([src, alt, h]) => (
                 <li key={alt as string} className="flex basis-1/4 items-center justify-center px-2 md:w-full md:basis-auto md:px-0">
-                  <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-85" />
+                  <img src={src as string} alt={alt as string} style={{ height: `calc(${h}px * var(--logo-scale))` }} className="w-auto max-w-full object-contain opacity-70 brightness-0" />
                 </li>
               ))}
             </ul>
