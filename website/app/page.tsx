@@ -109,7 +109,8 @@ export default function Home() {
               <strong>Johnson &amp; Johnson</strong>, <strong>Coca-Cola</strong> and <strong>Danone</strong>, across the US, Tokyo and Vietnam. I have
               founded two companies, including <strong>Pocari Sweat Vietnam</strong>, which I built to <strong>#1 market share</strong> and a{' '}
               <strong>$200M+ valuation</strong>. Today I am an <strong>Advisor at Gradion</strong>, where I focus on strategy, people and global
-              leadership.
+              leadership. As an advisor, I work <strong>across industries</strong>, with clients ranging from <strong>beer</strong> and{' '}
+              <strong>travel</strong> companies to <strong>institutional</strong> organizations.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
