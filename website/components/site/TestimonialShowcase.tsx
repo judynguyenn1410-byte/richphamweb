@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 
-export type Testimonial = { quote: React.ReactNode; name: string; role: string; photo: string }
+/** A company logo shown under the person's name: `src` for light backgrounds, `srcOnDark` for navy ones, `h` = height in px. */
+export type TestimonialLogo = { src: string; srcOnDark: string; alt: string; h: number }
+export type Testimonial = { quote: React.ReactNode; name: string; role: string; photo: string; logos?: TestimonialLogo[] }
 
 const INTERVAL = 8000
 

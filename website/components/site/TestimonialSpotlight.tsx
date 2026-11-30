@@ -22,6 +22,11 @@ export function TestimonialSpotlight({ items }: { items: Testimonial[] }) {
             <div>
               <p className="text-lg font-extrabold">{lead.name}</p>
               <p className="mt-1 text-sm font-semibold leading-snug text-gold">{lead.role}</p>
+              {lead.logos && (
+                <div className="mt-3 flex flex-wrap items-center gap-4">
+                  {lead.logos.map((l) => <img key={l.alt} src={l.srcOnDark} alt={l.alt} style={{ height: l.h * 1.15 }} className="w-auto opacity-90" />)}
+                </div>
+              )}
             </div>
           </figcaption>
         </div>
@@ -40,6 +45,11 @@ export function TestimonialSpotlight({ items }: { items: Testimonial[] }) {
               <div>
                 <p className="font-bold text-navy">{t.name}</p>
                 <p className="text-xs font-semibold leading-snug text-gold-dark">{t.role}</p>
+                {t.logos && (
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    {t.logos.map((l) => <img key={l.alt} src={l.src} alt={l.alt} style={{ height: l.h }} className="w-auto mix-blend-multiply" />)}
+                  </div>
+                )}
               </div>
             </figcaption>
           </figure>
