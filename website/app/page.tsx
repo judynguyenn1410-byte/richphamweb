@@ -8,13 +8,10 @@ import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
 import { TestimonialSpotlight } from '@/components/site/TestimonialSpotlight'
 import { testimonials } from '@/lib/content/testimonials'
-import { buildWorldMap } from '@/lib/map/world'
-import { GlobalMap } from '@/components/site/GlobalMap'
 
 const SHOW_WHAT_IVE_LEARNED = false
 
 export default function Home() {
-  const worldMap = buildWorldMap()
   const latest = getAllPosts().slice(0, 3)
   return (
     <>
@@ -233,8 +230,20 @@ export default function Home() {
 
           {/* 3. Proof: the map, smaller and centred, with the two numbers beneath it */}
           <div className="mx-auto mt-16 max-w-4xl">
-            <GlobalMap data={worldMap} />
-            <p className="mt-3 text-center text-xs text-white/50">Hover or tap a country on the map to see more.</p>
+            <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-white/60">Where I&apos;ve led</p>
+            <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 md:gap-4">
+              {[
+                ['vn', 'Vietnam'], ['th', 'Thailand'], ['kh', 'Cambodia'], ['my', 'Malaysia'], ['sg', 'Singapore'], ['cn', 'China'],
+                ['kr', 'South Korea'], ['jp', 'Japan'], ['us', 'United States'], ['eu', 'Europe'], ['', 'Middle East'],
+              ].map(([code, name]) => (
+                <li key={name} className="group flex flex-col items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:bg-white/[0.1] hover:ring-gold/50">
+                  {code
+                    ? <img src={`/media/flags/${code}.svg`} alt="" className="h-9 w-[54px] rounded-[3px] object-cover shadow-md ring-1 ring-white/20" />
+                    : <span className="flex h-9 w-[54px] items-center justify-center rounded-[3px] bg-gold/15 ring-1 ring-gold/40" aria-hidden><Globe2 className="h-5 w-5 text-gold" /></span>}
+                  <span className="text-center text-sm font-bold leading-tight text-white/90">{name}</span>
+                </li>
+              ))}
+            </ul>
             <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 text-center">
               <div>
                 <dt className="sr-only">Countries</dt>
