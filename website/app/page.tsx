@@ -6,6 +6,7 @@ import { PostCard } from '@/components/site/PostCard'
 import { getAllPosts } from '@/lib/content/posts'
 import { ParallaxBand } from '@/components/site/ParallaxBand'
 import { TalkCTA } from '@/components/site/TalkCTA'
+import { InView } from '@/components/site/InView'
 import { TestimonialSpotlight } from '@/components/site/TestimonialSpotlight'
 import { testimonials } from '@/lib/content/testimonials'
 
@@ -84,16 +85,16 @@ export default function Home() {
 
       {/* About */}
       <section id="about" className="relative scroll-mt-20 overflow-hidden bg-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
-          {/* Portrait with gold offset frame */}
-          <div className="reveal-left relative mx-auto w-full max-w-sm md:max-w-none">
+        <InView className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-[400px_1fr] md:gap-16 md:py-28">
+          {/* Portrait with gold offset frame (photo and text slowly pop up as they come into view) */}
+          <div className="iv-pop relative mx-auto w-full max-w-sm md:max-w-none">
             <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border-2 border-gold" aria-hidden />
             <img src="/media/rich-portrait.jpg" alt="Portrait of Rich Pham"
               className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
-          <div>
-            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+          <div className="iv-pop" style={{ '--d': '0.25s' } as React.CSSProperties}>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
@@ -113,7 +114,7 @@ export default function Home() {
               personally won <strong>50+ trophies</strong> behind the wheel.
             </p>
 
-            <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-4 w-4" aria-hidden /></span>
@@ -138,7 +139,7 @@ export default function Home() {
               More about Rich <span aria-hidden>→</span>
             </Link>
           </div>
-        </div>
+        </InView>
       </section>
 
       {/* Testimonials */}
