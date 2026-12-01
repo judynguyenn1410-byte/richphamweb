@@ -202,59 +202,68 @@ export default function Home() {
 
       </>)}
 
-      {/* Global experience — interactive map */}
+      {/* Global experience — left: the claim and the numbers; right: every country he has led in, grouped by region */}
       <section id="global" className="relative scroll-mt-20 overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          {/* 1. Heading: centred, one clear starting point */}
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">Global footprint</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl md:text-5xl">Extensive Global Experience</h2>
-            <p className="mt-4 text-lg text-white/75">What I bring to every market I work in.</p>
-          </div>
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          {/* Left: what it means */}
+          <div className="lg:self-center">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
+              <span className="h-px w-10 bg-gold" aria-hidden />Global footprint
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">Extensive Global Experience</h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/80">
+              Three decades leading teams and turning businesses around across Asia, the United States, Europe and the Middle East.
+            </p>
 
-          {/* 2. The two things he does worldwide: the focus of the section */}
-          <div className="mx-auto mt-12 grid max-w-5xl gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/15">
-            <div className="text-center md:px-10">
-              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Globe2 className="h-7 w-7 text-gold" aria-hidden /></span>
-              <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl"><span className="text-metal">Cultural Adaptability</span></h3>
-              <p className="mx-auto mt-3 max-w-sm text-lg leading-relaxed text-white/85">Leveraged diverse cultural insights to drive global strategies.</p>
-            </div>
-            <div className="text-center md:px-10">
-              <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Settings2 className="h-7 w-7 text-gold" aria-hidden /></span>
-              <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl"><span className="text-metal">Operational Excellence</span></h3>
-              <p className="mx-auto mt-3 max-w-sm text-lg leading-relaxed text-white/85">Enhanced performance through effective management practices.</p>
-            </div>
-          </div>
-
-          {/* 3. Proof: the map, smaller and centred, with the two numbers beneath it */}
-          <div className="mx-auto mt-16 max-w-4xl">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-white/60">Where I&apos;ve led</p>
-            <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 md:gap-4">
-              {[
-                ['vn', 'Vietnam'], ['th', 'Thailand'], ['kh', 'Cambodia'], ['my', 'Malaysia'], ['sg', 'Singapore'], ['cn', 'China'],
-                ['kr', 'South Korea'], ['jp', 'Japan'], ['us', 'United States'], ['eu', 'Europe'], ['', 'Middle East'],
-              ].map(([code, name]) => (
-                <li key={name} className="group flex flex-col items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:bg-white/[0.1] hover:ring-gold/50">
-                  {code
-                    ? <img src={`/media/flags/${code}.svg`} alt="" className="h-9 w-[54px] rounded-[3px] object-cover shadow-md ring-1 ring-white/20" />
-                    : <span className="flex h-9 w-[54px] items-center justify-center rounded-[3px] bg-gold/15 ring-1 ring-gold/40" aria-hidden><Globe2 className="h-5 w-5 text-gold" /></span>}
-                  <span className="text-center text-sm font-bold leading-tight text-white/90">{name}</span>
-                </li>
-              ))}
-            </ul>
-            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 text-center">
+            <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-white/15 py-7">
               <div>
                 <dt className="sr-only">Countries</dt>
-                <dd className="text-4xl font-extrabold sm:text-5xl"><span className="text-metal"><CountUp to={16} suffix="+" /></span></dd>
-                <p className="mx-auto mt-2 max-w-[16rem] text-sm text-white/75">Countries of hands-on global experience, leading and adapting across diverse markets.</p>
+                <dd className="text-5xl font-extrabold sm:text-6xl"><span className="text-metal"><CountUp to={16} suffix="+" /></span></dd>
+                <p className="mt-2 text-sm leading-snug text-white/75">countries of hands-on leadership</p>
               </div>
               <div>
                 <dt className="sr-only">Fortune 500 roles</dt>
-                <dd className="text-4xl font-extrabold sm:text-5xl"><span className="text-metal">4/10</span></dd>
-                <p className="mx-auto mt-2 max-w-[16rem] text-sm text-white/75">Senior leadership roles in four of the top ten Fortune 500 companies: Coca-Cola, J&amp;J, P&amp;G and Danone.</p>
+                <dd className="text-5xl font-extrabold sm:text-6xl"><span className="text-metal">4/10</span></dd>
+                <p className="mt-2 text-sm leading-snug text-white/75">of the top ten Fortune 500 companies: Coca-Cola, J&amp;J, P&amp;G and Danone</p>
               </div>
             </dl>
+
+            <ul className="mt-7 space-y-4">
+              <li className="flex gap-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Globe2 className="h-5 w-5 text-gold" aria-hidden /></span>
+                <p className="text-white/80"><strong className="block text-white">Cultural Adaptability</strong>Leveraged diverse cultural insights to drive global strategies.</p>
+              </li>
+              <li className="flex gap-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Settings2 className="h-5 w-5 text-gold" aria-hidden /></span>
+                <p className="text-white/80"><strong className="block text-white">Operational Excellence</strong>Enhanced performance through effective management practices.</p>
+              </li>
+            </ul>
+          </div>
+
+          {/* Right: the countries, grouped by region */}
+          <div className="rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/60">Where I&apos;ve led</p>
+            {([
+              ['Asia Pacific', [['vn', 'Vietnam'], ['th', 'Thailand'], ['kh', 'Cambodia'], ['my', 'Malaysia'], ['sg', 'Singapore'], ['cn', 'China'], ['kr', 'South Korea'], ['jp', 'Japan']]],
+              ['Americas', [['us', 'United States']]],
+              ['Europe', [['eu', 'Europe']]],
+              ['Middle East', [['', 'Middle East']]],
+            ] as [string, string[][]][]).map(([region, countries], i) => (
+              <div key={region} className={i === 0 ? 'mt-6' : 'mt-6 border-t border-white/10 pt-6'}>
+                <h3 className="text-sm font-bold text-gold">{region}</h3>
+                <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {countries.map(([code, name]) => (
+                    <li key={name} className="flex items-center gap-3">
+                      {code
+                        ? <img src={`/media/flags/${code}.svg`} alt="" className="h-6 w-9 shrink-0 rounded-[3px] object-cover shadow-md ring-1 ring-white/20" />
+                        : <span className="flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] bg-gold/15 ring-1 ring-gold/40" aria-hidden><Globe2 className="h-4 w-4 text-gold" /></span>}
+                      <span className="text-sm font-semibold leading-tight text-white/90">{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
