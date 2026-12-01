@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       {/* Hero — light and calm: soft stone background, dark headline with one gold accent, Rich's photo fading in on the right */}
-      <section className="relative isolate overflow-hidden bg-[#f3f0ea] text-ink lg:flex lg:h-[calc(100svh-5rem)] lg:min-h-[520px] lg:flex-col">
+      <section className="relative isolate overflow-hidden bg-[#f3f0ea] text-ink lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
           className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:translate-x-[6%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]" />
         {/* phones & tablets: the photo sits at the top and fades into the light background, so the text starts below his face */}
@@ -24,13 +24,20 @@ export default function Home() {
         {/* larger screens: a soft light fade on the left, clearing towards Rich on the right */}
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-30% via-[#f3f0ea]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
 
-        <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
-          <div className="max-w-xl lg:max-w-[46%]">
+        <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:py-20">
+          <div className="max-w-xl lg:max-w-[50%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-navy/55 sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:mt-[2vh] lg:text-[clamp(2.4rem,min(7.6vh,4.8vw),5.4rem)]">
-              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
+            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:text-[4.4rem]">
+              <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>
+                Work{' '}
+                <span className="relative inline-block isolate text-navy">
+                  <span className="absolute -inset-x-[0.1em] bottom-[0.04em] top-[0.12em] -z-10 bg-gold" aria-hidden />
+                  on
+                </span>{' '}
+                Your Business,
+              </span>
               <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-md lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
