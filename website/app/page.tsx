@@ -214,51 +214,50 @@ export default function Home() {
             </p>
           </div>
 
-          {/* The two strengths: the focus of the section */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {[
-              { Icon: Globe2, title: 'Cultural Adaptability', text: 'Leveraged diverse cultural insights to drive global strategies.' },
-              { Icon: Settings2, title: 'Operational Excellence', text: 'Enhanced performance through effective management practices.' },
-            ].map(({ Icon, title, text }) => (
-              <div key={title} className="relative overflow-hidden rounded-2xl bg-white/[0.06] p-8 ring-1 ring-white/10 md:p-10">
-                <span className="bg-metal absolute inset-x-0 top-0 h-1" aria-hidden />
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Icon className="h-7 w-7 text-gold" aria-hidden /></span>
-                <h3 className="mt-6 text-3xl font-extrabold leading-tight sm:text-4xl"><span className="text-metal">{title}</span></h3>
-                <p className="mt-3 max-w-md text-lg leading-relaxed text-white/85">{text}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Backing: numbers on the left, a slim horizontal row of flags on the right */}
-          <div className="mt-10 flex flex-col gap-8 rounded-2xl border border-white/10 px-6 py-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
-            <dl className="flex shrink-0 gap-8 lg:border-r lg:border-white/15 lg:pr-10">
-              <div>
+          {/* Where he has led: the focus of the section */}
+          <div className="relative mt-12 overflow-hidden rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
+            <span className="bg-metal absolute inset-x-0 top-0 h-1" aria-hidden />
+            <dl className="grid grid-cols-2 divide-x divide-white/10 border-b border-white/10">
+              <div className="px-6 py-8 text-center md:py-10">
                 <dt className="sr-only">Countries</dt>
-                <dd className="text-3xl font-extrabold"><span className="text-metal"><CountUp to={16} suffix="+" /></span></dd>
-                <p className="mt-1 text-xs text-white/70">countries led in</p>
+                <dd className="text-5xl font-extrabold sm:text-6xl md:text-7xl"><span className="text-metal"><CountUp to={16} suffix="+" /></span></dd>
+                <p className="mt-2 text-sm text-white/75 sm:text-base">countries of hands-on leadership</p>
               </div>
-              <div>
+              <div className="px-6 py-8 text-center md:py-10">
                 <dt className="sr-only">Fortune 500 roles</dt>
-                <dd className="text-3xl font-extrabold"><span className="text-metal">4/10</span></dd>
-                <p className="mt-1 max-w-[11rem] text-xs text-white/70">top ten Fortune 500 companies</p>
+                <dd className="text-5xl font-extrabold sm:text-6xl md:text-7xl"><span className="text-metal">4/10</span></dd>
+                <p className="mx-auto mt-2 max-w-xs text-sm text-white/75 sm:text-base">of the top ten Fortune 500 companies: Coca-Cola, J&amp;J, P&amp;G and Danone</p>
               </div>
             </dl>
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/55">Where I&apos;ve led</p>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+            <div className="px-6 py-8 md:px-10 md:py-10">
+              <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">Where I&apos;ve led</p>
+              <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-5">
                 {[
                   ['vn', 'Vietnam'], ['th', 'Thailand'], ['kh', 'Cambodia'], ['my', 'Malaysia'], ['sg', 'Singapore'], ['cn', 'China'],
                   ['kr', 'South Korea'], ['jp', 'Japan'], ['us', 'United States'], ['eu', 'Europe'], ['', 'Middle East'],
                 ].map(([code, name]) => (
-                  <li key={name} className="flex items-center gap-2">
+                  <li key={name} className="flex items-center gap-3">
                     {code
-                      ? <img src={`/media/flags/${code}.svg`} alt="" className="h-4 w-6 shrink-0 rounded-[2px] object-cover ring-1 ring-white/20" />
-                      : <Globe2 className="h-4 w-4 shrink-0 text-gold" aria-hidden />}
-                    <span className="text-sm text-white/85">{name}</span>
+                      ? <img src={`/media/flags/${code}.svg`} alt="" className="h-7 w-10 shrink-0 rounded-[3px] object-cover shadow-md ring-1 ring-white/20" />
+                      : <span className="flex h-7 w-10 shrink-0 items-center justify-center rounded-[3px] bg-gold/15 ring-1 ring-gold/40" aria-hidden><Globe2 className="h-4 w-4 text-gold" /></span>}
+                    <span className="text-base font-semibold text-white sm:text-lg">{name}</span>
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+
+          {/* The two strengths, quieter, underneath */}
+          <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-10">
+            {[
+              { Icon: Globe2, title: 'Cultural Adaptability', text: 'Leveraged diverse cultural insights to drive global strategies.' },
+              { Icon: Settings2, title: 'Operational Excellence', text: 'Enhanced performance through effective management practices.' },
+            ].map(({ Icon, title, text }) => (
+              <div key={title} className="flex gap-4">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40"><Icon className="h-5 w-5 text-gold" aria-hidden /></span>
+                <p className="text-white/80"><strong className="block text-lg text-white">{title}</strong>{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
