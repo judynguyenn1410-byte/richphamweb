@@ -18,7 +18,7 @@ export default function Home() {
       {/* Hero — light and calm: soft stone background, dark headline with one gold accent, Rich's photo fading in on the right */}
       <section className="relative isolate overflow-hidden bg-[#f3f0ea] text-ink lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col">
         <img src="/media/hero-rich.jpg" alt="Rich Pham at work"
-          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-auto lg:bottom-0 lg:h-[90%] lg:w-auto lg:max-w-none lg:translate-x-[4%] lg:[mask-image:linear-gradient(to_right,transparent,black_18%)]" />
+          className="hero-photo absolute inset-x-0 top-0 -z-20 h-[340px] w-full object-cover object-[74%_22%] md:h-[440px] lg:inset-y-auto lg:left-auto lg:right-0 lg:top-[-6%] lg:h-[114%] lg:w-auto lg:max-w-none lg:translate-x-[6%] lg:[mask-image:linear-gradient(to_right,transparent,black_18%)]" />
         {/* phones & tablets: the photo sits at the top and fades into the light background, so the text starts below his face */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-[#f3f0ea] md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft light fade on the left, clearing towards Rich on the right */}
