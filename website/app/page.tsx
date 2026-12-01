@@ -22,16 +22,16 @@ export default function Home() {
         {/* phones & tablets: the photo sits at the top and fades into the light background, so the text starts below his face */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[340px] bg-gradient-to-b from-transparent from-40% to-[#f3f0ea] md:h-[440px] lg:hidden" aria-hidden />
         {/* larger screens: a soft light fade on the left, clearing towards Rich on the right */}
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-30% via-[#f3f0ea]/85 via-50% to-transparent to-72% lg:block" aria-hidden />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#f3f0ea] from-36% via-[#f3f0ea]/90 via-55% to-transparent to-76% lg:block" aria-hidden />
 
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-10 pt-[290px] sm:px-6 md:pb-12 md:pt-[390px] lg:w-full lg:flex-1 lg:pb-[3vh] lg:pt-[4vh]">
-          <div className="max-w-xl lg:max-w-[46%]">
+          <div className="max-w-xl lg:max-w-[50%]">
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-navy/55 sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:mt-[2vh] lg:text-[clamp(2.4rem,min(7.6vh,4.8vw),5.4rem)]">
+            <h1 className="mt-5 text-[3.1rem] font-black leading-[0.98] tracking-tight text-navy-deep sm:text-7xl lg:mt-[2vh] lg:text-[clamp(2.6rem,min(8.6vh,5.3vw),6.2rem)]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
-              <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
+              <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#94641a] [box-decoration-break:clone] bg-[linear-gradient(transparent_64%,rgba(212,175,55,0.38)_64%,rgba(212,175,55,0.38)_92%,transparent_92%)]">Not in Your Business.</span></span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-md lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,
