@@ -91,7 +91,7 @@ export default function Home() {
               className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
-          <div className="about-marks">
+          <div>
             <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="about-bar mt-4 h-1 w-16 origin-left rounded-full bg-gold" aria-hidden />
