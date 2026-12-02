@@ -91,10 +91,10 @@ export default function Home() {
               className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-xl md:aspect-[2/3]" />
           </div>
 
-          <div>
+          <div className="about-marks">
             <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
+            <div className="about-bar mt-4 h-1 w-16 origin-left rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
               I am a business leader and advisor with 30+ years of operating experience, from General Manager at Fortune 100
               companies to CEO and Chairman, across 16+ countries. Today, I am a sounding board for founders
