@@ -112,7 +112,7 @@ body {
 
 /* Home About: as you scroll through the section, a gold highlighter sweeps under each bold phrase
    and the short gold bar under the heading draws itself. The text is always visible. */
-.about-marks strong {
+.about-marks > p strong {
   background-image: linear-gradient(rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0.4));
   background-repeat: no-repeat;
   background-position: 0 90%;
@@ -124,7 +124,7 @@ body {
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .about-marks strong { animation: mark-sweep linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+    .about-marks > p strong { animation: mark-sweep linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
     .about-bar { animation: bar-grow linear both; animation-timeline: view(); animation-range: entry 50% cover 35%; }
   }
 }
