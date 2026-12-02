@@ -29,7 +29,7 @@ export default function Home() {
             <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-navy/55 sm:text-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
               Executive Advisor for Scaling CEOs
             </p>
-            <h1 className="mt-5 text-[2.75rem] font-black leading-[1] tracking-tight text-navy sm:text-6xl lg:text-[4.4rem]">
+            <h1 className="mt-5 text-[3rem] font-black leading-[1] tracking-tight text-navy sm:text-[4rem] lg:text-[5rem]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
               <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
             </h1>
