@@ -70,7 +70,7 @@ export default function AboutPage() {
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-navy sm:text-6xl">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Leadership</span>
-              <span className="hero-rise block text-gold-dark" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
+              <span className="hero-rise block text-[#a8792a]" style={{ '--d': '0.4s' } as React.CSSProperties}>is the engine.</span>
             </h1>
             <p className="hero-rise mt-5 text-lg font-bold text-navy sm:text-xl" style={{ '--d': '0.6s' } as React.CSSProperties}>Strategy is the plan. Implementation is the race.</p>
             <p className="hero-rise mt-4 max-w-xl text-base leading-relaxed text-ink/85 sm:text-[17px]" style={{ '--d': '0.75s' } as React.CSSProperties}>
