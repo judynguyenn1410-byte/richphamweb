@@ -96,8 +96,8 @@ export default function Home() {
             <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden />
             <p className="mt-6 text-lg leading-relaxed">
-              I am a business leader and advisor with <strong>30+ years of operating experience</strong>, from <strong>General Manager at Fortune 100
-              companies</strong> to CEO and Chairman, across <strong>16+ countries</strong>. Today, I am a <strong>sounding board</strong> for founders
+              I am a business leader and advisor with 30+ years of operating experience, from General Manager at Fortune 100
+              companies to CEO and Chairman, across 16+ countries. Today, I am a sounding board for founders
               and CEOs at the post-traction stage.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
