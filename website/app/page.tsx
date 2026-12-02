@@ -31,7 +31,7 @@ export default function Home() {
             </p>
             <h1 className="mt-5 text-[3rem] font-black leading-[1] tracking-tight text-navy sm:text-[4rem] lg:text-[5rem]">
               <span className="hero-rise block" style={{ '--d': '0.2s' } as React.CSSProperties}>Work on Your Business,</span>
-              <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-gold">Not in Your Business.</span></span>
+              <span className="hero-rise mt-1 block" style={{ '--d': '0.35s' } as React.CSSProperties}><span className="text-[#a8792a]">Not in Your Business.</span></span>
             </h1>
             <p className="hero-rise mt-7 max-w-lg text-lg leading-relaxed text-ink/80 lg:mt-[2.5vh] lg:max-w-md lg:text-[clamp(1rem,2.4vh,1.125rem)]" style={{ '--d': '0.5s' } as React.CSSProperties}>
               With over <strong className="text-navy">three decades of hands-on experience</strong>, I help founders and CEOs navigate business growth,

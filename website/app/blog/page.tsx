@@ -17,7 +17,7 @@ export default function BlogPage() {
             <span className="h-px w-10 bg-gold" aria-hidden />The Blog
           </p>
           <h1 className="hero-rise mt-4 max-w-3xl text-4xl font-extrabold leading-[1.1] text-navy sm:text-5xl" style={{ '--d': '0.25s' } as React.CSSProperties}>
-            Insights and Inspiration on the <span className="text-gold">Journey to Legacy</span>
+            Insights and Inspiration on the <span className="text-[#a8792a]">Journey to Legacy</span>
           </h1>
           <p className="hero-rise mt-5 text-lg text-ink/75" style={{ '--d': '0.4s' } as React.CSSProperties}>
             {posts.length} articles across {CATEGORIES.length} themes.
