@@ -26,9 +26,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
         <Link href="/blog" className="text-sm font-semibold text-navy hover:underline">← All posts</Link>
-        <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-gray">
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray sm:mt-6 sm:text-sm">
           {post.category && (
             <Link href={`/blog?category=${post.category}`} className="rounded-full bg-cream px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy ring-1 ring-gold/50 hover:bg-gold">
               {categoryName(post.category)}
@@ -36,9 +36,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           )}
           {formatDate(post.date)} · {readMinutes(post.body)} min read
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">{post.title}</h1>
-        {post.image && <img src={post.image} alt="" className="mt-8 w-full rounded-lg object-cover" />}
-        <div className="prose-post mt-8">
+        <h1 className="mt-2 text-2xl font-extrabold leading-tight text-navy sm:text-4xl">{post.title}</h1>
+        {post.image && <img src={post.image} alt="" className="mt-5 aspect-[16/10] w-full rounded-lg object-cover sm:mt-8 sm:aspect-auto" />}
+        <div className="prose-post mt-6 sm:mt-8">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
         </div>
       </article>

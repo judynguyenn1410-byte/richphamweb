@@ -36,6 +36,13 @@ body {
 .prose-post blockquote { border-left: 4px solid var(--color-gold); padding-left: 1em; font-style: italic; }
 .prose-post img { border-radius: 8px; width: 100%; height: auto; }
 .prose-post strong { font-weight: 700; }
+/* Phones: slightly smaller article text and headings so more fits on screen */
+@media (max-width: 639px) {
+  .prose-post { font-size: 1rem; line-height: 1.65; }
+  .prose-post > * + * { margin-top: 0.95em; }
+  .prose-post h2, .prose-post h3 { font-size: 1.25rem; margin-top: 1.5em; }
+  .prose-post h4, .prose-post h5, .prose-post h6 { font-size: 1.075rem; }
+}
 
 
 /* Home hero entrance: photo settles in, text rises in one line at a time. */
