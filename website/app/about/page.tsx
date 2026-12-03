@@ -243,12 +243,14 @@ export default function AboutPage() {
       {/* Racing — dramatic, full-bleed black & white */}
       <section id="racing" className="relative isolate scroll-mt-20 overflow-hidden bg-black text-white">
         <img src="/media/racing-cockpit.jpg" alt="Rich Pham in his race car, giving a number-one sign"
-          className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[55%_40%] opacity-60 lg:w-[62%] lg:opacity-100" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/30 lg:via-black/70 lg:via-40% lg:to-transparent lg:to-75%" aria-hidden />
+          className="block h-72 w-full object-cover object-[55%_35%] sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-full lg:w-[62%] lg:object-[55%_40%]" />
+        {/* phones & tablets: the photo sits on top, clear, and fades into black where the text starts */}
+        <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-transparent from-55% to-black sm:h-96 lg:hidden" aria-hidden />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black via-black/70 via-40% to-transparent to-75% lg:block" aria-hidden />
         {/* checkered-flag strip */}
         <div className="absolute inset-x-0 top-0 h-3 opacity-80 [background:repeating-conic-gradient(#fff_0_25%,#000_0_50%)_0_0/12px_12px]" aria-hidden />
 
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 md:pb-28 lg:py-28">
           <div className="max-w-xl">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold sm:text-sm">
               <span className="h-px w-10 bg-gold" aria-hidden />Beyond the boardroom
