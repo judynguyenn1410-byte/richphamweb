@@ -80,16 +80,16 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       {/* Featured (newest) */}
       {featured && (
         <Link href={`/post/${featured.slug}`}
-          className="group mt-10 grid overflow-hidden rounded-3xl bg-navy text-white shadow-xl md:grid-cols-[1.2fr_1fr]">
+          className="group mt-8 grid overflow-hidden rounded-2xl sm:mt-10 sm:rounded-3xl bg-navy text-white shadow-xl md:grid-cols-[1.2fr_1fr]">
           <div className="overflow-hidden">
-            <img src={featured.image} alt="" className="h-48 w-full object-cover transition sm:h-full sm:max-h-[420px] duration-700 group-hover:scale-105" />
+            <img src={featured.image} alt="" className="h-36 w-full object-cover transition sm:h-full sm:max-h-[420px] duration-700 group-hover:scale-105" />
           </div>
-          <div className="flex flex-col justify-center p-5 sm:p-7 md:p-10">
+          <div className="flex flex-col justify-center p-4 sm:p-7 md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Featured · {categoryName(featured.category)}</p>
-            <h2 className="mt-2 text-xl font-extrabold leading-tight sm:mt-3 sm:text-2xl md:text-3xl">{featured.title}</h2>
-            {featured.description && <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-white/80 sm:mt-4 sm:line-clamp-none sm:text-base">{featured.description}</p>}
-            <p className="mt-4 text-sm text-white/60 sm:mt-6">{formatDate(featured.date)} · {featured.minutes} min read</p>
-            <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-5 py-2.5 sm:mt-6 sm:px-6 sm:py-3 text-sm font-bold text-navy transition group-hover:bg-gold-deep">
+            <h2 className="mt-2 text-lg font-extrabold leading-snug sm:mt-3 sm:text-2xl sm:leading-tight md:text-3xl">{featured.title}</h2>
+            {featured.description && <p className="mt-4 hidden leading-relaxed text-white/80 sm:block">{featured.description}</p>}
+            <p className="mt-2 text-xs text-white/60 sm:mt-6 sm:text-sm">{formatDate(featured.date)} · {featured.minutes} min read</p>
+            <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-4 py-2 sm:mt-6 sm:px-6 sm:py-3 text-sm font-bold text-navy transition group-hover:bg-gold-deep">
               Read the story →
             </span>
           </div>
