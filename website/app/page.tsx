@@ -288,7 +288,7 @@ export default function Home() {
               All articles <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3">
             {latest.map((p) => <div key={p.slug} className="reveal"><PostCard post={p} /></div>)}
           </div>
         </div>
