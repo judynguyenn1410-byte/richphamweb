@@ -92,28 +92,28 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="reveal text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
+            <p className="about-rise text-sm font-bold uppercase tracking-[0.2em] text-gold-deep">About</p>
+            <h2 className="about-rise mt-2 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">About Rich Pham</h2>
             <div className="about-bar mt-4 h-1 w-16 origin-left rounded-full bg-gold" aria-hidden />
-            <p className="mt-6 text-lg leading-relaxed">
+            <p className="about-rise mt-6 text-lg leading-relaxed">
               I am a business leader and advisor with 30+ years of operating experience, from General Manager at Fortune 100
               companies to CEO and Chairman, across 16+ countries. Today, I am a sounding board for founders
               and CEOs at the post-traction stage.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p className="about-rise mt-4 text-[17px] leading-relaxed text-ink/85">
               After an <strong>MBA at Chicago Booth</strong>, I held senior leadership roles at <strong>Procter &amp; Gamble</strong>,{' '}
               <strong>Johnson &amp; Johnson</strong>, <strong>Coca-Cola</strong> and <strong>Danone</strong>, across the US, Tokyo and Vietnam. I have
               founded two companies, including <strong>Pocari Sweat Vietnam</strong>, which I built to <strong>#1 market share</strong> and a{' '}
               <strong>$200M+ valuation</strong>. Today I am an <strong>Advisor at Gradion</strong>, where I focus on strategy, people and global
               leadership.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink/85">
+            <p className="about-rise mt-4 text-[17px] leading-relaxed text-ink/85">
               Off the clock, you’ll find me on the race track. I own <strong>BlackArts Racing</strong>, a championship-winning team, and have
               personally won <strong>50+ trophies</strong> behind the wheel.
             </p>
 
-            <div className="reveal-right mt-7 grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="about-rise flex flex-col rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><TrendingUp className="h-4 w-4" aria-hidden /></span>
                   Business Scaling
@@ -124,7 +124,7 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4 transition group-hover/link:translate-x-1" aria-hidden />
                 </Link>
               </div>
-              <div className="rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="about-rise about-rise-late rounded-xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <h3 className="flex items-center gap-3 font-bold text-navy">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><RefreshCw className="h-4 w-4" aria-hidden /></span>
                   Turnaround Leadership
@@ -133,7 +133,7 @@ export default function Home() {
               </div>
             </div>
 
-            <Link href="/about" className="mt-7 inline-flex items-center gap-2 font-bold text-navy hover:gap-3 hover:underline">
+            <Link href="/about" className="about-rise mt-7 inline-flex items-center gap-2 font-bold text-navy hover:gap-3 hover:underline">
               More about Rich <span aria-hidden>→</span>
             </Link>
           </div>
