@@ -117,11 +117,3 @@ body {
     .about-bar { animation: bar-grow linear both; animation-timeline: view(); animation-range: entry 50% cover 35%; }
   }
 }
-
-/* Home About: when the section scrolls into view, each block slides up and fades in, one after another
-   (see components/site/AboutReveal.tsx). */
-.rise-group [data-rise] {
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 120ms);
-}
-.rise-group:not(.is-in) [data-rise] { opacity: 0; transform: translateY(36px); }

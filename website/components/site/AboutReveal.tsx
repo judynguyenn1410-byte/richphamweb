@@ -1,6 +1,15 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
+// Kept with the component (not in globals.css) so the effect always ships with the section that uses it.
+const CSS = `
+.rise-group [data-rise] {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.rise-group:not(.is-in) [data-rise] { opacity: 0; transform: translateY(36px); }
+`
+
 /**
  * Wraps the text column of the home About section. When the section scrolls into view, every child marked
  * data-rise slides up and fades in, one after another. Before the page's script runs, everything is visible,
@@ -22,5 +31,10 @@ export function AboutReveal({ children, className = '' }: { children: React.Reac
   }, [])
 
   const cls = state === 'idle' ? '' : state === 'armed' ? 'rise-group' : 'rise-group is-in'
-  return <div ref={ref} className={`${cls} ${className}`}>{children}</div>
+  return (
+    <div ref={ref} className={`${cls} ${className}`}>
+      <style href="about-reveal" precedence="default">{CSS}</style>
+      {children}
+    </div>
+  )
 }
